@@ -10,8 +10,7 @@
         "links": [],
         "meta": [
           ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
-          ["lineno", 12],
-          ["__tolerances__", {}]
+          ["lineno", 12]
         ],
         "narration": "Buy",
         "payee": "",
@@ -55,8 +54,7 @@
         "links": [],
         "meta": [
           ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
-          ["lineno", 8],
-          ["__tolerances__", {}]
+          ["lineno", 8]
         ],
         "narration": "Transfer",
         "payee": "",

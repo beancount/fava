@@ -22,11 +22,7 @@
     "entry_hash": "ENTRY_HASH",
     "flag": "*",
     "links": [],
-    "meta": [
-      ["filename", "TEST_DATA_DIR/example.beancount"],
-      ["lineno", 5],
-      ["__tolerances__", { "EUR": "0.005" }]
-    ],
+    "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 5]],
     "narration": "Narration with many postings and long narration",
     "payee": "Payee",
     "postings": [
@@ -247,8 +243,7 @@
         "amount": "-280.00 EUR",
         "meta": [
           ["filename", "TEST_DATA_DIR/example.beancount"],
-          ["lineno", 34],
-          ["__automatic__", true]
+          ["lineno", 34]
         ]
       }
     ],
@@ -334,18 +329,12 @@
       {
         "account": "Assets:Account1",
         "amount": "10.00 EUR",
-        "meta": [
-          ["filename", "TEST_DATA_DIR/example.beancount"],
-          ["lineno", 43]
-        ]
+        "meta": [["filename", "TEST_DATA_DIR/example.beancount"]]
       },
       {
         "account": "Equity:Opening-Balances",
         "amount": "-10.00 EUR",
-        "meta": [
-          ["filename", "TEST_DATA_DIR/example.beancount"],
-          ["lineno", 43]
-        ]
+        "meta": [["filename", "TEST_DATA_DIR/example.beancount"]]
       }
     ],
     "t": "Transaction",
@@ -378,8 +367,7 @@
     "meta": [
       ["filename", "TEST_DATA_DIR/example.beancount"],
       ["lineno", 45],
-      ["document", "receipt.pdf"],
-      ["__tolerances__", { "EUR": "0.005" }]
+      ["document", "receipt.pdf"]
     ],
     "narration": "Narration",
     "payee": "Payee",
@@ -418,11 +406,7 @@
     "entry_hash": "ENTRY_HASH",
     "flag": "*",
     "links": [],
-    "meta": [
-      ["filename", "TEST_DATA_DIR/example.beancount"],
-      ["lineno", 51],
-      ["__tolerances__", { "EUR": "0.005" }]
-    ],
+    "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 51]],
     "narration": "Narration",
     "payee": "Payee",
     "postings": [
@@ -460,7 +444,7 @@
     "account": "Assets:Account1",
     "amount": { "currency": "EUR", "number": "10.00" },
     "date": "2012-12-15",
-    "diff_amount": { "currency": "EUR", "number": "-20.00" },
+    "diff_amount": null,
     "entry_hash": "ENTRY_HASH",
     "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 70]],
     "t": "Balance",
@@ -477,7 +461,6 @@
       ["lineno", 74],
       ["meta", "Value"],
       ["test", true],
-      ["no-value", null],
       ["account", "Expenses:Food"]
     ],
     "t": "Note",
@@ -489,7 +472,7 @@
     "entry_hash": "ENTRY_HASH",
     "filename": "TEST_DATA_DIR/import.csv",
     "links": ["link1"],
-    "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 80]],
+    "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 79]],
     "t": "Document",
     "tags": ["tag"]
   },
@@ -499,7 +482,7 @@
     "entry_hash": "ENTRY_HASH",
     "filename": "TEST_DATA_DIR/receipt.pdf",
     "links": [],
-    "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 81]],
+    "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 80]],
     "t": "Document",
     "tags": ["discovered"]
   },
@@ -509,7 +492,7 @@
     "entry_hash": "ENTRY_HASH",
     "filename": "TEST_DATA_DIR/receipt.pdf",
     "links": [],
-    "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 83]],
+    "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 82]],
     "t": "Document",
     "tags": []
   },
@@ -518,11 +501,7 @@
     "entry_hash": "ENTRY_HASH",
     "flag": "!",
     "links": [],
-    "meta": [
-      ["filename", "TEST_DATA_DIR/example.beancount"],
-      ["lineno", 55],
-      ["__tolerances__", { "EUR": "0.005" }]
-    ],
+    "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 55]],
     "narration": "Narration",
     "payee": "Payee",
     "postings": [
@@ -548,8 +527,7 @@
         "amount": "-20.00 EUR",
         "meta": [
           ["filename", "TEST_DATA_DIR/example.beancount"],
-          ["lineno", 58],
-          ["__automatic__", true]
+          ["lineno", 58]
         ]
       }
     ],
@@ -561,11 +539,7 @@
     "entry_hash": "ENTRY_HASH",
     "flag": "P",
     "links": [],
-    "meta": [
-      ["filename", "TEST_DATA_DIR/example.beancount"],
-      ["lineno", 60],
-      ["__tolerances__", { "EUR": "0.005" }]
-    ],
+    "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 60]],
     "narration": "Narration",
     "payee": "Payee",
     "postings": [
@@ -583,8 +557,7 @@
         "amount": "-10.00 EUR",
         "meta": [
           ["filename", "TEST_DATA_DIR/example.beancount"],
-          ["lineno", 62],
-          ["__automatic__", true]
+          ["lineno", 62]
         ]
       }
     ],
@@ -596,11 +569,7 @@
     "entry_hash": "ENTRY_HASH",
     "flag": "*",
     "links": ["link1"],
-    "meta": [
-      ["filename", "TEST_DATA_DIR/example.beancount"],
-      ["lineno", 64],
-      ["__tolerances__", { "EUR": "0.005" }]
-    ],
+    "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 64]],
     "narration": "Narration",
     "payee": "Payee",
     "postings": [
@@ -636,8 +605,7 @@
         "amount": "-30.00 EUR",
         "meta": [
           ["filename", "TEST_DATA_DIR/example.beancount"],
-          ["lineno", 68],
-          ["__automatic__", true]
+          ["lineno", 68]
         ]
       }
     ],
@@ -648,7 +616,7 @@
     "account": "Assets:Account1",
     "date": "2014-01-01",
     "entry_hash": "ENTRY_HASH",
-    "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 85]],
+    "meta": [["filename", "TEST_DATA_DIR/example.beancount"], ["lineno", 84]],
     "t": "Close"
   }
 ]
