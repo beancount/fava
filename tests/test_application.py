@@ -9,9 +9,11 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
+from flask import get_template_attribute
 
 from fava.application import create_app
 from fava.application import static_url
+from fava.application import url_for
 from fava.beans import create
 from fava.beans.funcs import hash_entry
 from fava.context import g
@@ -340,10 +342,14 @@ def test_statement_download(
 def test_incognito(test_data_dir: Path) -> None:
     """Numbers get obfuscated in incognito mode."""
     app = create_app([test_data_dir / "example.beancount"], incognito=True)
-    test_client = app.test_client()
-    response = test_client.get("/example/api/journal_page?page=1&order=desc")
-    assert "XXX" in assert_success(response)
+    with app.test_request_context("/example/"):
+        app.preprocess_request()
+        render_amount = get_template_attribute(
+            "macros/_commodity_macros.html", "render_amount"
+        )
+        assert ">XX USD<" in render_amount(g.ledger, create.amount("10 USD"))
 
+    test_client = app.test_client()
     response = test_client.get("/example/api/commodities")
     assert "XXX" not in assert_success(response)
 
@@ -463,3 +469,12 @@ def test_interval_from_url(app: Flask, value: str, expected: str) -> None:
     with app.test_request_context(f"/long-example/?interval={value}"):
         app.preprocess_request()
         assert g.interval.key == expected
+
+
+def test_url_for_injects_filters(app: Flask) -> None:
+    """Filters from the request are added to generated URLs."""
+    with app.test_request_context("/?time=2015&account=Assets"):
+        g.beancount_file_slug = "example"
+        url = url_for("help_page", page_slug="options")
+        assert "time=2015" in url
+        assert "account=Assets" in url

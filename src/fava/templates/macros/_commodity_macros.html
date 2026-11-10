@@ -7,7 +7,3 @@
   </span>
 {%- endif %}
 {% endmacro %}
-
-{% macro render_num(ledger, currency, number) -%}
-<span title='{{ ledger.commodities.name(currency) }}'>{{ number|format_currency(currency)|incognito }} {{ currency }}</span>
-{%- endmacro %}

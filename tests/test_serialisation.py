@@ -71,7 +71,7 @@ def test_serialise_txn() -> None:
         "date": "2017-12-12",
         "entry_hash": entry_hash,
         "flag": "*",
-        "meta": {},
+        "meta": [],
         "narration": "asdfasd",
         "tags": ["tag"],
         "links": ["link"],
@@ -113,7 +113,29 @@ def test_serialise_txn_missing_tolerances(get_ledger: GetFavaLedger) -> None:
 
     json_txn = loads(dumps(serialise(txn)))
     assert isinstance(json_txn, dict)
-    assert json_txn["meta"]["__tolerances__"] == {"USD": "0.005"}
+    assert dict(json_txn["meta"])["__tolerances__"] == {"USD": "0.005"}
+
+
+def test_serialise_meta_plugin_values() -> None:
+    """Metadata values unknown to msgspec are stringified."""
+
+    class PluginValue:
+        def __str__(self) -> str:
+            return "plugin value"
+
+    note = create.note(
+        {"filename": "<string>", "lineno": 0, "value": PluginValue()},  # type: ignore[dict-item]  # ty: ignore[invalid-argument-type]
+        dt.date(2022, 12, 12),
+        "Assets:Cash",
+        "comment",
+    )
+    json_note = loads(dumps(serialise(note)))
+    assert isinstance(json_note, dict)
+    assert json_note["meta"] == [
+        ["filename", "<string>"],
+        ["lineno", 0],
+        ["value", "plugin value"],
+    ]
 
 
 def test_meta_typed_values_roundtrip() -> None:
@@ -152,31 +174,34 @@ def test_meta_typed_values_roundtrip() -> None:
 
     json_txn = loads(dumps(serialise(txn)))
     assert isinstance(json_txn, dict)
-    assert json_txn["meta"] == {
-        "number-value": {
-            "t": "Decimal",
-            "value": "0.1234567891011121314151617",
-        },
-        "amount-value": {"t": "Amount", "number": "10.10", "currency": "USD"},
-        "date-value": {"t": "date", "value": "2022-12-12"},
-        "datetime-value": "2022-12-12T10:30:00Z",
-        "number-string": "10.00",
-        "date-string": "2022-12-12",
-        "none-value": None,
-        "lineno": 42,
-    }
-    assert json_txn["postings"][0]["meta"] == {
-        "posting-number": {
-            "t": "Decimal",
-            "value": "0.1234567891011121314151617",
-        },
-        "posting-amount": {
-            "t": "Amount",
-            "number": "10.10",
-            "currency": "USD",
-        },
-        "lineno": 1,
-    }
+    # Metadata is serialised as key-value pairs to keep its order.
+    assert json_txn["meta"] == [
+        [
+            "number-value",
+            {"t": "Decimal", "value": "0.1234567891011121314151617"},
+        ],
+        [
+            "amount-value",
+            {"t": "Amount", "number": "10.10", "currency": "USD"},
+        ],
+        ["date-value", {"t": "date", "value": "2022-12-12"}],
+        ["datetime-value", "2022-12-12T10:30:00Z"],
+        ["number-string", "10.00"],
+        ["date-string", "2022-12-12"],
+        ["none-value", None],
+        ["lineno", 42],
+    ]
+    assert json_txn["postings"][0]["meta"] == [
+        [
+            "posting-number",
+            {"t": "Decimal", "value": "0.1234567891011121314151617"},
+        ],
+        [
+            "posting-amount",
+            {"t": "Amount", "number": "10.10", "currency": "USD"},
+        ],
+        ["lineno", 1],
+    ]
 
     roundtripped = deserialise(_entry(json_txn))
     assert isinstance(roundtripped, abc.Transaction)
@@ -282,7 +307,7 @@ def test_serialise_posting(
     )
     json: dict[str, object] = {"account": "Assets", "amount": amount_string}
     if meta:
-        json["meta"] = meta
+        json["meta"] = [list(item) for item in meta.items()]
     assert loads(dumps(_serialise_posting(pos))) == json
     assert _deserialise_posting(_posting(json)) == pos
 
@@ -319,7 +344,7 @@ def test_deserialise_posting(
     )
     json: dict[str, object] = {"account": "Assets", "amount": amount_string}
     if meta is not None:
-        json["meta"] = meta
+        json["meta"] = list(meta.items())
     assert _deserialise_posting(_posting(json)) == pos
 
 
@@ -366,12 +391,12 @@ def test_serialise_balance() -> None:
 
     entry_hash = hash_entry(bal)
 
-    json = {
+    json: dict[str, object] = {
         "date": "2019-09-17",
         "amount": {"currency": "CHF", "number": "0.1234567891011121314151617"},
         "diff_amount": None,
         "entry_hash": entry_hash,
-        "meta": {},
+        "meta": [],
         "tolerance": None,
         "account": "Assets:ETrade:Cash",
         "t": "Balance",
@@ -395,7 +420,7 @@ def test_deserialise() -> None:
         "narration": "asdfasd",
         "tags": ["tag"],
         "links": ["link"],
-        "meta": {},
+        "meta": [],
         "postings": postings,
     }
 
@@ -430,7 +455,7 @@ def test_deserialise_balance() -> None:
         "date": "2017-12-12",
         "account": "Assets:ETrade:Cash",
         "amount": {"number": "100", "currency": "USD"},
-        "meta": {},
+        "meta": [],
     }
     bal = create.balance(
         meta={},
@@ -447,7 +472,7 @@ def test_deserialise_note() -> None:
         "date": "2017-12-12",
         "account": "Assets:ETrade:Cash",
         "comment": 'This is some comment or note""',
-        "meta": {},
+        "meta": [],
     }
     note = create.note(
         meta={},
@@ -462,7 +487,7 @@ def test_deserialise_unknown() -> None:
     json_custom = {
         "t": "Custom",
         "date": "2017-12-12",
-        "meta": {},
+        "meta": [],
     }
     with pytest.raises(msgspec.ValidationError):
         _entry(json_custom)

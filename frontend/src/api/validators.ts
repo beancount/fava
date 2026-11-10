@@ -1,9 +1,8 @@
 import { account_hierarchy_validator } from "../charts/hierarchy.ts";
 import { charts_validator } from "../charts/index.ts";
-import { entryValidator } from "../entries/index.ts";
-import { fragment_from_string } from "../lib/dom.ts";
+import { entry_validator } from "../entries/index.ts";
 import { FiscalYearEnd } from "../lib/interval.ts";
-import type { ValidationT, Validator } from "../lib/validation.ts";
+import type { ValidationT } from "../lib/validation.ts";
 import {
   array,
   boolean,
@@ -64,6 +63,7 @@ const fava_options = object({
   show_closed_accounts: boolean,
   show_accounts_with_zero_balance: boolean,
   show_accounts_with_zero_transactions: boolean,
+  show_metadata_indicators: boolean,
   locale: optional(string),
   uptodate_indicator_grey_lookback_days: number,
   insert_entry: array(
@@ -143,7 +143,7 @@ export const commodities_validator = array(
 export type Commodities = ValidationT<typeof commodities_validator>;
 
 export const context_validator = object({
-  entry: entryValidator,
+  entry: entry_validator,
   balances_before: optional(record(array(string))),
   balances_after: optional(record(array(string))),
 });
@@ -172,14 +172,24 @@ export const tree_report_validator = object({
   date_range: optional(date_range),
 });
 
-/** Validate a string of HTML and parse it into a document fragment. */
-export const html_fragment: Validator<DocumentFragment> = (json) =>
-  string(json).map(fragment_from_string);
+/** An entry in the account journal, with the change and balance of the account. */
+const account_journal_row = tuple(
+  entry_validator,
+  record(decimal),
+  record(decimal),
+);
+export type AccountJournalRowData = ValidationT<typeof account_journal_row>;
 
 const account_report_journal = object({
   type: constant("journal"),
   charts: charts_validator,
-  journal: html_fragment,
+  journal: array(account_journal_row),
+  total_pages: number,
+});
+
+export const account_journal_page_validator = object({
+  journal: array(account_journal_row),
+  total_pages: number,
 });
 
 const account_report_tree = object({

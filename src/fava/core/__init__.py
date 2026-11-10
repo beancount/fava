@@ -7,7 +7,6 @@ from datetime import date
 from datetime import timedelta
 from functools import cached_property
 from functools import lru_cache
-from itertools import islice
 from itertools import takewhile
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -51,6 +50,7 @@ from fava.core.watcher import choose_watcher_for_path
 from fava.helpers import FavaAPIError
 from fava.util import listify
 from fava.util.date import dateranges
+from fava.util.pagination import paginate
 
 if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Iterable
@@ -61,7 +61,6 @@ if TYPE_CHECKING:  # pragma: no cover
 
     from fava.beans.abc import Directive
     from fava.beans.types import BeancountOptions
-    from fava.core.conversion import Conversion
     from fava.core.fava_options import FavaOptions
     from fava.core.group_entries import EntriesByType
     from fava.core.inventory import SimpleCounterInventory
@@ -97,7 +96,7 @@ class StatementMetadataInvalidError(FavaAPIError):
 class JournalPage:
     """A page of journal entries."""
 
-    entries: Sequence[tuple[int, Directive]]
+    entries: Sequence[Directive]
     total_pages: int
 
 
@@ -108,7 +107,6 @@ class FilteredLedger:
         "__dict__",  # for the cached_property decorator
         "_date_first",
         "_date_last",
-        "_pages",
         "date_range",
         "entries",
         "ledger",
@@ -134,14 +132,6 @@ class FilteredLedger:
         """
         self.ledger = ledger
         self.date_range: DateRange | None = None
-        self._pages: (
-            tuple[
-                int,
-                Literal["asc", "desc"],
-                list[Sequence[tuple[int, Directive]]],
-            ]
-            | None
-        ) = None
 
         entries = ledger.all_entries
         if account:
@@ -261,7 +251,6 @@ class FilteredLedger:
     def paginate_journal(
         self,
         page: int,
-        per_page: int = 1000,
         order: Literal["asc", "desc"] = "desc",
     ) -> JournalPage | None:
         """Get entries for a journal page with pagination info.
@@ -269,33 +258,13 @@ class FilteredLedger:
         Args:
             page: Page number (1-indexed).
             order: Datewise order to sort in
-            per_page: Number of entries per page.
 
         Returns:
-            A JournalPage, containing a list of entries as (global_index,
-            directive) tuples in reverse chronological order and the total
-            number of pages.
+            A JournalPage, containing a list of entries in the given order
+            and the total number of pages.
         """
-        if (
-            self._pages is None
-            or self._pages[0] != per_page
-            or self._pages[1] != order
-        ):
-            pages: list[Sequence[tuple[int, Directive]]] = []
-            enumerated = list(enumerate(self.journal_entries))
-            entries = (
-                iter(enumerated) if order == "asc" else reversed(enumerated)
-            )
-            while batch := tuple(islice(entries, per_page)):
-                pages.append(batch)
-            if not pages:
-                pages.append([])
-            self._pages = (per_page, order, pages)
-        _per_pages, _order, pages = self._pages
-        total = len(pages)
-        if page > total:
-            return None
-        return JournalPage(pages[page - 1], total)
+        result = paginate(self.journal_entries, page, 1000, order)
+        return JournalPage(*result) if result else None
 
 
 class FavaLedger:
@@ -303,6 +272,7 @@ class FavaLedger:
 
     __slots__ = (
         "_is_encrypted",
+        "account_journal",
         "accounts",
         "accounts",
         "all_entries",
@@ -394,6 +364,7 @@ class FavaLedger:
         self._is_encrypted = is_encrypted_file(path)
         self.get_filtered = lru_cache(maxsize=16)(self._get_filtered)
         self.get_entry = lru_cache(maxsize=16)(self._get_entry)
+        self.account_journal = lru_cache(maxsize=16)(self._account_journal)
 
         self.accounts = AccountDict(self)
         self.attributes = AttributesModule(self)
@@ -422,6 +393,7 @@ class FavaLedger:
         )
         self.get_filtered.cache_clear()
         self.get_entry.cache_clear()
+        self.account_journal.cache_clear()
 
         self.all_entries_by_type = group_entries_by_type(self.all_entries)
         self.prices = FavaPriceMap(self.all_entries_by_type.Price)
@@ -574,17 +546,17 @@ class FavaLedger:
         return interval_balances, interval_ranges
 
     @listify
-    def account_journal(
+    def _account_journal(
         self,
         filtered: FilteredLedger,
         account_name: str,
-        conversion: str | Conversion,
+        conversion: str,
         *,
         with_children: bool,
     ) -> Iterable[
-        tuple[int, Directive, SimpleCounterInventory, SimpleCounterInventory]
+        tuple[Directive, SimpleCounterInventory, SimpleCounterInventory]
     ]:
-        """Journal for an account.
+        """Journal for an account (cached as `account_journal`).
 
         Args:
             filtered: The currently filtered ledger.
@@ -594,7 +566,7 @@ class FavaLedger:
                            the account.
 
         Yields:
-            Tuples of ``(index, entry, change, balance)``.
+            Tuples of ``(entry, change, balance)``.
         """
         conv = conversion_from_str(conversion)
         relevant_account = account_tester(
@@ -603,7 +575,7 @@ class FavaLedger:
 
         prices = self.prices
         balance = CounterInventory()
-        for index, entry in enumerate(filtered.journal_entries):
+        for entry in filtered.journal_entries:
             change = CounterInventory()
             entry_is_relevant = False
             postings = getattr(entry, "postings", None)
@@ -618,7 +590,6 @@ class FavaLedger:
 
             if entry_is_relevant:
                 yield (
-                    index,
                     entry,
                     conv.apply(change, prices, entry.date),
                     conv.apply(balance, prices, entry.date),

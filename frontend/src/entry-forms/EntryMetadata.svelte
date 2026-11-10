@@ -10,7 +10,7 @@
 
   let { meta = $bindable() }: Props = $props();
 
-  let meta_entries = $derived(meta.entries());
+  let meta_entries = $derived(meta.entries_with_type());
 
   const type_names: Record<MetadataType, string> = {
     None: _("None"),
