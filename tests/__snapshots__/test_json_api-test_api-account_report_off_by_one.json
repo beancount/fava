@@ -19,49 +19,6 @@
       { "budget": {}, "budget_children": {} }
     ]
   },
-  "charts": [
-    {
-      "data": [{ "balance": { "USD": "101" }, "date": "2022-01-01" }],
-      "key": "account_balance",
-      "label": "Account Balance",
-      "type": "balances"
-    },
-    {
-      "data": [
-        {
-          "account_balances": {
-            "Assets:Cash": {},
-            "Assets:Commodity": { "USD": "101" }
-          },
-          "balance": { "USD": "101" },
-          "budgets": {},
-          "date": "2022-01-01"
-        },
-        {
-          "account_balances": {},
-          "balance": {},
-          "budgets": {},
-          "date": "2022-01-02"
-        },
-        {
-          "account_balances": {},
-          "balance": {},
-          "budgets": {},
-          "date": "2022-01-03"
-        },
-        {
-          "account_balances": {},
-          "balance": {},
-          "budgets": {},
-          "date": "2022-01-04"
-        }
-      ],
-      "interval": "day",
-      "key": "changes",
-      "label": "Changes",
-      "type": "bar"
-    }
-  ],
   "dates": [
     { "begin": "2022-01-04", "end": "2022-01-05" },
     { "begin": "2022-01-03", "end": "2022-01-04" },
@@ -157,6 +114,5 @@
       ],
       "has_txns": false
     }
-  ],
-  "type": "tree"
+  ]
 }

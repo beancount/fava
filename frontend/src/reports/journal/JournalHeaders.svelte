@@ -79,14 +79,21 @@
 
   button {
     position: relative;
+
+    &.num {
+      padding-left: 18px;
+
+      &[data-order]::after {
+        right: auto;
+        left: 4px;
+      }
+    }
   }
 
-  button.num {
-    padding-left: 18px;
-  }
-
-  button.num[data-order]::after {
-    right: auto;
-    left: 4px;
+  @media (width <= 767px) {
+    .head .flag {
+      flex-grow: 1;
+      text-align: left;
+    }
   }
 </style>

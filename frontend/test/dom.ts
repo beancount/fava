@@ -12,6 +12,17 @@ export const user_events = {
     el.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     flushSync();
   },
+  /** Trigger a dragenter event. */
+  dragenter(el: HTMLElement): void {
+    const event = new MouseEvent("dragenter", {
+      bubbles: true,
+      cancelable: true,
+    });
+    Object.defineProperty(event, "dataTransfer", {
+      value: { types: ["Files"] },
+    });
+    el.dispatchEvent(event);
+  },
   /** Focus the element. */
   focus(input: HTMLInputElement): void {
     input.dispatchEvent(new FocusEvent("focus"));

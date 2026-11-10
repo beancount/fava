@@ -3,9 +3,9 @@
   import type { KeySpec } from "../../keyboard-shortcuts.ts";
   import { keyboard_shortcut } from "../../keyboard-shortcuts.ts";
   import { toggle } from "../../lib/set.ts";
-  import { journal_show } from "../../stores/journal.ts";
+  import { journal_show, journal_show_set } from "../../stores/journal.ts";
 
-  const toggleText = _("Toggle %(type)s entries");
+  const toggle_text = _("Toggle %(type)s entries");
 
   /**
    * This is the list of all toggle buttons to show.
@@ -46,8 +46,6 @@
 </script>
 
 <script lang="ts">
-  let shownSet = $derived(new Set($journal_show));
-
   function toggle_type(type: string) {
     journal_show.update((show) => {
       const set = new Set(show);
@@ -64,8 +62,8 @@
 
   let active = $derived((type: string, supertype?: string): boolean =>
     supertype != null
-      ? shownSet.has(type) && shownSet.has(supertype)
-      : shownSet.has(type),
+      ? $journal_show_set.has(type) && $journal_show_set.has(supertype)
+      : $journal_show_set.has(type),
   );
 </script>
 
@@ -75,7 +73,7 @@
       type="button"
       aria-label={title}
       aria-pressed={active(type, supertype)}
-      title={title ?? format(toggleText, { type: button_text })}
+      title={title ?? format(toggle_text, { type: button_text })}
       {@attach keyboard_shortcut(shortcut)}
       class:inactive={!active(type, supertype)}
       onclick={() => {

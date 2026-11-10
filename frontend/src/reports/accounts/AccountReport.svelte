@@ -12,17 +12,17 @@
   import { get_report_url } from "../report-url.ts";
   import type { AccountReportProps } from "./index.ts";
 
-  let { account, report_type, report }: AccountReportProps = $props();
+  let { account, report_type, charts, journal, report }: AccountReportProps =
+    $props();
 
   const { interval } = get_report_url();
 
   let accumulate = $derived(report_type === "balances");
-
   let all_charts = $derived.by(() => {
-    if (report.type === "journal") {
-      return report.charts;
+    if (!report) {
+      return charts;
     }
-    const { charts, interval_balances, dates } = report;
+    const { interval_balances, dates } = report;
     const date_format = get_date_format($interval, $fiscal_year_end);
     return [
       ...charts,
@@ -75,13 +75,9 @@
       {/if}
     </h3>
   </div>
-  {#if report.type === "journal"}
-    <JournalTable
-      journal={report.journal}
-      initial_sort={["date", "desc"]}
-      show_change_and_balance={true}
-    />
-  {:else if is_non_empty(report.interval_balances)}
+  {#if journal}
+    <JournalTable {...journal} {account} />
+  {:else if report && is_non_empty(report.interval_balances)}
     <IntervalTreeTable
       trees={report.interval_balances}
       dates={report.dates}

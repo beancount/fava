@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING
 from beancount.core import amount
 from beancount.core.account import TYPE as ACCOUNT_TYPE
 from beancount.parser.parser import parse_string
+from msgspec.structs import replace as replace_struct
 
 from fava._structs import Balance
 from fava._structs import Close
@@ -45,9 +46,13 @@ from fava.beans.funcs import hash_entry
 from fava.beans.helpers import replace
 from fava.beans.str import to_string
 from fava.core.inventory import _Amount
+from fava.core.inventory import _Cost
 from fava.helpers import FavaAPIError
 
 if TYPE_CHECKING:  # pragma: no cover
+    from collections.abc import Callable
+    from collections.abc import Iterable
+
     from fava._structs import CustomValue
     from fava._structs import MetaValue
 
@@ -104,7 +109,12 @@ def _serialise_meta_value(o: SerialisableValue) -> object:
         isinstance(o, dt.date) and not isinstance(o, dt.datetime)
     ):
         return _tag_value(o)
-    return serialise(o)
+    if o is None or isinstance(
+        o, (str, int, float, dt.datetime, list, tuple, set, frozenset, dict)
+    ):
+        return serialise(o)
+    # Plugins might set arbitrary values that msgspec cannot encode.
+    return str(o)
 
 
 def _serialise_custom_value(o: protocols.ValueType) -> CustomValue:
@@ -116,8 +126,8 @@ def _serialise_custom_value(o: protocols.ValueType) -> CustomValue:
     return _tag_value(value)
 
 
-def _serialise_meta(o: abc.Meta) -> dict[str, Any]:
-    return {k: _serialise_meta_value(v) for k, v in o.items()}
+def _serialise_meta(o: abc.Meta) -> list[tuple[str, Any]]:
+    return [(k, _serialise_meta_value(v)) for k, v in o.items()]
 
 
 @serialise.register
@@ -260,19 +270,44 @@ def _serialise_posting(o: abc.Posting) -> Posting:
     )
 
 
-@serialise.register
-def _(o: abc.Transaction) -> Transaction:
+def _serialise_journal_posting(o: abc.Posting) -> Posting:
+    return replace_struct(
+        _serialise_posting(o),
+        units=_Amount.from_amount(o.units),
+        cost=_Cost.from_cost(o.cost),
+        price=_Amount.from_amount(o.price),
+    )
+
+
+def _serialise_transaction(
+    o: abc.Transaction,
+    serialise_posting: Callable[[abc.Posting], Posting] = _serialise_posting,
+) -> Transaction:
     return Transaction(
         entry_hash=hash_entry(o),
         date=o.date,
         meta=_serialise_meta(o.meta),
         flag=o.flag,
         narration=o.narration,
-        postings=list(map(_serialise_posting, o.postings)),
+        postings=list(map(serialise_posting, o.postings)),
         payee=o.payee or "",
         tags=o.tags,
         links=o.links,
     )
+
+
+serialise.register(abc.Transaction, _serialise_transaction)
+
+
+def serialise_journal_entry(entry: abc.Directive) -> object:
+    """Serialise a booked entry for display in the journal.
+
+    In addition to :func:`serialise`, this includes the units, cost and price
+    of postings (which are only well-defined for booked entries).
+    """
+    if isinstance(entry, abc.Transaction):
+        return _serialise_transaction(entry, _serialise_journal_posting)
+    return serialise(entry)
 
 
 def _deserialise_meta_value(
@@ -287,10 +322,10 @@ def _deserialise_meta_value(
 
 
 def _deserialise_meta(
-    o: Mapping[str, MetaValue],
+    o: Iterable[tuple[str, MetaValue]],
 ) -> abc.Meta:
-    """Deserialise a metadata mapping, restoring the tagged values."""
-    return {key: _deserialise_meta_value(value) for key, value in o.items()}
+    """Deserialise metadata key-value pairs, restoring the tagged values."""
+    return {key: _deserialise_meta_value(value) for key, value in o}
 
 
 def _deserialise_posting(posting: Posting) -> abc.Posting:

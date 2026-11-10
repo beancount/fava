@@ -16,12 +16,12 @@ from inspect import Parameter
 from inspect import signature
 from pathlib import Path
 from pprint import pformat
+from typing import Literal
 from typing import TYPE_CHECKING
 from typing import TypeVar
 
 import msgspec
 from flask import Blueprint
-from flask import get_template_attribute
 from flask import jsonify
 from flask import request
 from flask_babel import gettext
@@ -49,6 +49,8 @@ from fava.internal_api import get_errors
 from fava.internal_api import get_ledger_data
 from fava.serialisation import deserialise
 from fava.serialisation import serialise
+from fava.serialisation import serialise_journal_entry
+from fava.util.pagination import paginate
 
 if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Callable
@@ -56,7 +58,6 @@ if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Sequence
     from datetime import date
     from decimal import Decimal
-    from typing import Literal
 
     from flask.wrappers import Response
     from werkzeug.datastructures import FileStorage
@@ -561,30 +562,31 @@ def get_journal() -> Sequence[object]:
 
 
 class JournalPage(Struct, frozen=True):
-    """A rendered journal page."""
+    """A journal page."""
 
     page: int
     total_pages: int
-    journal: str
+    entries: Sequence[object]
 
 
 @api_endpoint
-def get_journal_page(page: int, order: str) -> JournalPage:
-    """Get the HTML contents for a Journal page."""
-    journal_table_contents = get_template_attribute(
-        "_journal_table.html", "journal_table_contents"
-    )
+def get_journal_page(page: int, order: Literal["asc", "desc"]) -> JournalPage:
+    """Get the entries for a Journal page."""
     if page == 1:
         g.ledger.changed()
-    journal_page = g.filtered.paginate_journal(
-        page, order="asc" if order == "asc" else "desc"
+    result = paginate(
+        g.filtered.journal_entries,
+        page,
+        1000,
+        order,
     )
-    if journal_page is None:
+    if result is None:
         raise NotFoundError
+    entries, total_pages = result
     return JournalPage(
         page=page,
-        total_pages=journal_page.total_pages,
-        journal=journal_table_contents(journal_page.entries),
+        total_pages=total_pages,
+        entries=[serialise_journal_entry(e) for e in entries],
     )
 
 
@@ -767,113 +769,120 @@ class AccountBudget(Struct, frozen=True):
     budget_children: Mapping[str, Decimal]
 
 
-class AccountReportJournal(Struct, frozen=True):
-    """Data for the journal account report."""
-
-    charts: Sequence[ChartData]
-    journal: str
-    type: Literal["journal"] = "journal"
-
-
-class AccountReportTree(Struct, frozen=True):
-    """Data for the tree account reports."""
-
-    charts: Sequence[ChartData]
-    interval_balances: Sequence[SerialisedTreeNode]
-    budgets: Mapping[str, Sequence[AccountBudget]]
-    dates: Sequence[DateRange]
-    type: Literal["tree"] = "tree"
-
-
 @api_endpoint
-def get_account_report(
-    a: str = "", r: str = ""
-) -> AccountReportJournal | AccountReportTree:
-    """Get the data for the account report."""
+def get_account_charts(account_name: str) -> Sequence[ChartData]:
+    """Get the charts for the account report."""
     g.ledger.changed()
-
-    charts = [
-        ChartApi.account_balance(a),
+    return [
+        ChartApi.account_balance(account_name),
         ChartApi.interval_totals(
             g.interval,
-            a,
+            account_name,
             label=gettext("Changes"),
             key="changes",
         ),
     ]
 
-    if r in {"changes", "balances"}:
-        accumulate = r == "balances"
-        interval_balances, dates = g.ledger.interval_balances(
-            g.filtered, g.interval, a, accumulate=accumulate
+
+class AccountReport(Struct, frozen=True):
+    """Data for the (interval) balances and changes account reports."""
+
+    interval_balances: Sequence[SerialisedTreeNode]
+    budgets: Mapping[str, Sequence[AccountBudget]]
+    dates: Sequence[DateRange]
+
+
+@api_endpoint
+def get_account_report(account_name: str, accumulate: bool) -> AccountReport:  # noqa: FBT001
+    """Get the interval balances (or changes) for an account."""
+    g.ledger.changed()
+
+    interval_balances, dates = g.ledger.interval_balances(
+        g.filtered, g.interval, account_name, accumulate=accumulate
+    )
+    if not dates:
+        return AccountReport(
+            interval_balances=[],
+            budgets={},
+            dates=[],
         )
-        if not dates:
-            return AccountReportTree(
-                charts,
-                interval_balances=[],
-                budgets={},
-                dates=[],
+
+    all_accounts = interval_balances[0].accounts if interval_balances else []
+    is_child_account = account_tester(account_name, with_children=True)
+    budget_accounts = [acc for acc in all_accounts if is_child_account(acc)]
+    budgets_mod = g.ledger.budgets
+    first_date_range = dates[-1]
+    budgets = {
+        account: [
+            AccountBudget(
+                budgets_mod.calculate(
+                    account,
+                    (first_date_range if accumulate else date_range).begin,
+                    date_range.end,
+                ),
+                budgets_mod.calculate_children(
+                    account,
+                    (first_date_range if accumulate else date_range).begin,
+                    date_range.end,
+                ),
             )
-
-        all_accounts = (
-            interval_balances[0].accounts if interval_balances else []
-        )
-        is_child_account = account_tester(a, with_children=True)
-        budget_accounts = [
-            acc for acc in all_accounts if is_child_account(acc)
+            for date_range in dates
         ]
-        budgets_mod = g.ledger.budgets
-        first_date_range = dates[-1]
-        budgets = {
-            account: [
-                AccountBudget(
-                    budgets_mod.calculate(
-                        account,
-                        (first_date_range if accumulate else date_range).begin,
-                        date_range.end,
-                    ),
-                    budgets_mod.calculate_children(
-                        account,
-                        (first_date_range if accumulate else date_range).begin,
-                        date_range.end,
-                    ),
-                )
-                for date_range in dates
-            ]
-            for account in budget_accounts
-        }
+        for account in budget_accounts
+    }
 
-        return AccountReportTree(
-            charts,
-            interval_balances=[
-                tree.get(a).serialise(
-                    g.conv,
-                    g.ledger.prices,
-                    date_range.end_inclusive,
-                    with_cost=False,
-                )
-                for tree, date_range in zip(
-                    interval_balances, dates, strict=True
-                )
-            ],
-            dates=dates,
-            budgets=budgets,
-        )
+    return AccountReport(
+        interval_balances=[
+            tree.get(account_name).serialise(
+                g.conv,
+                g.ledger.prices,
+                date_range.end_inclusive,
+                with_cost=False,
+            )
+            for tree, date_range in zip(interval_balances, dates, strict=True)
+        ],
+        dates=dates,
+        budgets=budgets,
+    )
 
-    journal_table_contents = get_template_attribute(
-        "_journal_table.html", "journal_table_contents"
+
+class AccountJournalRow(Struct, frozen=True):
+    """An entry in the account journal, with the change and balance."""
+
+    entry: object
+    change: SimpleCounterInventory
+    balance: SimpleCounterInventory
+
+
+class AccountJournalPage(Struct, frozen=True):
+    """A page of the account journal."""
+
+    journal: Sequence[AccountJournalRow]
+    total_pages: int
+
+
+@api_endpoint
+def get_account_journal_page(
+    account_name: str, page: int, order: Literal["asc", "desc"]
+) -> AccountJournalPage:
+    """Get a page of the account journal."""
+    if page == 1:
+        g.ledger.changed()
+    entries = g.filtered.account_journal(
+        account_name,
+        g.conversion,
+        with_children=g.ledger.fava_options.account_journal_include_children,
     )
-    entries = reversed(
-        g.ledger.account_journal(
-            g.filtered,
-            a,
-            g.conv,
-            with_children=g.ledger.fava_options.account_journal_include_children,
-        )
-    )
-    return AccountReportJournal(
-        charts,
-        journal=journal_table_contents(entries, show_change_and_balance=True),
+    result = paginate(entries, page, 1000, order)
+    if result is None:
+        raise NotFoundError
+    rows, total_pages = result
+    return AccountJournalPage(
+        journal=[
+            AccountJournalRow(serialise_journal_entry(entry), change, balance)
+            for entry, change, balance in rows
+        ],
+        total_pages=total_pages,
     )
 
 

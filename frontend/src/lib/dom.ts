@@ -36,15 +36,6 @@ export function get_script_tag_value<T>(
 }
 
 /**
- * Create a document fragment from a string of HTML.
- */
-export function fragment_from_string(html: string): DocumentFragment {
-  const template = document.createElement("template");
-  template.innerHTML = html;
-  return template.content;
-}
-
-/**
  * Get the containing element for an `EventTarget`.
  */
 export function get_el(target: EventTarget | null): Element | null {

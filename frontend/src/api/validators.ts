@@ -1,13 +1,11 @@
 import { account_hierarchy_validator } from "../charts/hierarchy.ts";
 import { charts_validator } from "../charts/index.ts";
-import { entryValidator } from "../entries/index.ts";
-import { fragment_from_string } from "../lib/dom.ts";
+import { entry_validator } from "../entries/index.ts";
 import { FiscalYearEnd } from "../lib/interval.ts";
-import type { ValidationT, Validator } from "../lib/validation.ts";
+import type { ValidationT } from "../lib/validation.ts";
 import {
   array,
   boolean,
-  constant,
   constants,
   date,
   decimal,
@@ -16,7 +14,6 @@ import {
   optional,
   record,
   string,
-  tagged_union,
   tuple,
 } from "../lib/validation.ts";
 import { Inventory } from "../reports/query/query_table.ts";
@@ -64,6 +61,7 @@ const fava_options = object({
   show_closed_accounts: boolean,
   show_accounts_with_zero_balance: boolean,
   show_accounts_with_zero_transactions: boolean,
+  show_metadata_indicators: boolean,
   locale: optional(string),
   uptodate_indicator_grey_lookback_days: number,
   insert_entry: array(
@@ -143,7 +141,7 @@ export const commodities_validator = array(
 export type Commodities = ValidationT<typeof commodities_validator>;
 
 export const context_validator = object({
-  entry: entryValidator,
+  entry: entry_validator,
   balances_before: optional(record(array(string))),
   balances_after: optional(record(array(string))),
 });
@@ -172,30 +170,25 @@ export const tree_report_validator = object({
   date_range: optional(date_range),
 });
 
-/** Validate a string of HTML and parse it into a document fragment. */
-export const html_fragment: Validator<DocumentFragment> = (json) =>
-  string(json).map(fragment_from_string);
-
-const account_report_journal = object({
-  type: constant("journal"),
-  charts: charts_validator,
-  journal: html_fragment,
+/** An entry in the account journal, with the change and balance of the account. */
+const account_journal_row = object({
+  entry: entry_validator,
+  change: record(decimal),
+  balance: record(decimal),
 });
 
-const account_report_tree = object({
-  type: constant("tree"),
-  charts: charts_validator,
+export const account_journal_page_validator = object({
+  journal: array(account_journal_row),
+  total_pages: number,
+});
+
+export const account_report_validator = object({
   interval_balances: array(account_hierarchy_validator),
   budgets: record(array(account_budget)),
   dates: array(date_range),
 });
 
-export const account_report_validator = tagged_union("type", {
-  journal: account_report_journal,
-  tree: account_report_tree,
-});
-
-/** Data for the account report, either the journal or the interval balances. */
+/** Data for the interval balances or changes account report. */
 export type AccountReportData = ValidationT<typeof account_report_validator>;
 
 export const statistics_validator = object({

@@ -8,7 +8,7 @@ import {
   Custom,
   Document,
   EntryMetadata,
-  entryValidator,
+  entry_validator,
   Note,
   Posting,
   Transaction,
@@ -19,48 +19,62 @@ import { Position } from "../src/entries/position.ts";
 import { formatter_context } from "../src/format.ts";
 
 test("metadata: basic operations", () => {
-  const meta = new EntryMetadata({ key: "value" });
+  const meta = new EntryMetadata([["key", "value"]]);
   equal(meta.is_empty(), false);
-  deepEqual(meta.toJSON(), { key: "value" });
+  deepEqual(meta.toJSON(), [["key", "value"]]);
   equal(meta.get("key"), "value");
   equal(meta.get("nokey"), undefined);
-  deepEqual(meta.entries(), [["key", "value", "str"]]);
+  deepEqual(meta.entries_with_type(), [["key", "value", "str"]]);
+  deepEqual(meta.entries_str(), [["key", "value"]]);
 
   const meta_empty = meta.delete("key");
   ok(meta_empty.is_empty());
 
   const meta_added = meta.add();
-  deepEqual(meta_added.entries(), [
+  deepEqual(meta_added.entries_with_type(), [
     ["key", "value", "str"],
     ["", "", "str"],
   ]);
 
   const meta_updated = meta.update_key("key", "newkey");
-  deepEqual(meta_updated.entries(), [["newkey", "value", "str"]]);
+  deepEqual(meta_updated.entries_with_type(), [["newkey", "value", "str"]]);
 
   const meta_added_updated = meta_added.update_key("key", "newkey");
-  deepEqual(meta_added_updated.entries(), [
+  deepEqual(meta_added_updated.entries_with_type(), [
     ["newkey", "value", "str"],
     ["", "", "str"],
+  ]);
+
+  // Renaming to an existing key replaces that item.
+  deepEqual(meta_added.update_key("", "key").toJSON(), [["key", ""]]);
+
+  const meta_none = new EntryMetadata([["key", null]]);
+  deepEqual(meta_none.entries_str(), [["key", null]]);
+  deepEqual(meta_none.entries_with_type(), [["key", "", "None"]]);
+
+  // Setting an existing key keeps its position.
+  deepEqual(meta_added.set("key", "other").toJSON(), [
+    ["key", "other"],
+    ["", ""],
   ]);
 });
 
 test("metadata: validate JSON with fallback", () => {
-  const json = {
-    boolean: true,
-    false: false,
-    key: "value",
-    null: null,
-    number: 10,
-    decimal: { t: "Decimal", value: "0.1234567891011121314151617" },
-    decimal_string: "10.00",
-    date: { t: "date", value: "2022-12-12" },
-    amount: { t: "Amount", number: "10.10", currency: "USD" },
-    unsupported: [],
-  };
+  const json = [
+    ["boolean", true],
+    ["false", false],
+    ["key", "value"],
+    ["null", null],
+    ["number", 10],
+    ["decimal", { t: "Decimal", value: "0.1234567891011121314151617" }],
+    ["decimal_string", "10.00"],
+    ["date", { t: "date", value: "2022-12-12" }],
+    ["amount", { t: "Amount", number: "10.10", currency: "USD" }],
+    ["unsupported", []],
+  ];
   const meta = EntryMetadata.validator(json).unwrap();
   equal(meta.get("null"), null);
-  deepEqual(meta.entries(), [
+  deepEqual(meta.entries_with_type(), [
     ["boolean", "TRUE", "bool"],
     ["false", "FALSE", "bool"],
     ["key", "value", "str"],
@@ -72,10 +86,10 @@ test("metadata: validate JSON with fallback", () => {
     ["amount", "10.10 USD", "Amount"],
     ["unsupported", "Unsupported metadata value", "str"],
   ]);
-  deepEqual(JSON.parse(JSON.stringify(meta)), {
-    ...json,
-    unsupported: "Unsupported metadata value",
-  });
+  deepEqual(JSON.parse(JSON.stringify(meta)), [
+    ...json.slice(0, -1),
+    ["unsupported", "Unsupported metadata value"],
+  ]);
 });
 
 test("metadata: set from string with auto-detected type", () => {
@@ -126,10 +140,10 @@ test("metadata: possible types for a string", () => {
 
 test("metadata: get filename and lineno", () => {
   const meta = new EntryMetadata();
-  const meta_with_position = new EntryMetadata({
-    filename: "/path",
-    lineno: 100,
-  });
+  const meta_with_position = new EntryMetadata([
+    ["filename", "/path"],
+    ["lineno", 100],
+  ]);
   equal(meta_with_position.filename, "/path");
   equal(meta_with_position.lineno, "100");
   equal(meta.filename, "");
@@ -180,6 +194,14 @@ test("create amounts, cost, and positions from JSON data", () => {
   const ctx = formatter_context(false, null, {});
   equal(amt.str(ctx), "10.00 EUR");
   equal(cost.str(ctx), '10.00 EUR, 2012-12-12, "a label"');
+  equal(cost.str(ctx, true), '10 EUR, 2012-12-12, "a label"');
+  equal(
+    new Cost("1.5", "USD", null, "").str(
+      formatter_context(true, null, {}),
+      true,
+    ),
+    "X.X USD",
+  );
 });
 
 test("entries: create changed copies", () => {
@@ -199,9 +221,12 @@ test("entries: create changed copies", () => {
 });
 
 test("create entries from JSON data", () => {
-  const balance = entryValidator({
+  const balance = entry_validator({
     t: "Balance",
-    meta: { filename: "/home/test/test.beancount", lineno: 1 },
+    meta: [
+      ["filename", "/home/test/test.beancount"],
+      ["lineno", 1],
+    ],
     date: "2022-12-12",
     entry_hash: "ENTRY_HASH",
     account: "Expenses:Food",
@@ -209,9 +234,12 @@ test("create entries from JSON data", () => {
   }).unwrap();
   ok(balance instanceof Balance);
 
-  const doc = entryValidator({
+  const doc = entry_validator({
     t: "Document",
-    meta: { filename: "/home/test/test.beancount", lineno: 1 },
+    meta: [
+      ["filename", "/home/test/test.beancount"],
+      ["lineno", 1],
+    ],
     date: "2022-12-12",
     entry_hash: "ENTRY_HASH",
     account: "Expenses:Food",
@@ -221,9 +249,12 @@ test("create entries from JSON data", () => {
   }).unwrap();
   ok(doc instanceof Document);
 
-  const note = entryValidator({
+  const note = entry_validator({
     t: "Note",
-    meta: { filename: "/home/test/test.beancount", lineno: 1 },
+    meta: [
+      ["filename", "/home/test/test.beancount"],
+      ["lineno", 1],
+    ],
     date: "2022-12-12",
     entry_hash: "ENTRY_HASH",
     account: "Expenses:Food",
@@ -241,17 +272,20 @@ test("create entries from JSON data", () => {
   ];
   const raw_custom = {
     t: "Custom",
-    meta: { filename: "/home/test/test.beancount", lineno: 1 },
+    meta: [
+      ["filename", "/home/test/test.beancount"],
+      ["lineno", 1],
+    ],
     date: "2022-12-12",
     entry_hash: "ENTRY_HASH",
     type: "some-type",
     values: custom_values,
   };
-  const custom = entryValidator(raw_custom).unwrap();
+  const custom = entry_validator(raw_custom).unwrap();
   ok(custom instanceof Custom);
   deepEqual(custom.values, custom_values);
   ok(
-    entryValidator({
+    entry_validator({
       ...raw_custom,
       values: [{ number: "10", currency: "USD" }],
     }).is_err,
@@ -259,7 +293,10 @@ test("create entries from JSON data", () => {
 
   const raw = {
     t: "Transaction",
-    meta: { filename: "/home/test/test.beancount", lineno: 1 },
+    meta: [
+      ["filename", "/home/test/test.beancount"],
+      ["lineno", 1],
+    ],
     date: "2022-12-12",
     entry_hash: "ENTRY_HASH",
     flag: "*",
@@ -268,12 +305,12 @@ test("create entries from JSON data", () => {
     tags: [],
     links: [],
     postings: [
-      { account: "Expenses:Food", amount: "", flag: "", meta: {} },
-      { account: "Assets:Cash", amount: "-5.15 EUR", flag: "!", meta: {} },
-      { account: "Assets:Cash", amount: "-5.15 EUR", flag: "", meta: {} },
+      { account: "Expenses:Food", amount: "", flag: "", meta: [] },
+      { account: "Assets:Cash", amount: "-5.15 EUR", flag: "!", meta: [] },
+      { account: "Assets:Cash", amount: "-5.15 EUR", flag: "", meta: [] },
     ],
   };
-  const transaction = entryValidator(raw).unwrap();
+  const transaction = entry_validator(raw).unwrap();
   ok(transaction instanceof Transaction);
   const json: unknown = JSON.parse(JSON.stringify(transaction));
   deepEqual(Object.keys(raw), Object.keys(json as Record<string, unknown>));
@@ -281,7 +318,10 @@ test("create entries from JSON data", () => {
 
   const raw_with_null_meta_postings = {
     t: "Transaction",
-    meta: { filename: "/home/test/test.beancount", lineno: 1 },
+    meta: [
+      ["filename", "/home/test/test.beancount"],
+      ["lineno", 1],
+    ],
     date: "2022-12-12",
     entry_hash: "ENTRY_HASH",
     flag: "*",
@@ -290,12 +330,12 @@ test("create entries from JSON data", () => {
     tags: [],
     links: [],
     postings: [
-      { account: "Expenses:Food", amount: "", meta: {} },
+      { account: "Expenses:Food", amount: "", meta: [] },
       { account: "Assets:Cash", amount: "-5.15 EUR", meta: null },
       { account: "Assets:Cash", amount: "-5.15 EUR" },
     ],
   };
-  const transaction_with_null_meta = entryValidator(
+  const transaction_with_null_meta = entry_validator(
     raw_with_null_meta_postings,
   ).unwrap();
   ok(transaction_with_null_meta instanceof Transaction);

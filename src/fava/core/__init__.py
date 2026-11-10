@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from datetime import date
 from datetime import timedelta
 from functools import cached_property
 from functools import lru_cache
-from itertools import islice
 from itertools import takewhile
 from pathlib import Path
+from threading import Lock
 from typing import TYPE_CHECKING
 
 from beancount.utils.encryption import is_encrypted_file
@@ -57,11 +56,9 @@ if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Mapping
     from collections.abc import Sequence
     from decimal import Decimal
-    from typing import Literal
 
     from fava.beans.abc import Directive
     from fava.beans.types import BeancountOptions
-    from fava.core.conversion import Conversion
     from fava.core.fava_options import FavaOptions
     from fava.core.group_entries import EntriesByType
     from fava.core.inventory import SimpleCounterInventory
@@ -93,14 +90,6 @@ class StatementMetadataInvalidError(FavaAPIError):
         )
 
 
-@dataclass(frozen=True, slots=True)
-class JournalPage:
-    """A page of journal entries."""
-
-    entries: Sequence[tuple[int, Directive]]
-    total_pages: int
-
-
 class FilteredLedger:
     """Filtered Beancount ledger."""
 
@@ -108,7 +97,7 @@ class FilteredLedger:
         "__dict__",  # for the cached_property decorator
         "_date_first",
         "_date_last",
-        "_pages",
+        "account_journal",
         "date_range",
         "entries",
         "ledger",
@@ -134,14 +123,7 @@ class FilteredLedger:
         """
         self.ledger = ledger
         self.date_range: DateRange | None = None
-        self._pages: (
-            tuple[
-                int,
-                Literal["asc", "desc"],
-                list[Sequence[tuple[int, Directive]]],
-            ]
-            | None
-        ) = None
+        self.account_journal = lru_cache(maxsize=4)(self._account_journal)
 
         entries = ledger.all_entries
         if account:
@@ -209,6 +191,54 @@ class FilteredLedger:
         tree.cap(self.ledger.options)
         return tree
 
+    @listify
+    def _account_journal(
+        self,
+        account_name: str,
+        conversion: str,
+        *,
+        with_children: bool,
+    ) -> Iterable[
+        tuple[Directive, SimpleCounterInventory, SimpleCounterInventory]
+    ]:
+        """Journal for an account (cached as `account_journal`).
+
+        Args:
+            account_name: An account name.
+            conversion: The conversion to use.
+            with_children: Whether to include postings of subaccounts of
+                           the account.
+
+        Yields:
+            Tuples of ``(entry, change, balance)``.
+        """
+        conv = conversion_from_str(conversion)
+        relevant_account = account_tester(
+            account_name, with_children=with_children
+        )
+
+        prices = self.ledger.prices
+        balance = CounterInventory()
+        for entry in self.journal_entries:
+            change = CounterInventory()
+            entry_is_relevant = False
+            postings = getattr(entry, "postings", None)
+            if postings is not None:
+                for posting in postings:
+                    if relevant_account(posting.account):
+                        entry_is_relevant = True
+                        balance.add_position(posting)
+                        change.add_position(posting)
+            elif any(relevant_account(a) for a in get_entry_accounts(entry)):
+                entry_is_relevant = True
+
+            if entry_is_relevant:
+                yield (
+                    entry,
+                    conv.apply(change, prices, entry.date),
+                    conv.apply(balance, prices, entry.date),
+                )
+
     def interval_ranges(self, interval: Interval) -> Sequence[DateRange]:
         """Yield date ranges corresponding to interval boundaries.
 
@@ -258,50 +288,12 @@ class FilteredLedger:
             return False
         return close_date < date_range.end if date_range else True
 
-    def paginate_journal(
-        self,
-        page: int,
-        per_page: int = 1000,
-        order: Literal["asc", "desc"] = "desc",
-    ) -> JournalPage | None:
-        """Get entries for a journal page with pagination info.
-
-        Args:
-            page: Page number (1-indexed).
-            order: Datewise order to sort in
-            per_page: Number of entries per page.
-
-        Returns:
-            A JournalPage, containing a list of entries as (global_index,
-            directive) tuples in reverse chronological order and the total
-            number of pages.
-        """
-        if (
-            self._pages is None
-            or self._pages[0] != per_page
-            or self._pages[1] != order
-        ):
-            pages: list[Sequence[tuple[int, Directive]]] = []
-            enumerated = list(enumerate(self.journal_entries))
-            entries = (
-                iter(enumerated) if order == "asc" else reversed(enumerated)
-            )
-            while batch := tuple(islice(entries, per_page)):
-                pages.append(batch)
-            if not pages:
-                pages.append([])
-            self._pages = (per_page, order, pages)
-        _per_pages, _order, pages = self._pages
-        total = len(pages)
-        if page > total:
-            return None
-        return JournalPage(pages[page - 1], total)
-
 
 class FavaLedger:
     """Interface for a Beancount ledger."""
 
     __slots__ = (
+        "_changed_lock",
         "_is_encrypted",
         "accounts",
         "accounts",
@@ -407,6 +399,7 @@ class FavaLedger:
         self.misc = FavaMisc(self)
         self.query_shell = QueryShell(self)
 
+        self._changed_lock = Lock()
         self.watcher = choose_watcher_for_path(
             Path(path),
             force_polling=poll_watcher,
@@ -528,10 +521,13 @@ class FavaLedger:
         # We can't reload an encrypted file, so act like it never changes.
         if self._is_encrypted:  # pragma: no cover
             return False
-        changed = self.watcher.check()
-        if changed:
-            self.load_file()
-        return changed
+        # Serialise concurrent requests so that none reads a half-reloaded
+        # ledger while another one is reloading it.
+        with self._changed_lock:
+            changed = self.watcher.check()
+            if changed:
+                self.load_file()
+            return changed
 
     def interval_balances(
         self,
@@ -572,57 +568,6 @@ class FavaLedger:
         ]
 
         return interval_balances, interval_ranges
-
-    @listify
-    def account_journal(
-        self,
-        filtered: FilteredLedger,
-        account_name: str,
-        conversion: str | Conversion,
-        *,
-        with_children: bool,
-    ) -> Iterable[
-        tuple[int, Directive, SimpleCounterInventory, SimpleCounterInventory]
-    ]:
-        """Journal for an account.
-
-        Args:
-            filtered: The currently filtered ledger.
-            account_name: An account name.
-            conversion: The conversion to use.
-            with_children: Whether to include postings of subaccounts of
-                           the account.
-
-        Yields:
-            Tuples of ``(index, entry, change, balance)``.
-        """
-        conv = conversion_from_str(conversion)
-        relevant_account = account_tester(
-            account_name, with_children=with_children
-        )
-
-        prices = self.prices
-        balance = CounterInventory()
-        for index, entry in enumerate(filtered.journal_entries):
-            change = CounterInventory()
-            entry_is_relevant = False
-            postings = getattr(entry, "postings", None)
-            if postings is not None:
-                for posting in postings:
-                    if relevant_account(posting.account):
-                        entry_is_relevant = True
-                        balance.add_position(posting)
-                        change.add_position(posting)
-            elif any(relevant_account(a) for a in get_entry_accounts(entry)):
-                entry_is_relevant = True
-
-            if entry_is_relevant:
-                yield (
-                    index,
-                    entry,
-                    conv.apply(change, prices, entry.date),
-                    conv.apply(balance, prices, entry.date),
-                )
 
     def _get_entry(self, entry_hash: str) -> Directive:
         """Find an entry.

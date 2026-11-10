@@ -3,29 +3,29 @@
   "entry_hash": "ENTRY_HASH",
   "flag": "*",
   "links": [],
-  "meta": {
-    "__tolerances__": { "USD": "0.005" },
-    "filename": "TEST_DATA_DIR/long-example.beancount",
-    "lineno": 729
-  },
+  "meta": [
+    ["filename", "TEST_DATA_DIR/long-example.beancount"],
+    ["lineno", 729],
+    ["__tolerances__", { "USD": "0.005" }]
+  ],
   "narration": "",
   "payee": "EDISON POWER",
   "postings": [
     {
       "account": "Assets:US:BofA:Checking",
       "amount": "-65.00 USD",
-      "meta": {
-        "filename": "TEST_DATA_DIR/long-example.beancount",
-        "lineno": 730
-      }
+      "meta": [
+        ["filename", "TEST_DATA_DIR/long-example.beancount"],
+        ["lineno", 730]
+      ]
     },
     {
       "account": "Expenses:Home:Electricity",
       "amount": "65.00 USD",
-      "meta": {
-        "filename": "TEST_DATA_DIR/long-example.beancount",
-        "lineno": 731
-      }
+      "meta": [
+        ["filename", "TEST_DATA_DIR/long-example.beancount"],
+        ["lineno", 731]
+      ]
     }
   ],
   "t": "Transaction",

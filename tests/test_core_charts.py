@@ -3,6 +3,9 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from markupsafe import Markup
+
+from fava.core.charts import dumps
 from fava.core.conversion import AT_COST
 from fava.util.date import Day
 from fava.util.date import Month
@@ -121,3 +124,7 @@ def test_interval_totals_sibling_with_shared_prefix(
         filtered, Month, "Expenses:Others", "EUR"
     ):
         assert set(interval.account_balances) == {"Expenses:Others"}
+
+
+def test_dumps_markup() -> None:
+    assert dumps({"a": Markup("<b>")}) == '{"a":"<b>"}'

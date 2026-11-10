@@ -34,9 +34,17 @@ export class Cost {
     return Number(this.number);
   }
 
-  /** Render to a string (formatted with the precision of the currency). */
-  str($ctx: FormatterContext): string {
-    const strs = [$ctx.amount(this.num, this.currency)];
+  /**
+   * Render to a string like `10.00 USD, 2022-01-01, "label"`.
+   * @param raw - Show the number as in the input file instead of formatting it
+   *              with the precision of the currency.
+   */
+  str($ctx: FormatterContext, raw = false): string {
+    const strs = [
+      raw
+        ? `${$ctx.raw(this.number)} ${this.currency}`
+        : $ctx.amount(this.num, this.currency),
+    ];
     if (this.date != null) {
       strs.push(this.date);
     }

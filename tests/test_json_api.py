@@ -794,12 +794,12 @@ def test_api_add_entries(
                 "tags": [],
                 "links": [],
                 "narration": "",
-                "meta": {"filename": "/path/to/import.csv", "lineno": 42},
+                "meta": [["filename", "/path/to/import.csv"], ["lineno", 42]],
                 "postings": [
                     {
                         "account": "Assets:US:ETrade:Cash",
                         "amount": "100 USD",
-                        "meta": {"lineno": 1},
+                        "meta": [["lineno", 1]],
                     },
                     {"account": "Assets:US:ETrade:GLD"},
                 ],
@@ -812,7 +812,7 @@ def test_api_add_entries(
                 "tags": [],
                 "links": [],
                 "narration": "",
-                "meta": {},
+                "meta": [],
                 "postings": [
                     {"account": "Assets:US:ETrade:Cash", "amount": "100 USD"},
                     {"account": "Assets:US:ETrade:GLD"},
@@ -826,7 +826,7 @@ def test_api_add_entries(
                 "tags": [],
                 "links": [],
                 "narration": "Test",
-                "meta": {},
+                "meta": [],
                 "postings": [
                     {"account": "Assets:US:ETrade:Cash", "amount": "100 USD"},
                     {"account": "Assets:US:ETrade:GLD"},
@@ -947,11 +947,51 @@ def test_api_commodities_empty(
     assert not data
 
 
+def test_api_journal_page(test_client: FlaskClient) -> None:
+    response = test_client.get(
+        "/long-example/api/journal_page?page=1&order=asc"
+    )
+    data = assert_api_success(response)
+    assert isinstance(data, dict)
+    assert data["page"] == 1
+    assert data["entries"]
+
+
 def test_api_journal_page_not_found(
     test_client: FlaskClient,
 ) -> None:
     response = test_client.get(
         "/long-example/api/journal_page?page=1000&order=desc"
+    )
+    assert_api_error(response, status=HTTPStatus.NOT_FOUND)
+
+
+def test_api_account_journal_page(test_client: FlaskClient) -> None:
+    page = assert_api_success(
+        test_client.get(
+            "/long-example/api/account_journal_page",
+            query_string={
+                "account_name": "Assets",
+                "page": 1,
+                "order": "desc",
+            },
+        )
+    )
+    assert isinstance(page, dict)
+    assert page["total_pages"] == 1
+
+    page_asc = assert_api_success(
+        test_client.get(
+            "/long-example/api/account_journal_page",
+            query_string={"account_name": "Assets", "page": 1, "order": "asc"},
+        )
+    )
+    assert isinstance(page_asc, dict)
+    assert page_asc["journal"] == page["journal"][::-1]
+
+    response = test_client.get(
+        "/long-example/api/account_journal_page",
+        query_string={"account_name": "Assets", "page": 2, "order": "desc"},
     )
     assert_api_error(response, status=HTTPStatus.NOT_FOUND)
 
@@ -975,17 +1015,15 @@ def test_api_account_report_empty(
     """A filter matching no entries gives empty interval balances."""
     response = test_client.get(
         "/long-example/api/account_report",
-        query_string={"a": "Assets", "r": "balances", "filter": "payee:asdf"},
+        query_string={
+            "account_name": "Assets",
+            "accumulate": True,
+            "filter": "payee:asdf",
+        },
     )
     data = assert_api_success(response)
     assert isinstance(data, dict)
-    assert data == {
-        "budgets": {},
-        "charts": data["charts"],
-        "dates": [],
-        "interval_balances": [],
-        "type": "tree",
-    }
+    assert data == {"budgets": {}, "dates": [], "interval_balances": []}
 
 
 def test_api_filter_error(
@@ -1013,17 +1051,26 @@ def test_api_filter_error(
             "/long-example/api/balance_sheet?conversion=at_value",
         ),
         (
-            "account_report_off_by_one_journal",
+            "account_charts_off_by_one",
             (
-                "/off-by-one/api/account_report"
-                "?interval=day&conversion=at_value&a=Assets"
+                "/off-by-one/api/account_charts"
+                "?interval=day&conversion=at_value&account_name=Assets"
+            ),
+        ),
+        (
+            "account_journal_page_off_by_one",
+            (
+                "/off-by-one/api/account_journal_page"
+                "?interval=day&conversion=at_value&account_name=Assets"
+                "&page=1&order=desc"
             ),
         ),
         (
             "account_report_off_by_one",
             (
                 "/off-by-one/api/account_report"
-                "?interval=day&conversion=at_value&a=Assets&r=balances"
+                "?interval=day&conversion=at_value&account_name=Assets"
+                "&accumulate=true"
             ),
         ),
         ("statistics", "/long-example/api/statistics"),

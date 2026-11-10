@@ -1,60 +1,43 @@
-import { range } from "d3-array";
 import { get as store_get } from "svelte/store";
 
 import { get_journal_page } from "../../api/index.ts";
 import { _ } from "../../i18n.ts";
-import { shallow_equal } from "../../lib/equals.ts";
-import { log_error } from "../../log.ts";
-import { notify_err } from "../../notifications.ts";
+import type { SortOrder } from "../../sort/index.ts";
 import { get_url_filters } from "../../stores/filters.ts";
-import { type JournalSort, journal_sort } from "../../stores/journal.ts";
+import { journal_sort } from "../../stores/journal.ts";
 import { Route } from "../route.ts";
-import Journal from "./Journal.svelte";
+import type { JournalRow } from "./entry.ts";
+import JournalTable from "./JournalTable.svelte";
+import { fetch_more_pages } from "./pages.ts";
+import { fetch_order } from "./sort.ts";
 
 export interface JournalReportProps {
-  journal: DocumentFragment;
-  initial_sort: JournalSort;
-  all_pages: Promise<DocumentFragment | null>[];
+  rows: readonly JournalRow[];
+  more_rows: Promise<readonly JournalRow[]> | null;
+  fetched_order: SortOrder;
 }
 
 export const journal = new Route<JournalReportProps>(
   "journal",
-  Journal,
+  JournalTable,
   async (url, signal) => {
     const filters = get_url_filters(url);
-    const $journal_sort = store_get(journal_sort);
-    const order = shallow_equal($journal_sort, ["date", "asc"])
-      ? "asc"
-      : "desc";
-    const { journal, total_pages } = await get_journal_page(
+    const order = fetch_order(store_get(journal_sort));
+    const { entries, total_pages } = await get_journal_page(
       { ...filters, page: 1, order },
       signal,
     );
 
-    let error_shown = false;
-    const pages = range(2, total_pages + 1);
-    const all_pages = pages.map(async (page) => {
-      return get_journal_page({ ...filters, page, order }, signal).then(
-        (res) => res.journal,
-        (error: unknown) => {
-          if (signal.aborted) {
-            return null;
-          }
-          log_error(`Failed to fetch page ${page.toString()}`, error);
-          if (!error_shown) {
-            notify_err(new Error("Failed to fetch some journal pages"));
-            error_shown = true;
-          }
-          return null;
-        },
-      );
-    });
+    const more_rows = fetch_more_pages(
+      total_pages,
+      async (page) =>
+        get_journal_page({ ...filters, page, order }, signal).then(
+          (res) => res.entries,
+        ),
+      signal,
+    );
 
-    return {
-      journal,
-      initial_sort: ["date", order],
-      all_pages,
-    };
+    return { rows: entries, more_rows, fetched_order: order };
   },
   () => _("Journal"),
 );

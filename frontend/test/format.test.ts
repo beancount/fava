@@ -50,6 +50,9 @@ test("formatter context", () => {
   const incognito_ctx = formatter_context(true, null, { USD: 4 });
   equal(incognito_ctx.num(10, "EUR"), "XX.XX");
   equal(incognito_ctx.num(10, "USD"), "XX.XXXX");
+
+  equal(ctx.raw("10.000"), "10.000");
+  equal(incognito_ctx.raw("10.000"), "XX.XXX");
 });
 
 test("date formatting: days", () => {

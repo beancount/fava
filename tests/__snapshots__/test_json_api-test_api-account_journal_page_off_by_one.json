@@ -1,0 +1,121 @@
+{
+  "journal": [
+    {
+      "balance": { "USD": "101" },
+      "change": { "USD": "1" },
+      "entry": {
+        "date": "2022-01-01",
+        "entry_hash": "ENTRY_HASH",
+        "flag": "*",
+        "links": [],
+        "meta": [
+          ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+          ["lineno", 12],
+          ["__tolerances__", {}]
+        ],
+        "narration": "Buy",
+        "payee": "",
+        "postings": [
+          {
+            "account": "Assets:Cash",
+            "amount": "-100 USD",
+            "meta": [
+              ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+              ["lineno", 13]
+            ],
+            "units": { "currency": "USD", "number": "-100" }
+          },
+          {
+            "account": "Assets:Commodity",
+            "amount": "1 COM {100 USD, 2022-01-01}",
+            "cost": {
+              "currency": "USD",
+              "date": "2022-01-01",
+              "label": null,
+              "number": "100"
+            },
+            "meta": [
+              ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+              ["lineno", 14]
+            ],
+            "units": { "currency": "COM", "number": "1" }
+          }
+        ],
+        "t": "Transaction",
+        "tags": []
+      }
+    },
+    {
+      "balance": { "USD": "100" },
+      "change": { "USD": "100" },
+      "entry": {
+        "date": "2022-01-01",
+        "entry_hash": "ENTRY_HASH",
+        "flag": "*",
+        "links": [],
+        "meta": [
+          ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+          ["lineno", 8],
+          ["__tolerances__", {}]
+        ],
+        "narration": "Transfer",
+        "payee": "",
+        "postings": [
+          {
+            "account": "Assets:Cash",
+            "amount": "100 USD",
+            "meta": [
+              ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+              ["lineno", 9]
+            ],
+            "units": { "currency": "USD", "number": "100" }
+          },
+          {
+            "account": "Income:All",
+            "amount": "-100 USD",
+            "meta": [
+              ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+              ["lineno", 10]
+            ],
+            "units": { "currency": "USD", "number": "-100" }
+          }
+        ],
+        "t": "Transaction",
+        "tags": []
+      }
+    },
+    {
+      "balance": {},
+      "change": {},
+      "entry": {
+        "account": "Assets:Cash",
+        "booking": null,
+        "currencies": ["USD"],
+        "date": "2022-01-01",
+        "entry_hash": "ENTRY_HASH",
+        "meta": [
+          ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+          ["lineno", 5]
+        ],
+        "t": "Open"
+      }
+    },
+    {
+      "balance": {},
+      "change": {},
+      "entry": {
+        "account": "Assets:Commodity",
+        "booking": null,
+        "currencies": ["COM"],
+        "date": "2022-01-01",
+        "entry_hash": "ENTRY_HASH",
+        "meta": [
+          ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+          ["lineno", 4]
+        ],
+        "t": "Open"
+      }
+    }
+  ],
+  "total_pages": 1
+}

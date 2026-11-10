@@ -44,7 +44,6 @@ from werkzeug.utils import secure_filename
 from fava import LOCALES
 from fava import template_filters
 from fava._ctx_globals_class import Context
-from fava.beans import funcs
 from fava.context import g
 from fava.core import FavaLedger
 from fava.core.charts import FavaJSONProvider
@@ -225,11 +224,7 @@ def _setup_template_config(fava_app: Flask, *, incognito: bool) -> None:
     }
 
     # Add template filters
-    fava_app.add_template_filter(funcs.hash_entry)
-    fava_app.add_template_filter(template_filters.basename)
-    fava_app.add_template_filter(template_filters.flag_to_type)
     fava_app.add_template_filter(template_filters.format_currency)
-    fava_app.add_template_filter(template_filters.meta_items)
     fava_app.add_template_filter(
         template_filters.replace_numbers
         if incognito

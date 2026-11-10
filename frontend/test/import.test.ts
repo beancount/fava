@@ -12,7 +12,7 @@ import { group_entries } from "../src/reports/import/group.ts";
 
 function transaction(payee: string, accounts: string[], duplicate = false) {
   return new Transaction(
-    new EntryMetadata(duplicate ? { __duplicate__: true } : {}),
+    new EntryMetadata(duplicate ? [["__duplicate__", true]] : []),
     "2022-12-12",
     "",
     "*",

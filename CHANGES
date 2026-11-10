@@ -10,6 +10,10 @@ Metadata values keep their type (string, number, amount, date, boolean) when
 edited in the entry form - the type is auto-detected from the entered value and
 can be changed with a dropdown (e.g. to store "10.00" as a string).
 
+The journal is now rendered in the frontend. The `_journal_table.html` template
+and the `basename`, `flag_to_type`, `hash_entry` and `meta_items` template
+filters were removed.
+
 v1.31 (2026-11-10)
 ------------------
 
