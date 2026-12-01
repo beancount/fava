@@ -5,9 +5,7 @@ import { range } from "d3-array";
 import { type ComponentProps, flushSync, mount, unmount } from "svelte";
 
 import AutocompleteInput from "../src/components/AutocompleteInput.svelte";
-import { setup_jsdom, user_events } from "./dom.ts";
-
-test.beforeEach(setup_jsdom);
+import { user_events } from "./dom.ts";
 
 /** Mount the `AutocompleteInput` component, with some defaults if not set and return the `<input>`. */
 function mount_autocomplete(
