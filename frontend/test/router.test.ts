@@ -5,14 +5,11 @@ import { get as store_get } from "svelte/store";
 
 import ReportLoadError from "../src/reports/ReportLoadError.svelte";
 import { type FrontendRoute, Route } from "../src/reports/route.ts";
-import type { Router } from "../src/router.ts";
+import { Router } from "../src/router.ts";
 import { raw_page_title } from "../src/sidebar/page-title.ts";
-import { setup_jsdom } from "./dom.ts";
 import { initialise_ledger_data } from "./helpers.ts";
 
 test.before(initialise_ledger_data);
-test.beforeEach(setup_jsdom);
-
 interface Props {
   title: string;
   error: Error;
@@ -68,15 +65,13 @@ async function popstate(): Promise<void> {
  *
  * It is destroyed at the end of the test to remove its event listeners.
  */
-async function init_router(
+function init_router(
   t: TestContext,
   url: string,
   routes: FrontendRoute[],
-): Promise<{ router: Router; init: Promise<void> }> {
-  // Import dynamically since the module creates a router, which needs a DOM.
-  const router_module = await import("../src/router.ts");
+): { router: Router; init: Promise<void> } {
   window.history.pushState(null, "", url);
-  const router = new router_module.Router();
+  const router = new Router();
   t.after(() => {
     router.destroy();
   });
@@ -109,7 +104,7 @@ test("router - navigation aborts the previous report load", async (t) => {
   const start = deferred_route("start");
   const slow = deferred_route("slow");
   const fast = deferred_route("fast");
-  const { router, init } = await init_router(t, `${base}start/`, [
+  const { router, init } = init_router(t, `${base}start/`, [
     start.route,
     slow.route,
     fast.route,
@@ -145,7 +140,7 @@ test("router - navigation aborts the previous report load", async (t) => {
 test("router - reload restarts a pending navigation", async (t) => {
   const slow = deferred_route("slow");
   const fast = deferred_route("fast");
-  const { router, init } = await init_router(t, `${base}fast/`, [
+  const { router, init } = init_router(t, `${base}fast/`, [
     slow.route,
     fast.route,
   ]);
@@ -170,7 +165,7 @@ test("router - going back and forward aborts the pending load", async (t) => {
   const slow = deferred_route("slow");
   const fast = deferred_route("fast");
   window.history.pushState(null, "", `${base}fast/`);
-  const { router, init } = await init_router(t, `${base}slow/`, [
+  const { router, init } = init_router(t, `${base}slow/`, [
     slow.route,
     fast.route,
   ]);
