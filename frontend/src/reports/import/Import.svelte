@@ -160,9 +160,9 @@
 
 {#if $import_config == null}
   <p>
-    No importers configured. See <a href={$url_for("help/import")}
-      >Help (Import)</a
-    > for more information.
+    No importers configured. See <a href={$url_for("help/import")}>
+      Help (Import)
+    </a> for more information.
   </p>
 {:else}
   <Extract bind:entries close={close_extract} {save} {save_group} />

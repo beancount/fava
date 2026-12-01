@@ -71,9 +71,9 @@
           <td class="num">
             {#if inventory}
               {#each Object.entries(inventory.value) as [currency, number] (currency)}
-                <span title={$currency_name(currency)}
-                  >{$ctx.amount(number, currency)}</span
-                >
+                <span title={$currency_name(currency)}>
+                  {$ctx.amount(number, currency)}
+                </span>
                 <br />
               {/each}
             {/if}

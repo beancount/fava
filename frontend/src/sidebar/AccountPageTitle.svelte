@@ -18,8 +18,9 @@
 
 <span class="droptarget" data-account-name={account}>
   {#each parts as name, index (index)}
-    <a href={$url_for_account(name)} title={name}>{leaf(name)}</a
-    >{#if index < parts.length - 1}:{/if}
+    <a href={$url_for_account(name)} title={name}>
+      {leaf(name)}
+    </a>{#if index < parts.length - 1}:{/if}
   {/each}
   <AccountIndicator {account} />
   {#if last}

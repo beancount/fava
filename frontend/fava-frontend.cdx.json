@@ -138,10 +138,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40lezer/common@1.5.5",
+      "bom-ref": "pkg:npm/%40lezer/common@1.5.6",
       "name": "@lezer/common",
-      "version": "1.5.5",
-      "purl": "pkg:npm/%40lezer/common@1.5.5",
+      "version": "1.5.6",
+      "purl": "pkg:npm/%40lezer/common@1.5.6",
       "licenses": [
         {
           "expression": "MIT"
@@ -366,10 +366,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/style-mod@4.1.4",
+      "bom-ref": "pkg:npm/style-mod@4.1.5",
       "name": "style-mod",
-      "version": "4.1.4",
-      "purl": "pkg:npm/style-mod@4.1.4",
+      "version": "4.1.5",
+      "purl": "pkg:npm/style-mod@4.1.5",
       "licenses": [
         {
           "expression": "MIT"
@@ -378,10 +378,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/svelte@5.57.3",
+      "bom-ref": "pkg:npm/svelte@5.59.1",
       "name": "svelte",
-      "version": "5.57.3",
-      "purl": "pkg:npm/svelte@5.57.3",
+      "version": "5.59.1",
+      "purl": "pkg:npm/svelte@5.59.1",
       "licenses": [
         {
           "expression": "MIT"
