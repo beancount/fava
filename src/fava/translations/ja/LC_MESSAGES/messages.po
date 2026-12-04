@@ -1,6 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Fava\n"
+"Language-Team: Japanese <https://hosted.weblate.org/projects/fava/fava/ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -285,7 +286,7 @@ msgid "Move or rename document"
 msgstr "文書の移動または名前変更"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:108
+#: frontend/src/reports/import/FileList.svelte:114
 msgid "Move"
 msgstr ""
 
@@ -344,7 +345,7 @@ msgstr "行"
 msgid "Show source %(file)s:%(lineno)s"
 msgstr "ソース表示 %(file)s:%(lineno)s"
 
-#: frontend/src/reports/errors/Errors.svelte:77
+#: frontend/src/reports/errors/Errors.svelte:78
 msgid "No errors."
 msgstr "エラーはありません。"
 
@@ -455,15 +456,15 @@ msgstr "ソース"
 msgid "Delete this file?"
 msgstr "このファイルを削除しますか？"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Continue"
 msgstr "続ける"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Extract"
 msgstr "抽出"
 
-#: frontend/src/reports/import/FileList.svelte:130
+#: frontend/src/reports/import/FileList.svelte:136
 msgid "Clear"
 msgstr "クリア"
 

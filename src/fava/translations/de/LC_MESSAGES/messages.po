@@ -283,7 +283,7 @@ msgid "Move or rename document"
 msgstr "Dokument verschieben oder umbenennen"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:108
+#: frontend/src/reports/import/FileList.svelte:114
 msgid "Move"
 msgstr "Verschieben"
 
@@ -342,7 +342,7 @@ msgstr "Zeile"
 msgid "Show source %(file)s:%(lineno)s"
 msgstr "Quelldatei anzeigen: %(file)s:%(lineno)s"
 
-#: frontend/src/reports/errors/Errors.svelte:77
+#: frontend/src/reports/errors/Errors.svelte:78
 msgid "No errors."
 msgstr "Keine Fehler."
 
@@ -451,15 +451,15 @@ msgstr "Quellcode"
 msgid "Delete this file?"
 msgstr "Diese Datei entfernen?"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Continue"
 msgstr "Fortsetzen"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Extract"
 msgstr "Extrahieren"
 
-#: frontend/src/reports/import/FileList.svelte:130
+#: frontend/src/reports/import/FileList.svelte:136
 msgid "Clear"
 msgstr "Leeren"
 

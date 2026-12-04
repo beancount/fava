@@ -1,6 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Fava\n"
+"Language-Team: Persian <https://hosted.weblate.org/projects/fava/fava/fa/>\n"
 "Language: fa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -283,7 +284,7 @@ msgid "Move or rename document"
 msgstr "انتقال یا تغییر نام سند"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:108
+#: frontend/src/reports/import/FileList.svelte:114
 msgid "Move"
 msgstr ""
 
@@ -343,7 +344,7 @@ msgstr "خط"
 msgid "Show source %(file)s:%(lineno)s"
 msgstr "نمایش منبع %(فایل)ها:%(شماره خط)ها"
 
-#: frontend/src/reports/errors/Errors.svelte:77
+#: frontend/src/reports/errors/Errors.svelte:78
 msgid "No errors."
 msgstr "بدون خطا."
 
@@ -454,15 +455,15 @@ msgstr "منبع"
 msgid "Delete this file?"
 msgstr ""
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Continue"
 msgstr "ادامه"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Extract"
 msgstr "استخراج"
 
-#: frontend/src/reports/import/FileList.svelte:130
+#: frontend/src/reports/import/FileList.svelte:136
 msgid "Clear"
 msgstr "پاک کردن"
 

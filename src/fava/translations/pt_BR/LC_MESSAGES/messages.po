@@ -290,7 +290,7 @@ msgid "Move or rename document"
 msgstr "Mover ou renomear documento"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:108
+#: frontend/src/reports/import/FileList.svelte:114
 msgid "Move"
 msgstr ""
 
@@ -349,7 +349,7 @@ msgstr "Linha"
 msgid "Show source %(file)s:%(lineno)s"
 msgstr "Mostrar fonte %(file)s:%(lineno)s"
 
-#: frontend/src/reports/errors/Errors.svelte:77
+#: frontend/src/reports/errors/Errors.svelte:78
 msgid "No errors."
 msgstr "Sem erros."
 
@@ -460,15 +460,15 @@ msgstr "Fonte"
 msgid "Delete this file?"
 msgstr "Apagar este arquivo?"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Continue"
 msgstr "Continuar"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Extract"
 msgstr "Extrair"
 
-#: frontend/src/reports/import/FileList.svelte:130
+#: frontend/src/reports/import/FileList.svelte:136
 msgid "Clear"
 msgstr "Recomeçar"
 
