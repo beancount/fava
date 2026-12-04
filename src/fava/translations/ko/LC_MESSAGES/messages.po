@@ -283,7 +283,7 @@ msgid "Move or rename document"
 msgstr "문서 이동/이름 변경"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:108
+#: frontend/src/reports/import/FileList.svelte:114
 msgid "Move"
 msgstr "이동"
 
@@ -342,7 +342,7 @@ msgstr "행"
 msgid "Show source %(file)s:%(lineno)s"
 msgstr "소스 보기 %(file)s:%(lineno)s"
 
-#: frontend/src/reports/errors/Errors.svelte:77
+#: frontend/src/reports/errors/Errors.svelte:78
 msgid "No errors."
 msgstr "오류 없음."
 
@@ -451,15 +451,15 @@ msgstr "출처"
 msgid "Delete this file?"
 msgstr "이 파일을 삭제할까요?"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Continue"
 msgstr "계속"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Extract"
 msgstr "추출"
 
-#: frontend/src/reports/import/FileList.svelte:130
+#: frontend/src/reports/import/FileList.svelte:136
 msgid "Clear"
 msgstr "비우기"
 
