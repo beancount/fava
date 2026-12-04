@@ -42,14 +42,15 @@
       {#each sorted_errors as { message, source }}
         <tr>
           {#if source}
-            {@const url = $url_for_source(
-              source.filename,
-              source.lineno.toString(),
+            {const url = $derived(
+              $url_for_source(source.filename, source.lineno.toString()),
             )}
-            {@const title = format(_("Show source %(file)s:%(lineno)s"), {
-              file: source.filename,
-              lineno: source.lineno.toString(),
-            })}
+            {const title = $derived(
+              format(_("Show source %(file)s:%(lineno)s"), {
+                file: source.filename,
+                lineno: source.lineno.toString(),
+              }),
+            )}
             <td>{source.filename}</td>
             <td class="num">
               <a class="source" href={url} {title}>{source.lineno}</a>

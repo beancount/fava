@@ -76,9 +76,15 @@
   </div>
   <div class="flex-column">
     {#each file.importers as info (info.importer_name)}
-      {@const file_importer_key = `${file.name}:${info.importer_name ?? ""}`}
-      {@const account = file_accounts.get(file_importer_key) ?? info.account}
-      {@const new_name = file_names.get(file_importer_key) ?? info.new_name}
+      {const file_importer_key = $derived(
+        `${file.name}:${info.importer_name ?? ""}`,
+      )}
+      {const account = $derived(
+        file_accounts.get(file_importer_key) ?? info.account,
+      )}
+      {const new_name = $derived(
+        file_names.get(file_importer_key) ?? info.new_name,
+      )}
       <form
         class="flex-row"
         onsubmit={(event) => {
@@ -108,7 +114,7 @@
           {_("Move")}
         </button>
         {#if info.importer_name != null}
-          {@const is_cached = extract_cache.has(file_importer_key)}
+          {const is_cached = $derived(extract_cache.has(file_importer_key))}
           <button
             type="button"
             title="{_('Extract')} with importer {info.importer_name}"
