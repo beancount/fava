@@ -9,8 +9,10 @@
   import type { Snippet } from "svelte";
   import type { PointerEventHandler, SVGAttributes } from "svelte/elements";
 
+  import { get_date_format } from "../format.ts";
+  import { get_report_url } from "../reports/report-url.ts";
   import { router } from "../router.ts";
-  import { date_format } from "../stores/format.ts";
+  import { fiscal_year_end } from "../stores/fava_options.ts";
   import { get_chart_tooltip } from "./context.ts";
   import type { TooltipFindNode } from "./tooltip.ts";
 
@@ -28,6 +30,9 @@
   }
 
   let { invert, height, children, find, transform }: Props = $props();
+
+  const { interval } = get_report_url();
+  let date_format = $derived(get_date_format($interval, $fiscal_year_end));
 
   const tooltip = get_chart_tooltip();
 
@@ -89,8 +94,8 @@
       const [x_end] = pointer(event);
       const start_date = invert(Math.min(x_start, x_end));
       const end_date = invert(Math.max(x_start, x_end));
-      const start = $date_format(start_date);
-      const end = $date_format(end_date);
+      const start = date_format(start_date);
+      const end = date_format(end_date);
       const time_filter = start === end ? start : `${start} - ${end}`;
       router.set_search_param("time", time_filter);
     }

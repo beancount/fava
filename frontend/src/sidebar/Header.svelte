@@ -21,7 +21,7 @@
         <ul>
           {#each other_ledgers as [name, url] (url)}
             <li>
-              <a href={url} data-remote>{name}</a>
+              <a href={url}>{name}</a>
             </li>
           {/each}
         </ul>
