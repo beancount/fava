@@ -1,22 +1,11 @@
-import { derived } from "svelte/store";
-
-import { search_params } from "./url.ts";
+import { current_url } from "../reports/report-url.ts";
 
 /** The time filter. */
-export const time_filter = derived(
-  search_params,
-  ($search_params) => $search_params.get("time") ?? "",
-);
+export const time_filter = current_url.param("time");
 /** The account filter. */
-export const account_filter = derived(
-  search_params,
-  ($search_params) => $search_params.get("account") ?? "",
-);
+export const account_filter = current_url.param("account");
 /** The filter with our custom query syntax. */
-export const fql_filter = derived(
-  search_params,
-  ($search_params) => $search_params.get("filter") ?? "",
-);
+export const fql_filter = current_url.param("filter");
 
 /** The three entry filters that Fava supports. */
 export interface Filters extends Record<string, string> {
@@ -30,16 +19,6 @@ export interface FiltersConversionInterval extends Filters {
   conversion: string;
   interval: string;
 }
-
-/** The current filters, can be used as URL parameters. */
-export const filter_params = derived(
-  [time_filter, account_filter, fql_filter],
-  ([$time_filter, $account_filter, $fql_filter]): Filters => ({
-    time: $time_filter,
-    account: $account_filter,
-    filter: $fql_filter,
-  }),
-);
 
 export function get_url_filters(url: URL): FiltersConversionInterval {
   return {

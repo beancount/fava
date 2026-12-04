@@ -11,6 +11,7 @@
   import type { Snippet } from "svelte";
   import type { Attachment } from "svelte/attachments";
 
+  import { log_error } from "../log.ts";
   import { router } from "../router.ts";
 
   interface Props {
@@ -26,7 +27,9 @@
   let {
     shown,
     focus,
-    close_handler = router.close_overlay,
+    close_handler = () => {
+      router.close_overlay().catch(log_error);
+    },
     children,
   }: Props = $props();
 

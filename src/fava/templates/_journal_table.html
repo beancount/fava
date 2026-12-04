@@ -22,8 +22,8 @@
   {% for key, value in metadata %}
   <dt>{{ key }}:</dt>
   <dd>
-  {%- if key.startswith('document') %}<a class='filename' data-remote target=_blank href='{{ url_for('statement', entry_hash=entry_hash, key=key) }}'>{{ value }}</a>
-  {%- elif value is string and (value.startswith('http://') or value.startswith('https://')) %}<a class='url' data-remote target=_blank rel='noopener noreferrer' href='{{ value }}'>{{ value }}</a>
+  {%- if key.startswith('document') %}<a class='filename' target=_blank href='{{ url_for('statement', entry_hash=entry_hash, key=key) }}'>{{ value }}</a>
+  {%- elif value is string and (value.startswith('http://') or value.startswith('https://')) %}<a class='url' target=_blank rel='noopener noreferrer' href='{{ value }}'>{{ value }}</a>
   {%- else %}{{ value }}
   {%- endif -%}
   </dd>
@@ -75,7 +75,7 @@
           {%- endfor -%}
         {% elif type == 'document' %}
             {{ _account_link(entry.account) }}
-            <a class='filename' data-remote target=_blank href='{{ url_for('document', filename=entry.filename) }}'>{{ entry.filename|basename }}</a>
+            <a class='filename' target=_blank href='{{ url_for('document', filename=entry.filename) }}'>{{ entry.filename|basename }}</a>
             {{ _render_tags_links(entry) }}
         {% elif type == 'balance' %}
             {{ _account_link(entry.account) }}
