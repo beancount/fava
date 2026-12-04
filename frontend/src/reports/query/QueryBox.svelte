@@ -66,7 +66,9 @@
         {#if result.value.t === "string"}
           <pre><code>{result.value.contents}</code></pre>
         {:else}
-          {@const chart = get_query_chart(result.value, $chart_context)}
+          {const chart = $derived(
+            get_query_chart(result.value, $chart_context),
+          )}
           {#if chart}
             <Chart {chart} />
           {/if}

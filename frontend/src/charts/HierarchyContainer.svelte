@@ -42,7 +42,7 @@
     height={treemap_height}
   />
 {:else if mode === "sunburst"}
-  {@const single_width = width / currencies.length}
+  {const single_width = $derived(width / currencies.length)}
   <svg viewBox={`0 0 ${width.toString()} ${sunburst_height.toString()}`}>
     {#each [...data] as [chart_currency, d], i (chart_currency)}
       <g transform={`translate(${(single_width * i).toString()},0)`}>
@@ -56,7 +56,7 @@
     {/each}
   </svg>
 {:else if mode === "icicle"}
-  {@const single_width = width / currencies.length}
+  {const single_width = $derived(width / currencies.length)}
   <svg viewBox={`0 0 ${width.toString()} ${icicle_height.toString()}`}>
     {#each [...data] as [chart_currency, d], i (chart_currency)}
       <g transform={`translate(${(single_width * i).toString()},0)`}>
