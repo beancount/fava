@@ -53,8 +53,28 @@ export type LocalStoreSyncedStore<T> = Writable<T> & {
   values: () => [T, string][];
 };
 
-/** Keep track of all created stores. */
-const local_storage_synced_stores = new Set();
+/** Keep track of all created stores, with a function to set their value from JSON. */
+const local_storage_synced_stores = new Map<
+  string,
+  (json: string) => boolean
+>();
+
+/**
+ * Set the value of a localStorage-synced store from a JSON string.
+ *
+ * The value is only set if a store with the given key exists and the value
+ * passes the validator of the store.
+ * @param key - The key of the store (without the `fava-` prefix).
+ * @param json - The JSON-encoded value to set.
+ * @returns Whether the value was set.
+ */
+export function set_local_storage_synced_store_from_json(
+  key: string,
+  json: string,
+): boolean {
+  const set_from_json = local_storage_synced_stores.get(`fava-${key}`);
+  return set_from_json ? set_from_json(json) : false;
+}
 
 /**
  * Create a store that syncs its value to localStorage.
@@ -76,7 +96,6 @@ export function local_storage_synced_store<T>(
   if (local_storage_synced_stores.has(full_key)) {
     throw new Error(`INTERNAL: duplicate store with key '${key}'.`);
   }
-  local_storage_synced_stores.add(full_key);
 
   // Create a store which is empty first but reads the value from
   // localStorage on the first subscription.
@@ -109,11 +128,21 @@ export function local_storage_synced_store<T>(
     };
   });
 
+  const set = (val: T) => {
+    localStorage.setItem(full_key, JSON.stringify(val));
+    store_set(val);
+  };
+
+  local_storage_synced_stores.set(full_key, (json) => {
+    const res = parse_json(json).and_then(validator);
+    if (res.is_ok) {
+      set(res.value);
+    }
+    return res.is_ok;
+  });
+
   return {
-    set: (val: T) => {
-      localStorage.setItem(full_key, JSON.stringify(val));
-      store_set(val);
-    },
+    set,
     update: (updater) => {
       store_update((old_val) => {
         const val = updater(old_val);

@@ -10,6 +10,7 @@ import { get_url_path } from "./helpers.ts";
 import { get_el } from "./lib/dom.ts";
 import { assert_is_error } from "./lib/errors.ts";
 import { LoadingState } from "./lib/loading-state.ts";
+import { set_local_storage_synced_store_from_json } from "./lib/store.ts";
 import { log_error } from "./log.ts";
 import type { RenderedReport } from "./reports/route.ts";
 import {
@@ -64,6 +65,28 @@ export function set_query_param(
   } else {
     url.searchParams.delete(key);
   }
+}
+
+/**
+ * Set a localStorage-synced store from the `set` and `value` URL parameters.
+ *
+ * This allows links (e.g. sidebar links) to set stored options like the entry
+ * types shown in the journal: `?set=journal-show&value=["pending"]`.
+ * Returns a copy of the URL with these parameters removed.
+ */
+export function apply_store_search_params(url: URL): URL {
+  const key = url.searchParams.get("set");
+  if (key == null) {
+    return url;
+  }
+  const value = url.searchParams.get("value");
+  if (value == null || !set_local_storage_synced_store_from_json(key, value)) {
+    log_error(`Could not set stored value '${key}' to '${value ?? ""}'.`);
+  }
+  const target = new URL(url);
+  target.searchParams.delete("set");
+  target.searchParams.delete("value");
+  return target;
 }
 
 /** These URL parameters only change the view of the current page. */
@@ -335,6 +358,12 @@ export class Router {
     document.addEventListener("click", this.#intercept_link_click);
     navigation_api?.addEventListener("navigate", this.#on_navigate);
 
+    const current = apply_store_search_params(this.current);
+    if (current.href !== this.current.href) {
+      window.history.replaceState(null, "", current);
+      this.current = current;
+    }
+
     if (await this.#render_route(this.current)) {
       handle_extension_page_load();
       this.#scroll_to_hash();
@@ -357,8 +386,9 @@ export class Router {
    * a new history item update and update the current url.
    */
   navigate(url: string | URL, load = true): void {
-    const target =
-      url instanceof URL ? url : new URL(url, window.location.href);
+    const target = apply_store_search_params(
+      url instanceof URL ? url : new URL(url, window.location.href),
+    );
     if (load && !is_view_only_change(this.current, target)) {
       this.#load_url(target).catch(log_error);
     } else {

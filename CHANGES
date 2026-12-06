@@ -7,6 +7,10 @@ Unreleased
 A Danish translation was added. Aligning amounts in the editor now uses the
 parse tree, which handles arithmetic expressions correctly.
 
+Options that are stored in the browser, like the entry types shown in the
+journal, can now be set with the `set` and `value` URL parameters, e.g., in
+sidebar links (`?set=journal-show&value=["pending"]`).
+
 v1.31 (2026-11-10)
 ------------------
 
