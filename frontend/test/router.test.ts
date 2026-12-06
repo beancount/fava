@@ -5,8 +5,9 @@ import { get as store_get } from "svelte/store";
 
 import ReportLoadError from "../src/reports/ReportLoadError.svelte";
 import { type FrontendRoute, Route } from "../src/reports/route.ts";
-import { Router } from "../src/router.ts";
+import { apply_store_search_params, Router } from "../src/router.ts";
 import { raw_page_title } from "../src/sidebar/page-title.ts";
+import { journal_show } from "../src/stores/journal.ts";
 import { initialise_ledger_data } from "./helpers.ts";
 
 test.before(initialise_ledger_data);
@@ -190,4 +191,73 @@ test("router - going back and forward aborts the pending load", async (t) => {
   equal(router.current.href, `${base}slow/`);
   equal(window.location.href, `${base}slow/`);
   match(article_text(), /Loading slow failed/);
+});
+
+test("apply_store_search_params sets a store and removes the parameters", () => {
+  const unchanged = new URL(`${base}journal/?time=2024`);
+  equal(apply_store_search_params(unchanged), unchanged);
+
+  journal_show.set(["transaction"]);
+  const url = new URL(
+    `${base}journal/?time=2024&set=journal-show&value=${encodeURIComponent('["pending"]')}`,
+  );
+  const target = apply_store_search_params(url);
+  equal(target.href, `${base}journal/?time=2024`);
+  deepEqual(store_get(journal_show), ["pending"]);
+  // The passed URL is not modified.
+  equal(url.searchParams.get("set"), "journal-show");
+
+  // Invalid values and unknown stores are ignored, but the parameters are removed.
+  for (const search of [
+    "set=journal-show&value=not-json",
+    "set=journal-show&value=%22pending%22",
+    "set=journal-show",
+    "set=unknown-store&value=%5B%5D",
+  ]) {
+    const ignored = apply_store_search_params(
+      new URL(`${base}journal/?${search}`),
+    );
+    equal(ignored.href, `${base}journal/`);
+  }
+  deepEqual(store_get(journal_show), ["pending"]);
+});
+
+test("router - sets a store from the URL on page load", async (t) => {
+  const journal = deferred_route("journal");
+  journal_show.set(["transaction"]);
+  const { router, init } = init_router(
+    t,
+    `${base}journal/?set=journal-show&value=${encodeURIComponent('["pending"]')}`,
+    [journal.route],
+  );
+  journal.resolve();
+  await init;
+
+  deepEqual(store_get(journal_show), ["pending"]);
+  equal(router.current.href, `${base}journal/`);
+  equal(window.location.href, `${base}journal/`);
+  equal(store_get(raw_page_title), "journal");
+});
+
+test("router - sets a store from the URL when navigating", async (t) => {
+  const start = deferred_route("start");
+  const journal = deferred_route("journal");
+  const { router, init } = init_router(t, `${base}start/`, [
+    start.route,
+    journal.route,
+  ]);
+  start.resolve();
+  await init;
+
+  journal_show.set(["transaction"]);
+  router.navigate(
+    `${base}journal/?set=journal-show&value=${encodeURIComponent('["note","pending"]')}`,
+  );
+  deepEqual(store_get(journal_show), ["note", "pending"]);
+  journal.resolve();
+  await new Promise(setImmediate);
+
+  equal(store_get(raw_page_title), "journal");
+  equal(router.current.href, `${base}journal/`);
+  equal(window.location.href, `${base}journal/`);
 });

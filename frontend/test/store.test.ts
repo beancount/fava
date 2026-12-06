@@ -1,4 +1,4 @@
-import { deepEqual, equal, throws } from "node:assert/strict";
+import { deepEqual, equal, ok, throws } from "node:assert/strict";
 import { test } from "node:test";
 
 import { get as store_get, writable } from "svelte/store";
@@ -7,8 +7,9 @@ import {
   derived_array,
   derived_with_equality,
   local_storage_synced_store,
+  set_local_storage_synced_store_from_json,
 } from "../src/lib/store.ts";
-import { string } from "../src/lib/validation.ts";
+import { array, string } from "../src/lib/validation.ts";
 
 test("derived store", () => {
   const source = writable<string[]>([]);
@@ -108,4 +109,29 @@ test("localStorage-synced stores", () => {
     // No duplicate stores
     local_storage_synced_store("test-store", string, () => "value");
   });
+});
+
+test("set localStorage-synced stores from JSON", () => {
+  const store = local_storage_synced_store(
+    "test-json-store",
+    array(string),
+    () => ["default"],
+  );
+  localStorage.removeItem(store.key);
+
+  ok(set_local_storage_synced_store_from_json("test-json-store", '["a","b"]'));
+  deepEqual(store_get(store), ["a", "b"]);
+  equal(localStorage.getItem(store.key), JSON.stringify(["a", "b"]));
+
+  // Invalid JSON and values that do not pass the validator are ignored.
+  ok(!set_local_storage_synced_store_from_json("test-json-store", "not-json"));
+  ok(!set_local_storage_synced_store_from_json("test-json-store", '"a"'));
+  ok(!set_local_storage_synced_store_from_json("test-json-store", "[1]"));
+  deepEqual(store_get(store), ["a", "b"]);
+
+  // Only existing stores can be set, by their key without the prefix.
+  ok(!set_local_storage_synced_store_from_json("unknown-store", '["a"]'));
+  ok(!set_local_storage_synced_store_from_json(store.key, '["c"]'));
+  equal(localStorage.getItem("fava-unknown-store"), null);
+  deepEqual(store_get(store), ["a", "b"]);
 });

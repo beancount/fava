@@ -115,6 +115,15 @@ filter, `/toggle?filter=-%23tag` will add `-#tag` to the current filter
 2016-05-04 custom "fava-sidebar-link" "Toggle -#tag" "/toggle?filter=-%23tag"
 ```
 
+Options that Fava stores in the browser, like the entry types shown in the
+journal, can be set with the `set` and `value` URL parameters, where `value` is
+JSON-encoded. For example, this link opens the journal showing only pending
+entries:
+
+```beancount
+2016-05-04 custom "fava-sidebar-link" "Pending" "../journal?set=journal-show&value=[%22pending%22]"
+```
+
 ## Language
 
 You can change the language of the interface by specifying the `language`
