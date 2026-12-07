@@ -17,28 +17,28 @@ msgstr ""
 msgid "File change detected. Click to reload."
 msgstr "Tiedosto muuttui. Päivitä napsauttamalla."
 
-#: frontend/src/charts/ChartSwitcher.svelte:35
+#: frontend/src/charts/ChartSwitcher.svelte:42
 msgid "Previous"
 msgstr "Edellinen"
 
-#: frontend/src/charts/ChartSwitcher.svelte:42
+#: frontend/src/charts/ChartSwitcher.svelte:49
 msgid "Next"
 msgstr "Seuraava"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:19
+#: frontend/src/charts/ConversionAndInterval.svelte:22
 msgid "At Cost"
 msgstr "Ostohinta"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:21
+#: frontend/src/charts/ConversionAndInterval.svelte:24
 msgid "At Market Value"
 msgstr "Markkinahinta"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:23
+#: frontend/src/charts/ConversionAndInterval.svelte:26
 #: frontend/src/reports/journal/JournalHeaders.svelte:53
 msgid "Units"
 msgstr "Yksiköt"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:25
+#: frontend/src/charts/ConversionAndInterval.svelte:28
 #, python-format
 msgid "Converted to %(currency)s"
 msgstr "Muunnettuna %(currency)s"
@@ -236,27 +236,27 @@ msgid "Download currently filtered entries as a Beancount file"
 msgstr "Lataa valitut merkinnät Beancount-tiedostona"
 
 #: frontend/src/reports/errors/Errors.svelte:24
-#: frontend/src/reports/route.ts:110
+#: frontend/src/reports/route.ts:127
 msgid "Error"
 msgstr "Virhe"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:52
+#: frontend/src/reports/accounts/AccountReport.svelte:51
 msgid "Journal of all entries for this Account and Sub-Accounts"
 msgstr "Päiväkirja sisältäen tämän tilin ja alatilien kaikki merkinnät"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:54
-#: frontend/src/reports/accounts/AccountReport.svelte:57
+#: frontend/src/reports/accounts/AccountReport.svelte:53
+#: frontend/src/reports/accounts/AccountReport.svelte:56
 msgid "Account Journal"
 msgstr "Tilipäiväkirja"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:63
-#: frontend/src/reports/accounts/AccountReport.svelte:66
-#: src/fava/json_api.py:802
+#: frontend/src/reports/accounts/AccountReport.svelte:62
+#: frontend/src/reports/accounts/AccountReport.svelte:65
+#: src/fava/json_api.py:800
 msgid "Changes"
 msgstr "Muutokset"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:72
-#: frontend/src/reports/accounts/AccountReport.svelte:75
+#: frontend/src/reports/accounts/AccountReport.svelte:71
+#: frontend/src/reports/accounts/AccountReport.svelte:74
 msgid "Balances"
 msgstr "Saldot"
 
@@ -296,38 +296,38 @@ msgstr "Nimi"
 msgid "Documents"
 msgstr "Dokumentit"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:42
+#: frontend/src/reports/editor/EditorMenu.svelte:40
 #: frontend/src/reports/errors/Errors.svelte:22
 msgid "File"
 msgstr "Tiedosto"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:52
+#: frontend/src/reports/editor/EditorMenu.svelte:50
 msgid "Edit"
 msgstr "Muokkaa"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:56
+#: frontend/src/reports/editor/EditorMenu.svelte:54
 msgid "Align Amounts"
 msgstr "Tasaa summat"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:62
+#: frontend/src/reports/editor/EditorMenu.svelte:60
 msgid "Toggle Comment (selection)"
 msgstr "Kommentti päälle/pois"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:68
+#: frontend/src/reports/editor/EditorMenu.svelte:66
 msgid "Open all folds"
 msgstr "Levitä kaikki"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:74
+#: frontend/src/reports/editor/EditorMenu.svelte:72
 msgid "Close all folds"
 msgstr "Laskosta kaikki"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:81
+#: frontend/src/reports/editor/EditorMenu.svelte:79
 #: frontend/src/reports/options/index.ts:15
 #: frontend/src/sidebar/AsideContents.svelte:80
 msgid "Options"
 msgstr "Valinnat"
 
-#: frontend/src/reports/editor/index.ts:31
+#: frontend/src/reports/editor/index.ts:27
 #: frontend/src/sidebar/AsideContents.svelte:60
 msgid "Editor"
 msgstr "Editori"
@@ -463,15 +463,15 @@ msgstr "Pura"
 msgid "Clear"
 msgstr "Tyhjennä"
 
-#: frontend/src/reports/import/Import.svelte:172
+#: frontend/src/reports/import/Import.svelte:174
 msgid "No files were found for import."
 msgstr "Tuotavia tiedostoja ei löytynyt."
 
-#: frontend/src/reports/import/Import.svelte:175
+#: frontend/src/reports/import/Import.svelte:177
 msgid "Importable Files"
 msgstr "Tuotavat tiedostot"
 
-#: frontend/src/reports/import/Import.svelte:187
+#: frontend/src/reports/import/Import.svelte:189
 msgid "Non-importable Files"
 msgstr "Ei-tuotavat tiedostot"
 
@@ -657,8 +657,8 @@ msgstr "Aika"
 msgid "Filter by tag, payee, …"
 msgstr "Suodata tunniste, vastaanottaja, …"
 
-#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:697
-#: src/fava/json_api.py:718
+#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:696
+#: src/fava/json_api.py:717
 msgid "Net Profit"
 msgstr "Nettotulos"
 
@@ -730,10 +730,10 @@ msgstr "Tilin saldo"
 msgid "Net Worth"
 msgstr "Nettovarallisuus"
 
-#: src/fava/json_api.py:704
+#: src/fava/json_api.py:703
 msgid "Income"
 msgstr "Tulot"
 
-#: src/fava/json_api.py:711
+#: src/fava/json_api.py:710
 msgid "Expenses"
 msgstr "Menot"
