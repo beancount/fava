@@ -1,6 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Fava\n"
+"Language-Team: Slovak <https://hosted.weblate.org/projects/fava/fava/sk/>\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -282,7 +283,7 @@ msgid "Move or rename document"
 msgstr ""
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:108
+#: frontend/src/reports/import/FileList.svelte:114
 msgid "Move"
 msgstr ""
 
@@ -341,7 +342,7 @@ msgstr "Riadok"
 msgid "Show source %(file)s:%(lineno)s"
 msgstr "Ukázať zdroj %(file)s:%(lineno)s"
 
-#: frontend/src/reports/errors/Errors.svelte:77
+#: frontend/src/reports/errors/Errors.svelte:78
 msgid "No errors."
 msgstr "Žiadne chyby."
 
@@ -455,15 +456,15 @@ msgstr "Zdroj"
 msgid "Delete this file?"
 msgstr ""
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Continue"
 msgstr ""
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Extract"
 msgstr "Extraktovať"
 
-#: frontend/src/reports/import/FileList.svelte:130
+#: frontend/src/reports/import/FileList.svelte:136
 msgid "Clear"
 msgstr ""
 

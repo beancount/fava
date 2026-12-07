@@ -1,0 +1,735 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 21:29+0200\n"
+"PO-Revision-Date: 2026-12-05 21:51+0000\n"
+"Last-Translator: mobalk <mobalk@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Hungarian <https://hosted.weblate.org/projects/fava/fava/hu/>"
+"\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: frontend/src/app.ts:80
+msgid "File change detected. Click to reload."
+msgstr "A fájl megváltozott. Kattints az újratöltéshez."
+
+#: frontend/src/charts/ChartSwitcher.svelte:35
+msgid "Previous"
+msgstr "Előző"
+
+#: frontend/src/charts/ChartSwitcher.svelte:42
+msgid "Next"
+msgstr "Következő"
+
+#: frontend/src/charts/ConversionAndInterval.svelte:19
+msgid "At Cost"
+msgstr "Bekerülési értéken"
+
+#: frontend/src/charts/ConversionAndInterval.svelte:21
+msgid "At Market Value"
+msgstr "Piaci értéken"
+
+#: frontend/src/charts/ConversionAndInterval.svelte:23
+#: frontend/src/reports/journal/JournalHeaders.svelte:53
+msgid "Units"
+msgstr "Mennyiség"
+
+#: frontend/src/charts/ConversionAndInterval.svelte:25
+#, python-format
+msgid "Converted to %(currency)s"
+msgstr "Átváltva: %(currency)s"
+
+#: frontend/src/charts/HierarchyContainer.svelte:34
+msgid "Chart is empty."
+msgstr "A diagram üres."
+
+#: frontend/src/editor/DeleteButton.svelte:12
+msgid "Deleting…"
+msgstr "Törlés…"
+
+#: frontend/src/editor/DeleteButton.svelte:12
+#: frontend/src/reports/import/FileList.svelte:71
+msgid "Delete"
+msgstr "Törlés"
+
+#: frontend/src/editor/SaveButton.svelte:14
+msgid "Saving…"
+msgstr "Mentés…"
+
+#: frontend/src/editor/SaveButton.svelte:14
+#: frontend/src/editor/SliceEditor.svelte:161
+#: frontend/src/modals/AddEntry.svelte:68
+#: frontend/src/reports/import/Extract.svelte:127
+#: frontend/src/reports/import/Extract.svelte:154
+msgid "Save"
+msgstr "Mentés"
+
+#: frontend/src/editor/SliceEditor.svelte:143
+msgid "Duplicate"
+msgstr "Másolat"
+
+#: frontend/src/editor/SliceEditor.svelte:149
+msgid "reload"
+msgstr "újratöltés"
+
+#: frontend/src/editor/SliceEditor.svelte:157
+#: frontend/src/modals/AddEntry.svelte:47
+msgid "Add"
+msgstr "Hozzáadás"
+
+#: frontend/src/entry-forms/AccountInput.svelte:24
+msgid "Should be one of the declared accounts"
+msgstr "A deklarált számlák egyikének kell lennie"
+
+#: frontend/src/entry-forms/AccountInput.svelte:39
+#: frontend/src/modals/DocumentUpload.svelte:192
+#: frontend/src/modals/EntryContextBalances.svelte:31
+#: frontend/src/reports/holdings/Holdings.svelte:25
+#: frontend/src/reports/holdings/Holdings.svelte:29
+#: frontend/src/reports/statistics/UpdateActivity.svelte:32
+#: frontend/src/sidebar/FilterForm.svelte:52
+msgid "Account"
+msgstr "Számla"
+
+#: frontend/src/entry-forms/AddMetadataButton.svelte:19
+#: frontend/src/entry-forms/EntryMetadata.svelte:53
+#: frontend/src/entry-forms/EntryMetadata.svelte:54
+msgid "Add metadata"
+msgstr "Metaadat hozzáadása"
+
+#: frontend/src/entry-forms/AmountInput.svelte:36
+msgid "Amount"
+msgstr "Összeg"
+
+#: frontend/src/entry-forms/Balance.svelte:28
+#: frontend/src/modals/AddEntry.svelte:20
+#: frontend/src/reports/journal/JournalHeaders.svelte:66
+#: frontend/src/reports/statistics/UpdateActivity.svelte:39
+msgid "Balance"
+msgstr "Egyenleg"
+
+#: frontend/src/entry-forms/Balance.svelte:44
+msgid "Number"
+msgstr "Szám"
+
+#: frontend/src/entry-forms/Balance.svelte:55
+#: frontend/src/reports/holdings/Holdings.svelte:35
+#: frontend/src/reports/holdings/Holdings.svelte:39
+msgid "Currency"
+msgstr "Pénznem"
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:29
+#: frontend/src/reports/options/OptionsTable.svelte:14
+msgid "Key"
+msgstr "Kulcs"
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:40
+#: frontend/src/reports/options/OptionsTable.svelte:15
+msgid "Value"
+msgstr "Érték"
+
+#: frontend/src/entry-forms/Note.svelte:27
+#: frontend/src/modals/AddEntry.svelte:21
+msgid "Note"
+msgstr "Jegyzet"
+
+#: frontend/src/entry-forms/Transaction.svelte:83
+#: frontend/src/entry-forms/Transaction.svelte:85
+#: frontend/src/reports/import/Extract.svelte:87
+#: frontend/src/reports/import/group.ts:22
+#: frontend/src/reports/journal/JournalHeaders.svelte:51
+msgid "Payee"
+msgstr "Partner"
+
+#: frontend/src/entry-forms/Transaction.svelte:96
+#: frontend/src/entry-forms/Transaction.svelte:98
+#: frontend/src/reports/journal/JournalHeaders.svelte:51
+msgid "Narration"
+msgstr "Közlemény"
+
+#: frontend/src/entry-forms/Transaction.svelte:126
+#: frontend/src/reports/journal/JournalFilters.svelte:44
+msgid "Postings"
+msgstr "Tételek"
+
+#: frontend/src/lib/interval.ts:31
+msgid "Yearly"
+msgstr "Éves"
+
+#: frontend/src/lib/interval.ts:32
+msgid "Per Fiscal Year"
+msgstr "Üzleti évenként"
+
+#: frontend/src/lib/interval.ts:33
+msgid "Quarterly"
+msgstr "Negyedéves"
+
+#: frontend/src/lib/interval.ts:34
+msgid "Per Fiscal Quarter"
+msgstr "Üzleti negyedévenként"
+
+#: frontend/src/lib/interval.ts:35
+msgid "Monthly"
+msgstr "Havi"
+
+#: frontend/src/lib/interval.ts:36
+msgid "Weekly"
+msgstr "Heti"
+
+#: frontend/src/lib/interval.ts:37
+msgid "Daily"
+msgstr "Napi"
+
+#: frontend/src/modals/AddEntry.svelte:19
+msgid "Transaction"
+msgstr "Tranzakció"
+
+#: frontend/src/modals/AddEntry.svelte:66
+msgid "continue"
+msgstr "folytatás"
+
+#: frontend/src/modals/Context.svelte:37 frontend/src/modals/Context.svelte:41
+#: frontend/src/modals/EntryContextBalances.svelte:25
+msgid "Context"
+msgstr "Környezet"
+
+#: frontend/src/modals/DocumentUpload.svelte:167
+msgid "Upload file(s)"
+msgstr "Fájl(ok) feltöltése"
+
+#: frontend/src/modals/DocumentUpload.svelte:169
+msgid "Files"
+msgstr "Fájlok"
+
+#: frontend/src/modals/DocumentUpload.svelte:184
+msgid "Documents folder"
+msgstr "Dokumentummappa"
+
+#: frontend/src/modals/DocumentUpload.svelte:195
+#: frontend/src/reports/import/ImportFileUpload.svelte:36
+msgid "Upload"
+msgstr "Feltöltés"
+
+#: frontend/src/modals/EntryContextBalances.svelte:32
+msgid "Balances before entry"
+msgstr "Egyenlegek a bejegyzés előtt"
+
+#: frontend/src/modals/EntryContextBalances.svelte:34
+msgid "Balances after entry"
+msgstr "Egyenlegek a bejegyzés után"
+
+#: frontend/src/modals/EntryContextLocation.svelte:14
+msgid "Location"
+msgstr "Hely"
+
+#: frontend/src/modals/Export.svelte:13
+#: frontend/src/sidebar/AsideContents.svelte:78
+msgid "Export"
+msgstr "Exportálás"
+
+#: frontend/src/modals/Export.svelte:15
+msgid "Download currently filtered entries as a Beancount file"
+msgstr "A jelenleg szűrt bejegyzések letöltése Beancount fájlként"
+
+#: frontend/src/reports/errors/Errors.svelte:24
+#: frontend/src/reports/route.ts:110
+msgid "Error"
+msgstr "Hiba"
+
+#: frontend/src/reports/accounts/AccountReport.svelte:52
+msgid "Journal of all entries for this Account and Sub-Accounts"
+msgstr "A számla és alszámlái összes bejegyzésének naplója"
+
+#: frontend/src/reports/accounts/AccountReport.svelte:54
+#: frontend/src/reports/accounts/AccountReport.svelte:57
+msgid "Account Journal"
+msgstr "Számlanapló"
+
+#: frontend/src/reports/accounts/AccountReport.svelte:63
+#: frontend/src/reports/accounts/AccountReport.svelte:66
+#: src/fava/json_api.py:802
+msgid "Changes"
+msgstr "Változások"
+
+#: frontend/src/reports/accounts/AccountReport.svelte:72
+#: frontend/src/reports/accounts/AccountReport.svelte:75
+msgid "Balances"
+msgstr "Egyenlegek"
+
+#: frontend/src/reports/commodities/CommodityTable.svelte:18
+#: frontend/src/reports/documents/Table.svelte:26
+#: frontend/src/reports/events/EventTable.svelte:14
+#: frontend/src/reports/journal/JournalHeaders.svelte:29
+msgid "Date"
+msgstr "Dátum"
+
+#: frontend/src/reports/commodities/CommodityTable.svelte:19
+#: frontend/src/reports/journal/JournalHeaders.svelte:66
+#: frontend/src/reports/journal/JournalHeaders.svelte:69
+msgid "Price"
+msgstr "Ár"
+
+#: frontend/src/reports/commodities/index.ts:32
+#: frontend/src/sidebar/AsideContents.svelte:49
+msgid "Commodities"
+msgstr "Árfolyamok"
+
+#: frontend/src/reports/documents/Documents.svelte:75
+msgid "Move or rename document"
+msgstr "Dokumentum áthelyezése vagy átnevezése"
+
+#: frontend/src/reports/documents/Documents.svelte:80
+#: frontend/src/reports/import/FileList.svelte:114
+msgid "Move"
+msgstr "Áthelyezés"
+
+#: frontend/src/reports/documents/Table.svelte:27
+msgid "Name"
+msgstr "Név"
+
+#: frontend/src/reports/documents/index.ts:19
+#: frontend/src/sidebar/AsideContents.svelte:50
+msgid "Documents"
+msgstr "Dokumentumok"
+
+#: frontend/src/reports/editor/EditorMenu.svelte:42
+#: frontend/src/reports/errors/Errors.svelte:22
+msgid "File"
+msgstr "Fájl"
+
+#: frontend/src/reports/editor/EditorMenu.svelte:52
+msgid "Edit"
+msgstr "Szerkesztés"
+
+#: frontend/src/reports/editor/EditorMenu.svelte:56
+msgid "Align Amounts"
+msgstr "Összegek igazítása"
+
+#: frontend/src/reports/editor/EditorMenu.svelte:62
+msgid "Toggle Comment (selection)"
+msgstr "Megjegyzés be/ki (kijelölés)"
+
+#: frontend/src/reports/editor/EditorMenu.svelte:68
+msgid "Open all folds"
+msgstr "Összes blokk kinyitása"
+
+#: frontend/src/reports/editor/EditorMenu.svelte:74
+msgid "Close all folds"
+msgstr "Összes blokk összecsukása"
+
+#: frontend/src/reports/editor/EditorMenu.svelte:81
+#: frontend/src/reports/options/index.ts:15
+#: frontend/src/sidebar/AsideContents.svelte:80
+msgid "Options"
+msgstr "Beállítások"
+
+#: frontend/src/reports/editor/index.ts:31
+#: frontend/src/sidebar/AsideContents.svelte:60
+msgid "Editor"
+msgstr "Szerkesztő"
+
+#: frontend/src/reports/errors/Errors.svelte:23
+#: frontend/src/reports/import/ExtractEntry.svelte:41
+msgid "Line"
+msgstr "Sor"
+
+#: frontend/src/reports/errors/Errors.svelte:49
+#, python-format
+msgid "Show source %(file)s:%(lineno)s"
+msgstr "Forrás megjelenítése: %(file)s:%(lineno)s"
+
+#: frontend/src/reports/errors/Errors.svelte:78
+msgid "No errors."
+msgstr "Nincs hiba."
+
+#: frontend/src/reports/errors/index.ts:6
+#: frontend/src/sidebar/AsideContents.svelte:73
+msgid "Errors"
+msgstr "Hibák"
+
+#: frontend/src/reports/events/EventTable.svelte:15
+msgid "Description"
+msgstr "Leírás"
+
+#: frontend/src/reports/events/Events.svelte:16
+#: frontend/src/reports/events/index.ts:17
+#: frontend/src/sidebar/AsideContents.svelte:53
+msgid "Events"
+msgstr "Események"
+
+#: frontend/src/reports/events/Events.svelte:31
+#, python-format
+msgid "Event: %(type)s"
+msgstr "Esemény: %(type)s"
+
+#: frontend/src/reports/events/Events.svelte:37
+msgid "No events."
+msgstr "Nincs esemény."
+
+#: frontend/src/reports/help/Help.svelte:11
+msgid "Help pages"
+msgstr "Súgóoldalak"
+
+#: frontend/src/reports/help/index.ts:35
+#: frontend/src/sidebar/AsideContents.svelte:81
+msgid "Help"
+msgstr "Súgó"
+
+#: frontend/src/reports/holdings/Holdings.svelte:18
+#: frontend/src/reports/holdings/Holdings.svelte:20
+#: frontend/src/reports/holdings/index.ts:92
+#: frontend/src/sidebar/AsideContents.svelte:48
+msgid "Holdings"
+msgstr "Portfólió"
+
+#: frontend/src/reports/holdings/Holdings.svelte:25
+#: frontend/src/reports/holdings/Holdings.svelte:28
+#: frontend/src/reports/holdings/Holdings.svelte:35
+#: frontend/src/reports/holdings/Holdings.svelte:38
+#: frontend/src/reports/holdings/Holdings.svelte:45
+#: frontend/src/reports/holdings/Holdings.svelte:48
+msgid "Holdings by"
+msgstr "Portfólió bontása"
+
+#: frontend/src/reports/holdings/Holdings.svelte:45
+#: frontend/src/reports/holdings/Holdings.svelte:49
+msgid "Cost currency"
+msgstr "Bekerülési pénznem"
+
+#: frontend/src/reports/holdings/Holdings.svelte:56
+#: frontend/src/reports/query/index.ts:16
+#: frontend/src/reports/statistics/Statistics.svelte:24
+#: frontend/src/sidebar/AsideContents.svelte:34
+msgid "Query"
+msgstr "Lekérdezés"
+
+#: frontend/src/reports/import/Extract.svelte:80
+#: frontend/src/reports/import/index.ts:70
+#: frontend/src/sidebar/AsideContents.svelte:77
+msgid "Import"
+msgstr "Importálás"
+
+#: frontend/src/reports/import/Extract.svelte:83
+msgid "Group by"
+msgstr "Csoportosítás"
+
+#: frontend/src/reports/import/Extract.svelte:85
+msgid "Status"
+msgstr "Állapot"
+
+#: frontend/src/reports/import/Extract.svelte:86
+#: frontend/src/reports/import/group.ts:17
+msgid "Accounts"
+msgstr "Számlák"
+
+#: frontend/src/reports/import/Extract.svelte:98
+msgid "Regroup"
+msgstr "Újracsoportosítás"
+
+#: frontend/src/reports/import/Extract.svelte:112
+#, python-format
+msgid "%(count)s (%(to_import)s to import)"
+msgstr "%(count)s (%(to_import)s importálandó)"
+
+#: frontend/src/reports/import/ExtractEntry.svelte:29
+msgid "ignore duplicate"
+msgstr "duplikátum figyelmen kívül hagyása"
+
+#: frontend/src/reports/import/ExtractEntry.svelte:40
+msgid "Source"
+msgstr "Forrás"
+
+#: frontend/src/reports/import/FileList.svelte:44
+msgid "Delete this file?"
+msgstr "Törlöd ezt a fájlt?"
+
+#: frontend/src/reports/import/FileList.svelte:127
+msgid "Continue"
+msgstr "Folytatás"
+
+#: frontend/src/reports/import/FileList.svelte:127
+msgid "Extract"
+msgstr "Kinyerés"
+
+#: frontend/src/reports/import/FileList.svelte:136
+msgid "Clear"
+msgstr "Törlés"
+
+#: frontend/src/reports/import/Import.svelte:172
+msgid "No files were found for import."
+msgstr "Nem található importálható fájl."
+
+#: frontend/src/reports/import/Import.svelte:175
+msgid "Importable Files"
+msgstr "Importálható fájlok"
+
+#: frontend/src/reports/import/Import.svelte:187
+msgid "Non-importable Files"
+msgstr "Nem importálható fájlok"
+
+#: frontend/src/reports/import/ImportFileUpload.svelte:34
+msgid "Upload files for import"
+msgstr "Fájlok feltöltése importáláshoz"
+
+#: frontend/src/reports/import/group.ts:10
+msgid "Duplicates"
+msgstr "Duplikátumok"
+
+#: frontend/src/reports/import/group.ts:10
+#: frontend/src/reports/import/group.ts:38
+msgid "To import"
+msgstr "Importálandó"
+
+#: frontend/src/reports/journal/JournalFilters.svelte:8
+#, python-format
+msgid "Toggle %(type)s entries"
+msgstr "%(type)s bejegyzések be/ki"
+
+#: frontend/src/reports/journal/JournalFilters.svelte:25
+msgid "Cleared transactions"
+msgstr "Rendezett tranzakciók"
+
+#: frontend/src/reports/journal/JournalFilters.svelte:26
+msgid "Pending transactions"
+msgstr "Függő tranzakciók"
+
+#: frontend/src/reports/journal/JournalFilters.svelte:27
+msgid "Other transactions"
+msgstr "Egyéb tranzakciók"
+
+#: frontend/src/reports/journal/JournalFilters.svelte:34
+msgid "Documents with a #discovered tag"
+msgstr "#discovered címkés dokumentumok"
+
+#: frontend/src/reports/journal/JournalFilters.svelte:38
+msgid "Documents with a #linked tag"
+msgstr "#linked címkés dokumentumok"
+
+#: frontend/src/reports/journal/JournalFilters.svelte:42
+msgid "Budget entries"
+msgstr "Költségvetési bejegyzések"
+
+#: frontend/src/reports/journal/JournalFilters.svelte:43
+msgid "Metadata"
+msgstr "Metaadatok"
+
+#: frontend/src/reports/journal/JournalFilters.svelte:43
+msgid "Toggle metadata"
+msgstr "Metaadatok be/ki"
+
+#: frontend/src/reports/journal/JournalFilters.svelte:44
+msgid "Toggle postings"
+msgstr "Tételek be/ki"
+
+#: frontend/src/reports/journal/JournalHeaders.svelte:40
+msgid "F"
+msgstr "J"
+
+#: frontend/src/reports/journal/JournalHeaders.svelte:64
+#: frontend/src/reports/journal/JournalHeaders.svelte:68
+msgid "Cost"
+msgstr "Bekerülési érték"
+
+#: frontend/src/reports/journal/JournalHeaders.svelte:64
+msgid "Change"
+msgstr "Változás"
+
+#: frontend/src/reports/journal/index.ts:59
+#: frontend/src/sidebar/AsideContents.svelte:33
+msgid "Journal"
+msgstr "Napló"
+
+#: frontend/src/reports/options/Options.svelte:13
+msgid "Color scheme"
+msgstr "Színséma"
+
+#: frontend/src/reports/options/Options.svelte:20
+msgid "Fava options"
+msgstr "Fava beállítások"
+
+#: frontend/src/reports/options/Options.svelte:21
+msgid "help"
+msgstr "súgó"
+
+#: frontend/src/reports/options/Options.svelte:25
+msgid "Beancount options"
+msgstr "Beancount beállítások"
+
+#: frontend/src/reports/query/QueryEditor.svelte:21
+msgid "…enter a BQL query. 'help' to list available commands."
+msgstr ""
+"…írj be egy BQL lekérdezést. A 'help' kilistázza az elérhető parancsokat."
+
+#: frontend/src/reports/query/QueryEditor.svelte:40
+msgid "Submit"
+msgstr "Futtatás"
+
+#: frontend/src/reports/query/QueryLinks.svelte:21
+msgid "Download as"
+msgstr "Letöltés mint"
+
+#: frontend/src/reports/statistics/EntriesByType.svelte:14
+msgid "Type"
+msgstr "Típus"
+
+#: frontend/src/reports/statistics/EntriesByType.svelte:15
+msgid "# Entries"
+msgstr "Bejegyzések száma"
+
+#: frontend/src/reports/statistics/EntriesByType.svelte:41
+msgid "Total"
+msgstr "Összesen"
+
+#: frontend/src/reports/statistics/Statistics.svelte:22
+msgid "Postings per Account"
+msgstr "Tételek számlánként"
+
+#: frontend/src/reports/statistics/Statistics.svelte:32
+msgid "Update Activity"
+msgstr "Utolsó frissítés"
+
+#: frontend/src/reports/statistics/Statistics.svelte:35
+msgid ""
+"Click to copy balance directives for accounts (except green ones) to the "
+"clipboard."
+msgstr ""
+"Kattints, hogy a számlák (a zöldek kivételével) egyenleg-direktíváit a "
+"vágólapra másold."
+
+#: frontend/src/reports/statistics/Statistics.svelte:40
+msgid "Copy balance directives"
+msgstr "Egyenleg-direktívák másolása"
+
+#: frontend/src/reports/statistics/Statistics.svelte:47
+msgid "Entries per Type"
+msgstr "Bejegyzések típusonként"
+
+#: frontend/src/reports/statistics/UpdateActivity.svelte:36
+msgid "Last Entry"
+msgstr "Utolsó bejegyzés"
+
+#: frontend/src/reports/statistics/index.ts:42
+#: frontend/src/sidebar/AsideContents.svelte:57
+msgid "Statistics"
+msgstr "Statisztika"
+
+#: frontend/src/reports/tree_reports/index.ts:38
+#: frontend/src/sidebar/AsideContents.svelte:30
+msgid "Income Statement"
+msgstr "Eredménykimutatás"
+
+#: frontend/src/reports/tree_reports/index.ts:49
+#: frontend/src/sidebar/AsideContents.svelte:31
+msgid "Balance Sheet"
+msgstr "Mérleg"
+
+#: frontend/src/reports/tree_reports/index.ts:63
+#: frontend/src/sidebar/AsideContents.svelte:32
+msgid "Trial Balance"
+msgstr "Főkönyvi kivonat"
+
+#: frontend/src/sidebar/AccountSelector.svelte:24
+msgid "Go to account"
+msgstr "Ugrás számlára"
+
+#: frontend/src/sidebar/AsideContents.svelte:64
+msgid "Add Journal Entry"
+msgstr "Új naplóbejegyzés"
+
+#: frontend/src/sidebar/AsideContents.svelte:85
+msgid "Show keyboard shortcuts"
+msgstr "Billentyűparancsok megjelenítése"
+
+#: frontend/src/sidebar/FilterForm.svelte:41
+msgid "Time"
+msgstr "Időszak"
+
+#: frontend/src/sidebar/FilterForm.svelte:63
+msgid "Filter by tag, payee, …"
+msgstr "Szűrés címkére, partnerre, …"
+
+#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:697
+#: src/fava/json_api.py:718
+msgid "Net Profit"
+msgstr "Nettó eredmény"
+
+#: frontend/src/stores/chart.ts:26
+msgid "Treemap"
+msgstr "Fatérkép"
+
+#: frontend/src/stores/chart.ts:27
+msgid "Sunburst"
+msgstr "Napkitörés-diagram"
+
+#: frontend/src/stores/chart.ts:28
+msgid "Icicle"
+msgstr "Jégcsapdiagram"
+
+#: frontend/src/stores/chart.ts:41
+msgid "Line chart"
+msgstr "Vonaldiagram"
+
+#: frontend/src/stores/chart.ts:42
+msgid "Area chart"
+msgstr "Területdiagram"
+
+#: frontend/src/stores/chart.ts:55
+msgid "Stacked Bars"
+msgstr "Halmozott oszlopok"
+
+#: frontend/src/stores/chart.ts:56
+msgid "Single Bars"
+msgstr "Egyszerű oszlopok"
+
+#: frontend/src/stores/color_scheme.ts:15
+msgid "System"
+msgstr "Rendszer"
+
+#: frontend/src/stores/color_scheme.ts:16
+msgid "Dark"
+msgstr "Sötét"
+
+#: frontend/src/stores/color_scheme.ts:17
+msgid "Light"
+msgstr "Világos"
+
+#: frontend/src/tree-table/AccountCellHeader.svelte:23
+msgid ""
+"Hold Shift while clicking to expand all children.\n"
+"Hold Ctrl or Cmd while clicking to expand one level."
+msgstr ""
+"Shift lenyomva tartásával kattintva minden alszint kibomlik.\n"
+"Ctrl vagy Cmd lenyomva tartásával kattintva egy szint bomlik ki."
+
+#: frontend/src/tree-table/AccountCellHeader.svelte:34
+msgid "Expand all accounts"
+msgstr "Összes számla kibontása"
+
+#: frontend/src/tree-table/AccountCellHeader.svelte:39
+msgid "Expand all"
+msgstr "Összes kibontása"
+
+#: frontend/src/tree-table/TreeTable.svelte:41
+msgid "Other"
+msgstr "Egyéb"
+
+#: src/fava/internal_api.py:176
+msgid "Account Balance"
+msgstr "Számlaegyenleg"
+
+#: src/fava/internal_api.py:228
+msgid "Net Worth"
+msgstr "Nettó vagyon"
+
+#: src/fava/json_api.py:704
+msgid "Income"
+msgstr "Bevételek"
+
+#: src/fava/json_api.py:711
+msgid "Expenses"
+msgstr "Kiadások"
