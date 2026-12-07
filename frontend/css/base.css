@@ -227,10 +227,6 @@ button,
   border-radius: 0;
 }
 
-button:disabled {
-  cursor: not-allowed;
-}
-
 .button {
   display: inline-block;
 }
@@ -239,6 +235,10 @@ h3 .button,
 h3 button {
   font-size: 1rem;
   font-weight: normal;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 a.button {
