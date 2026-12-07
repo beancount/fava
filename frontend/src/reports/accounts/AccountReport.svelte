@@ -7,24 +7,23 @@
   import { is_non_empty } from "../../lib/array.ts";
   import { interval_label } from "../../lib/interval.ts";
   import { fiscal_year_end } from "../../stores/fava_options.ts";
-  import { interval as current_interval } from "../../stores/url.ts";
   import IntervalTreeTable from "../../tree-table/IntervalTreeTable.svelte";
   import JournalTable from "../journal/JournalTable.svelte";
+  import { get_report_url } from "../report-url.ts";
   import type { AccountReportProps } from "./index.ts";
 
   let { account, report_type, report }: AccountReportProps = $props();
 
+  const { interval } = get_report_url();
+
   let accumulate = $derived(report_type === "balances");
-  let interval_label_lower = $derived(
-    interval_label($current_interval).toLowerCase(),
-  );
 
   let all_charts = $derived.by(() => {
     if (report.type === "journal") {
       return report.charts;
     }
-    const { charts, interval_balances, dates, interval } = report;
-    const date_format = get_date_format(interval, $fiscal_year_end);
+    const { charts, interval_balances, dates } = report;
+    const date_format = get_date_format($interval, $fiscal_year_end);
     return [
       ...charts,
       ...interval_balances
@@ -60,19 +59,19 @@
     <h3>
       {#if report_type !== "changes"}
         <a href={$url_for_account(account, { r: "changes" })}>
-          {_("Changes")} ({interval_label_lower})
+          {_("Changes")} ({interval_label($interval)})
         </a>
       {:else}
-        {_("Changes")} ({interval_label_lower})
+        {_("Changes")} ({interval_label($interval)})
       {/if}
     </h3>
     <h3>
       {#if report_type !== "balances"}
         <a href={$url_for_account(account, { r: "balances" })}>
-          {_("Balances")} ({interval_label_lower})
+          {_("Balances")} ({interval_label($interval)})
         </a>
       {:else}
-        {_("Balances")} ({interval_label_lower})
+        {_("Balances")} ({interval_label($interval)})
       {/if}
     </h3>
   </div>
@@ -87,7 +86,7 @@
       trees={report.interval_balances}
       dates={report.dates}
       budgets={report.budgets}
-      interval={report.interval}
+      interval={$interval}
       {accumulate}
     />
   {/if}

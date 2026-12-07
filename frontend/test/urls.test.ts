@@ -8,33 +8,31 @@ import {
   url_for,
   url_for_account,
   url_for_internal,
+  url_for_raw,
 } from "../src/helpers.ts";
+import { current_url } from "../src/reports/report-url.ts";
 import { base_url } from "../src/stores/index.ts";
-import { current_url } from "../src/stores/url.ts";
 import { initialise_ledger_data } from "./helpers.ts";
 
 test.before(initialise_ledger_data);
 
-test("get URL", () => {
-  const search_params = new URLSearchParams({ time: "2000" });
+test("urls: get URL", () => {
   equal(
-    url_for_internal("/base/", search_params, "report", {
+    url_for_internal("/base/", "time=2000", "report", {
       asdf: 10,
       none: undefined,
     }),
     "/base/report?time=2000&asdf=10",
   );
-  equal(search_params.get("asdf"), null);
 });
 
-test("get path for account", () => {
+test("urls: get path for account", () => {
   const $url_for_account = store_get(url_for_account);
   equal($url_for_account("Assets"), "/long-example/account/Assets/");
 });
 
-test("keep chart only for links to the same report", () => {
-  const previous_url = store_get(current_url);
-  current_url.set(
+test("urls: keep chart only for links to the same report", () => {
+  current_url.url.set(
     new URL("http://localhost/long-example/account/Assets/?chart=changes"),
   );
   const $url_for = store_get(url_for);
@@ -43,10 +41,32 @@ test("keep chart only for links to the same report", () => {
     "/long-example/account/Expenses/?chart=changes",
   );
   equal($url_for("income_statement/"), "/long-example/income_statement/");
-  current_url.set(previous_url);
 });
 
-test("extract relative path from URL", () => {
+test("urls: keep synced params.", () => {
+  current_url.url.set(
+    new URL("http://localhost/long-example/account/Assets/?time=2000&filter="),
+  );
+  const $url_for = store_get(url_for);
+  equal(
+    $url_for("income_statement/"),
+    "/long-example/income_statement/?time=2000",
+  );
+  equal(
+    $url_for("income_statement/", { line: "100" }),
+    "/long-example/income_statement/?time=2000&line=100",
+  );
+});
+
+test("urls: raw URLs without synced params.", () => {
+  current_url.url.set(
+    new URL("http://localhost/long-example/account/Assets/?time=2000&filter="),
+  );
+  const $url_for_raw = store_get(url_for_raw);
+  equal($url_for_raw("income_statement/"), "/long-example/income_statement/");
+});
+
+test("urls: extract relative path from URL", () => {
   const $base_url = store_get(base_url);
   equal($base_url, "/long-example/");
   ok(get_url_path({ pathname: "/example/asdf" }).is_err);

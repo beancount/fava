@@ -1,7 +1,7 @@
 import { deepEqual, equal, ok } from "node:assert/strict";
 import { before, test } from "node:test";
 
-import { get as store_get } from "svelte/store";
+import { readable, get as store_get } from "svelte/store";
 
 import { chart_context } from "../src/charts/context.ts";
 import {
@@ -53,7 +53,7 @@ test("validate ledger data", () => {
     "GLD",
   ]);
 
-  deepEqual(store_get(chart_context).currencies, ["USD"]);
+  deepEqual(store_get(chart_context(readable("at_cost"))).currencies, ["USD"]);
 });
 
 test("validate events", async () => {

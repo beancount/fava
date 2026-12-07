@@ -67,7 +67,7 @@
     } finally {
       saving = false;
     }
-    router.close_overlay();
+    await router.close_overlay();
     if ($reload_after_saving_entry_slice) {
       router.reload();
     }
@@ -78,10 +78,10 @@
     try {
       if (duplicated_entry != null) {
         await save_entries([duplicated_entry]);
-        router.close_overlay();
+        await router.close_overlay();
         router.reload();
       } else {
-        router.close_overlay();
+        await router.close_overlay();
       }
     } finally {
       duplicated_entry = undefined;
@@ -96,7 +96,7 @@
       notify_err(error, (err) => `Deleting failed: ${err.message}`);
       return;
     }
-    router.close_overlay();
+    await router.close_overlay();
     if ($reload_after_saving_entry_slice) {
       router.reload();
     }
