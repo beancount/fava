@@ -236,7 +236,7 @@ msgstr ""
 
 #: frontend/src/reports/accounts/AccountReport.svelte:62
 #: frontend/src/reports/accounts/AccountReport.svelte:65
-#: src/fava/json_api.py:800
+#: src/fava/json_api.py:807
 msgid "Changes"
 msgstr ""
 
@@ -634,8 +634,12 @@ msgstr ""
 msgid "Filter by tag, payee, …"
 msgstr ""
 
-#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:696
-#: src/fava/json_api.py:717
+#: frontend/src/sidebar/Header.svelte:54
+msgid "Force reload"
+msgstr ""
+
+#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:703
+#: src/fava/json_api.py:724
 msgid "Net Profit"
 msgstr ""
 
@@ -705,11 +709,11 @@ msgstr ""
 msgid "Net Worth"
 msgstr ""
 
-#: src/fava/json_api.py:703
+#: src/fava/json_api.py:710
 msgid "Income"
 msgstr ""
 
-#: src/fava/json_api.py:710
+#: src/fava/json_api.py:717
 msgid "Expenses"
 msgstr ""
 
