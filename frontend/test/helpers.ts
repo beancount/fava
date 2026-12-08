@@ -6,8 +6,8 @@ import { Language as TSLanguage, Parser as TSParser } from "web-tree-sitter";
 
 import { ledgerDataValidator } from "../src/api/validators.ts";
 import { parse_json } from "../src/lib/json.ts";
+import { current_url } from "../src/reports/report-url.ts";
 import { ledger_data } from "../src/stores/index.ts";
-import { current_url } from "../src/stores/url.ts";
 
 export const REPOSITORY_ROOT = join(
   fileURLToPath(import.meta.url),
@@ -59,7 +59,7 @@ export async function initialise_ledger_data(): Promise<void> {
     );
     const res = ledgerDataValidator(data).unwrap();
     ledger_data.set(res);
-    current_url.set(
+    current_url.url.set(
       new URL("http://localhost:5000/example-beancount-file/income_statement/"),
     );
     loaded = true;

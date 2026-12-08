@@ -66,16 +66,20 @@
         onclick={(event) => {
           toggle_account(account, event);
           event.stopPropagation();
-        }}>{is_toggled ? "▸" : "▾"}</button
+        }}
       >
+        {is_toggled ? "▸" : "▾"}
+      </button>
     {/if}
     <button
       type="button"
       class="unset leaf"
       onclick={() => {
         $selected_account = selected ? "" : account;
-      }}>{leaf(account)}</button
+      }}
     >
+      {leaf(account)}
+    </button>
     {#if node.count > 0}
       <span class="count"> {node.count}</span>
     {/if}

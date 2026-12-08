@@ -33,7 +33,7 @@
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call
     entry = entry.constructor.empty(added_entry_date);
     if (!$add_entry_continue) {
-      router.close_overlay();
+      await router.close_overlay();
     }
     router.reload();
   }

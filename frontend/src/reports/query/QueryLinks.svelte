@@ -19,15 +19,15 @@
 
 <span>
   ({_("Download as")}
-  <a href={$url_for("download-query/query_result.csv", params)} data-remote>
+  <a href={$url_for("download-query/query_result.csv", params)} download>
     CSV
   </a>{#if $HAVE_EXCEL}
     ,
-    <a href={$url_for("download-query/query_result.xlsx", params)} data-remote>
+    <a href={$url_for("download-query/query_result.xlsx", params)} download>
       XLSX
     </a>
     , or
-    <a href={$url_for("download-query/query_result.ods", params)} data-remote>
+    <a href={$url_for("download-query/query_result.ods", params)} download>
       ODS
     </a>
   {/if})

@@ -14,11 +14,13 @@
     insert_entry,
   } from "../../stores/fava_options.ts";
   import { errors } from "../../stores/index.ts";
+  import { get_report_url } from "../report-url.ts";
   import EditorMenu from "./EditorMenu.svelte";
   import type { EditorReportProps } from "./index.ts";
 
-  let { source, line_search_param, codemirror_beancount }: EditorReportProps =
-    $props();
+  let { source, codemirror_beancount }: EditorReportProps = $props();
+
+  const line_search_param = get_report_url().number_param("line");
 
   let file_path = $derived(source.file_path);
 
@@ -94,8 +96,8 @@
       $insert_entry.filter((f) => f.filename === file_path).at(-1),
     );
     let line = editor.state.doc.lines;
-    if (line_search_param != null) {
-      line = line_search_param;
+    if ($line_search_param != null) {
+      line = $line_search_param;
     } else if (last_insert_opt) {
       line = last_insert_opt.lineno - 1;
     }

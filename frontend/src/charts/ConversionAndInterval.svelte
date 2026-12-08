@@ -6,12 +6,15 @@
     get_interval,
     interval_label,
   } from "../lib/interval.ts";
+  import { current_url } from "../reports/report-url.ts";
   import { router } from "../router.ts";
   import { conversions } from "../stores/chart.ts";
   import { fiscal_year_end } from "../stores/fava_options.ts";
-  import { conversion, interval } from "../stores/url.ts";
 
   let interval_options = $derived($fiscal_year_end.available_intervals);
+
+  // Match the value in the URL bar, before the new data might have loaded.
+  const { conversion, interval } = current_url;
 
   const conversion_description = (option: string) => {
     switch (option) {

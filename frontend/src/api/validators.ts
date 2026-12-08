@@ -2,7 +2,7 @@ import { account_hierarchy_validator } from "../charts/hierarchy.ts";
 import { charts_validator } from "../charts/index.ts";
 import { entryValidator } from "../entries/index.ts";
 import { fragment_from_string } from "../lib/dom.ts";
-import { FiscalYearEnd, interval_validator } from "../lib/interval.ts";
+import { FiscalYearEnd } from "../lib/interval.ts";
 import type { ValidationT, Validator } from "../lib/validation.ts";
 import {
   array,
@@ -188,7 +188,6 @@ const account_report_tree = object({
   interval_balances: array(account_hierarchy_validator),
   budgets: record(array(account_budget)),
   dates: array(date_range),
-  interval: interval_validator,
 });
 
 export const account_report_validator = tagged_union("type", {

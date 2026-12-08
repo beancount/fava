@@ -26,10 +26,8 @@
 
   function go_to_file_and_line(filename: string, line?: number) {
     const url = $url_for("editor/", { file_path: filename, line });
-    // only load if the file changed.
-    const load = filename !== file_path;
-    router.navigate(url, load);
-    if (!load && line != null) {
+    router.navigate(url);
+    if (filename === file_path && line != null) {
       // Scroll to line if we didn't change to a different file.
       editor.dispatch(codemirror_beancount.scroll_to_line(editor.state, line));
       editor.focus();

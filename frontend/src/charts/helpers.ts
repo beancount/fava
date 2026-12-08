@@ -2,18 +2,18 @@ import { hcl } from "d3-color";
 import { scaleOrdinal } from "d3-scale";
 import { derived } from "svelte/store";
 
+import { current_url } from "../reports/report-url.ts";
 import { accounts, currencies_sorted } from "../stores/index.ts";
 import { operating_currency } from "../stores/options.ts";
-import { current_url } from "../stores/url.ts";
 
 /**
  * Get an URL to set the time filter to the given value.
  */
 export const url_for_time_filter = derived(
-  current_url,
-  ($current_url) =>
+  current_url.url,
+  ($url) =>
     (time: string): string => {
-      const url = new URL($current_url);
+      const url = new URL($url);
       url.searchParams.set("time", time);
       return url.toString();
     },

@@ -13,26 +13,21 @@
     name: string;
     /** Key combination for the link. */
     key?: KeySpec;
-    /** Whether this is a remote link (for which we do not intercept clicks). */
-    remote?: true;
+    /** Whether `report` is a URL to link to as-is instead of a report name. */
+    raw_url?: true;
     /** Show a bubble with a number */
     bubble?: [number, "error" | "info"];
     children?: Snippet;
   }
 
-  let { report, name, key, remote, bubble, children }: Props = $props();
+  let { report, name, key, raw_url, bubble, children }: Props = $props();
 
-  let href = $derived(remote ? report : $url_for(`${report}/`));
-  let selected = $derived(remote ? false : href.includes($pathname));
+  let href = $derived(raw_url ? report : $url_for(`${report}/`));
+  let selected = $derived(raw_url ? false : href.includes($pathname));
 </script>
 
 <li>
-  <a
-    class:selected
-    {href}
-    {@attach keyboard_shortcut(key)}
-    data-remote={remote}
-  >
+  <a class:selected {href} {@attach keyboard_shortcut(key)}>
     {name}
     {#if bubble && bubble[0] > 0}
       <span class="bubble" class:error={bubble[1] === "error"}>

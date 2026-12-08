@@ -1,6 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Fava\n"
+"Language-Team: Bulgarian <https://hosted.weblate.org/projects/fava/fava/bg/"
+">\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -285,7 +287,7 @@ msgid "Move or rename document"
 msgstr "Преместване или преименуване на документ"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:108
+#: frontend/src/reports/import/FileList.svelte:114
 msgid "Move"
 msgstr ""
 
@@ -344,7 +346,7 @@ msgstr "Ред"
 msgid "Show source %(file)s:%(lineno)s"
 msgstr "Показване на %(file)s:%(lineno)s на източника"
 
-#: frontend/src/reports/errors/Errors.svelte:77
+#: frontend/src/reports/errors/Errors.svelte:78
 msgid "No errors."
 msgstr "Няма грешки."
 
@@ -455,15 +457,15 @@ msgstr "Източник"
 msgid "Delete this file?"
 msgstr "Да се изтрие ли този файл?"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Continue"
 msgstr "Продължи"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Extract"
 msgstr "Извадка"
 
-#: frontend/src/reports/import/FileList.svelte:130
+#: frontend/src/reports/import/FileList.svelte:136
 msgid "Clear"
 msgstr "Изчисти"
 

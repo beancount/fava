@@ -1,13 +1,13 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { derived } from "svelte/store";
 
   import { get_query } from "../../api/index.ts";
   import { err, ok, type Result } from "../../lib/result.ts";
   import { log_error } from "../../log.ts";
   import { router } from "../../router.ts";
-  import { filter_params } from "../../stores/filters.ts";
   import { query_shell_history } from "../../stores/query.ts";
-  import { search_params } from "../../stores/url.ts";
+  import { get_report_url } from "../report-url.ts";
   import type { QueryReportProps } from "./index.ts";
   import QueryBox from "./QueryBox.svelte";
   import QueryEditor from "./QueryEditor.svelte";
@@ -22,19 +22,30 @@
   /** The toggle states of the individual boxes. */
   const is_open: Record<string, boolean> = $state({});
 
+  const report_url = get_report_url();
+  const url_query_string = report_url.param("query_string");
+  /** The filters of the report, to run the queries with. */
+  const filters = derived(
+    [
+      report_url.param("time"),
+      report_url.param("account"),
+      report_url.param("filter"),
+    ],
+    ([time, account, filter]) => ({ time, account, filter }),
+  );
+
   onMount(() =>
-    search_params.subscribe(($search_params) => {
-      const search_query_string = $search_params.get("query_string") ?? "";
+    url_query_string.subscribe(($url_query_string) => {
       // Set the query string to the value from the URL query if that changes (e.g. on navigation).
-      if (search_query_string !== query_string) {
-        query_string = search_query_string;
+      if ($url_query_string !== query_string) {
+        query_string = $url_query_string;
         submit();
       }
     }),
   );
 
   onMount(() =>
-    filter_params.subscribe(() => {
+    filters.subscribe(() => {
       rerun_all_open();
     }),
   );
@@ -53,7 +64,7 @@
     }
     query_shell_history.add(query);
     router.set_search_param("query_string", query);
-    get_query({ query_string: query, ...$filter_params })
+    get_query({ query_string: query, ...$filters })
       .then(
         (res) => ok(res),
         (error: unknown) =>
@@ -74,7 +85,7 @@
       .map(([query]) => query);
     results = {};
     for (const query of to_rerun) {
-      get_query({ query_string: query, ...$filter_params })
+      get_query({ query_string: query, ...$filters })
         .then(
           (res) => ok(res),
           (error: unknown) =>

@@ -11,6 +11,7 @@ LOCALES = [
     "fa",
     "fi",
     "fr",
+    "hu",
     "ja",
     "ko",
     "nl",

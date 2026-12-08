@@ -22,7 +22,7 @@
 {#if sidebar_links.length}
   <ul class="navigation">
     {#each sidebar_links as [label, link] (link)}
-      <Link report={link} name={label} remote />
+      <Link report={link} name={label} raw_url />
     {/each}
   </ul>
 {/if}
