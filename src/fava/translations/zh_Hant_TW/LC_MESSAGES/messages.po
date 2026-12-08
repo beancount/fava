@@ -288,7 +288,7 @@ msgid "Move or rename document"
 msgstr "移動或重命名檔案"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:108
+#: frontend/src/reports/import/FileList.svelte:114
 msgid "Move"
 msgstr "移動"
 
@@ -347,7 +347,7 @@ msgstr "行"
 msgid "Show source %(file)s:%(lineno)s"
 msgstr "原始文件 %(file)s:%(lineno)s"
 
-#: frontend/src/reports/errors/Errors.svelte:77
+#: frontend/src/reports/errors/Errors.svelte:78
 msgid "No errors."
 msgstr "沒有錯誤。"
 
@@ -456,15 +456,15 @@ msgstr "來源"
 msgid "Delete this file?"
 msgstr "刪除這個文件？"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Continue"
 msgstr "繼續"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Extract"
 msgstr "匯出"
 
-#: frontend/src/reports/import/FileList.svelte:130
+#: frontend/src/reports/import/FileList.svelte:136
 msgid "Clear"
 msgstr "清除"
 

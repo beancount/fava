@@ -43,7 +43,9 @@ class Context:
     def interval(self) -> Interval:
         """Interval to group by."""
         fye = self.ledger.fava_options.fiscal_year_end
-        return get_interval(request.args.get("interval", ""), fye) or Month
+        value = request.args.get("interval", "")
+        interval = get_interval(value, fye)
+        return interval if interval and interval.key == value else Month
 
     @cached_property
     def filtered(self) -> FilteredLedger:

@@ -5,13 +5,11 @@ import { derived } from "svelte/store";
 import type { FormatterContext } from "../format.ts";
 import {
   formatter_context,
-  get_date_format,
   locale_formatter,
   replace_numbers,
 } from "../format.ts";
-import { fiscal_year_end, locale } from "./fava_options.ts";
+import { locale } from "./fava_options.ts";
 import { incognito, precisions } from "./index.ts";
-import { interval } from "./url.ts";
 
 const short_format = format(".3s");
 
@@ -30,10 +28,4 @@ export const ctx = derived(
   [incognito, locale, precisions],
   ([$incognito, $locale, $precisions]): FormatterContext =>
     formatter_context($incognito, $locale, $precisions),
-);
-
-export const date_format = derived(
-  [interval, fiscal_year_end],
-  ([$interval, $fiscal_year_end]) =>
-    get_date_format($interval, $fiscal_year_end),
 );

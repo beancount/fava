@@ -101,8 +101,8 @@
     </div>
     <div class="entries">
       {#each groups as [label, indices] (label)}
-        {@const to_import = indices.filter(
-          (index) => entries[index]?.is_duplicate() === false,
+        {const to_import = $derived(
+          indices.filter((index) => entries[index]?.is_duplicate() === false),
         )}
         <details class="group" open>
           <summary class="flex-row">
@@ -129,7 +129,7 @@
           </summary>
           <div>
             {#each indices as index (index)}
-              {@const entry = entries[index]}
+              {const entry = $derived(entries[index])}
               {#if entry}
                 <ExtractEntry
                   bind:entry={

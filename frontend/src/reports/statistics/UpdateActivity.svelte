@@ -53,7 +53,7 @@
   <tbody>
     {#each sorted_accounts as [account_name, { last_entry, uptodate_status }] (account_name)}
       {#if last_entry}
-        {@const inventory = balances[account_name]}
+        {const inventory = $derived(balances[account_name])}
         <tr>
           <td class="account">
             <a href={$url_for_account(account_name)}>{account_name}</a>
@@ -71,9 +71,9 @@
           <td class="num">
             {#if inventory}
               {#each Object.entries(inventory.value) as [currency, number] (currency)}
-                <span title={$currency_name(currency)}
-                  >{$ctx.amount(number, currency)}</span
-                >
+                <span title={$currency_name(currency)}>
+                  {$ctx.amount(number, currency)}
+                </span>
                 <br />
               {/each}
             {/if}

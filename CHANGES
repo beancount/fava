@@ -6,8 +6,8 @@ Unreleased
 
 Bar charts show average and 10%/90% quantile reference lines.
 
-A Danish translation was added. Aligning amounts in the editor now uses the
-parse tree, which handles arithmetic expressions correctly.
+A Danish and a Hungarian translation were added. Aligning amounts in the editor
+now uses the parse tree, which handles arithmetic expressions correctly.
 
 v1.31 (2026-11-10)
 ------------------

@@ -139,7 +139,7 @@
     <Axis x axis={x_axis} {inner_height} />
     <Axis y axis={y_axis} line_at_zero={y(0)} />
     {#each bar_groups as group (group.date)}
-      {@const date = group.date}
+      {const date = group.date}
       <g
         class={["group", date > today && "desaturate"]}
         {@attach tooltip.following(() => chart.tooltip_text($ctx, group))}
@@ -183,7 +183,7 @@
       <g class="stacks">
         {#each stacks as [currency, account_stacks] (currency)}
           {#each account_stacks as stack (stack.key)}
-            {@const account = stack.key}
+            {const account = stack.key}
             <a href={$url_for_account(account)}>
               {#each stack as bar (bar.data.date)}
                 <rect

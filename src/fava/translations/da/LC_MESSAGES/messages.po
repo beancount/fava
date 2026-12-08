@@ -285,7 +285,7 @@ msgid "Move or rename document"
 msgstr "Flyt eller ombøb dokument"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:108
+#: frontend/src/reports/import/FileList.svelte:114
 msgid "Move"
 msgstr "Flyt"
 
@@ -344,7 +344,7 @@ msgstr "Linje"
 msgid "Show source %(file)s:%(lineno)s"
 msgstr "Vis kilde %(file)s:%(lineno)s"
 
-#: frontend/src/reports/errors/Errors.svelte:77
+#: frontend/src/reports/errors/Errors.svelte:78
 msgid "No errors."
 msgstr "Ingen fejl."
 
@@ -449,15 +449,15 @@ msgstr "Kilde"
 msgid "Delete this file?"
 msgstr "Slet denne fil?"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Continue"
 msgstr "Forsæt"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Extract"
 msgstr "Udtræk"
 
-#: frontend/src/reports/import/FileList.svelte:130
+#: frontend/src/reports/import/FileList.svelte:136
 msgid "Clear"
 msgstr "Ryd"
 

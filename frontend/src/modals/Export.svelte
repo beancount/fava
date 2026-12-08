@@ -11,7 +11,7 @@
   {#if shown}
     <div>
       <h3>{_("Export")}:</h3>
-      <a href={$url_for("download-journal")} data-remote>
+      <a href={$url_for("download-journal")} download>
         {_("Download currently filtered entries as a Beancount file")}
       </a>
     </div>

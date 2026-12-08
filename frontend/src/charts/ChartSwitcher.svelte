@@ -2,8 +2,8 @@
   import { _ } from "../i18n.ts";
   import type { KeySpec } from "../keyboard-shortcuts.ts";
   import { keyboard_shortcut } from "../keyboard-shortcuts.ts";
-  import { set_query_param } from "../router.ts";
-  import { chart_key_param, current_url, show_charts } from "../stores/url.ts";
+  import { set_query_param } from "../reports/query-params.ts";
+  import { get_report_url } from "../reports/report-url.ts";
   import Chart from "./Chart.svelte";
   import ConversionAndInterval from "./ConversionAndInterval.svelte";
   import { chart_context } from "./context.ts";
@@ -15,17 +15,24 @@
 
   let { charts }: Props = $props();
 
+  const { url, chart, show_charts, conversion } = get_report_url();
+  const context = chart_context(conversion);
+
   const chart_key = (chart: ParsedFavaChart) => chart.key ?? chart.label;
 
   let active_chart = $derived(
-    charts.find((c) => chart_key(c) === $chart_key_param) ?? charts[0],
+    charts.find((c) => chart_key(c) === $chart) ?? charts[0],
   );
 
   // Get the link to the chart - the first chart is the default, so omit it from the URL.
   let chart_href = $derived((chart: ParsedFavaChart, index: number): string => {
-    const url = new URL($current_url);
-    set_query_param(url, "chart", index === 0 ? "" : (chart_key(chart) ?? ""));
-    return url.toString();
+    const chart_url = new URL($url);
+    set_query_param(
+      chart_url,
+      "chart",
+      index === 0 ? "" : (chart_key(chart) ?? ""),
+    );
+    return chart_url.toString();
   });
 
   // Get the shortcut key for jumping to the previous chart.
@@ -45,7 +52,7 @@
 </script>
 
 {#if active_chart}
-  <Chart chart={active_chart.with_context($chart_context)}>
+  <Chart chart={active_chart.with_context($context)}>
     <ConversionAndInterval />
   </Chart>
   <div hidden={!$show_charts}>

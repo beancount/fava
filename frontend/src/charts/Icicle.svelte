@@ -39,7 +39,7 @@
   role="img"
 >
   {#each nodes as d (d.data.account)}
-    {@const account = d.data.account}
+    {const account = d.data.account}
     <g
       {@attach tooltip.following(() => [
         balance_with_percentage($ctx, d, currency),
