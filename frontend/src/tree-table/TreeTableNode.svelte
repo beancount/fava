@@ -44,13 +44,13 @@
   <p>
     <AccountCell {node} />
     {#each $operating_currency as currency (currency)}
-      {@const num = shown_balance[currency]}
-      {@const cost_num = shown_cost?.[currency] ?? 0}
+      {const num = $derived(shown_balance[currency])}
+      {const cost_num = $derived(shown_cost?.[currency] ?? 0)}
       <span class="num" class:dimmed>
         {#if num}
           {$ctx.num(invert * num, currency)}
           {#if cost_num && num - cost_num}
-            {@const diff = invert * (num - cost_num)}
+            {const diff = $derived(invert * (num - cost_num))}
             <Diff {diff} num={invert * cost_num} {currency} />
           {/if}
         {/if}
@@ -58,12 +58,12 @@
     {/each}
     <span class="num other" class:dimmed>
       {#each shown_balance_other as [currency, num] (currency)}
-        {@const cost_num = shown_cost?.[currency] ?? 0}
+        {const cost_num = $derived(shown_cost?.[currency] ?? 0)}
         <span title={$currency_name(currency)}>
           {$ctx.amount(invert * num, currency)}
         </span>
         {#if cost_num && num - cost_num}
-          {@const diff = invert * (num - cost_num)}
+          {const diff = $derived(invert * (num - cost_num))}
           <Diff {diff} num={invert * cost_num} {currency} />
         {/if}
         <br />

@@ -9,9 +9,6 @@ import {
   local_storage_synced_store,
 } from "../src/lib/store.ts";
 import { string } from "../src/lib/validation.ts";
-import { setup_jsdom } from "./dom.ts";
-
-test.beforeEach(setup_jsdom);
 
 test("derived store", () => {
   const source = writable<string[]>([]);

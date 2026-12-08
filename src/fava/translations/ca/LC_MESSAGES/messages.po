@@ -281,7 +281,7 @@ msgid "Move or rename document"
 msgstr "Mou o canvia el nom del document"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:108
+#: frontend/src/reports/import/FileList.svelte:114
 msgid "Move"
 msgstr "Mou"
 
@@ -340,7 +340,7 @@ msgstr "Línia"
 msgid "Show source %(file)s:%(lineno)s"
 msgstr "Mostra la font %(file)s:%(lineno)s"
 
-#: frontend/src/reports/errors/Errors.svelte:77
+#: frontend/src/reports/errors/Errors.svelte:78
 msgid "No errors."
 msgstr "No hi ha cap error."
 
@@ -445,15 +445,15 @@ msgstr "Font"
 msgid "Delete this file?"
 msgstr "Voleu suprimir aquest fitxer?"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Continue"
 msgstr "Continua"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Extract"
 msgstr "Extreu"
 
-#: frontend/src/reports/import/FileList.svelte:130
+#: frontend/src/reports/import/FileList.svelte:136
 msgid "Clear"
 msgstr "Esborra"
 

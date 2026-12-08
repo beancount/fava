@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
 
+  import { get_report_url } from "../reports/report-url.ts";
   import { router } from "../router.ts";
   import {
     bar_chart_mode,
@@ -8,7 +9,6 @@
     hierarchy_chart_mode,
     line_chart_mode,
   } from "../stores/chart.ts";
-  import { show_charts } from "../stores/url.ts";
   import BarChart from "./BarChart.svelte";
   import ChartLegend from "./ChartLegend.svelte";
   import { set_chart_tooltip } from "./context.ts";
@@ -27,6 +27,8 @@
   }
 
   let { chart, children }: Props = $props();
+
+  const { show_charts } = get_report_url();
 
   const tooltip = new Tooltip();
   set_chart_tooltip(tooltip);
@@ -82,6 +84,11 @@
   class="chart-wrapper"
   hidden={!$show_charts}
   bind:clientWidth={width}
+  {@attach (el: HTMLElement) => {
+    // bind:clientWidth only reports the width asynchronously (ResizeObserver), so
+    // set it initially to render the chart right away.
+    width = el.clientWidth;
+  }}
   {@attach tooltip.init.bind(tooltip)}
 >
   {#if width}

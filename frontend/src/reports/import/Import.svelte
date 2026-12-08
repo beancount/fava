@@ -8,10 +8,11 @@
   import { is_non_empty } from "../../lib/array.ts";
   import { log_error } from "../../log.ts";
   import { notify, notify_err } from "../../notifications.ts";
-  import { loading_state, router, set_query_param } from "../../router.ts";
+  import { loading_state, router } from "../../router.ts";
   import { import_config } from "../../stores/fava_options.ts";
-  import { search_params } from "../../stores/url.ts";
   import DocumentPreview from "../documents/DocumentPreview.svelte";
+  import { set_query_param } from "../query-params.ts";
+  import { get_report_url } from "../report-url.ts";
   import Extract from "./Extract.svelte";
   import FileList from "./FileList.svelte";
   import ImportFileUpload from "./ImportFileUpload.svelte";
@@ -69,8 +70,9 @@
     }
   });
 
-  const extract_filename = $derived($search_params.get("extract_filename"));
-  const extract_importer = $derived($search_params.get("extract_importer"));
+  const report_url = get_report_url();
+  const extract_filename = report_url.param("extract_filename");
+  const extract_importer = report_url.param("extract_importer");
 
   /** Load the entries to extract for given file and importer. */
   async function load_extract(filename: string, importer: string) {
@@ -88,14 +90,14 @@
 
   // Load the entries to extract if the URL parameters are set.
   $effect(() => {
-    if (extract_filename != null && extract_importer != null) {
+    if ($extract_filename && $extract_importer) {
       const cached = extract_cache.get(
-        `${extract_filename}:${extract_importer}`,
+        `${$extract_filename}:${$extract_importer}`,
       );
       if (cached) {
         entries = cached;
       } else {
-        load_extract(extract_filename, extract_importer).catch(log_error);
+        load_extract($extract_filename, $extract_importer).catch(log_error);
       }
     } else {
       entries = [];
@@ -106,10 +108,10 @@
    * Open the extract dialog for the given file/importer combination.
    */
   function extract(filename: string, importer: string) {
-    const target = new URL(router.current);
+    const target = router.current;
     set_query_param(target, "extract_filename", filename);
     set_query_param(target, "extract_importer", importer);
-    router.navigate(target, false);
+    router.navigate(target);
   }
 
   /** Close the extract dialog. */
@@ -122,8 +124,8 @@
    */
   async function save() {
     const without_duplicates = entries.filter((e) => !e.is_duplicate());
-    if (extract_filename != null && extract_importer != null) {
-      extract_cache.delete(`${extract_filename}:${extract_importer}`);
+    if ($extract_filename && $extract_importer) {
+      extract_cache.delete(`${$extract_filename}:${$extract_importer}`);
     }
     close_extract();
     if (is_non_empty(without_duplicates)) {
@@ -142,8 +144,8 @@
     // Remove the entries before saving, so that the indices of other groups
     // are updated before they can be saved.
     entries = entries.filter((_entry, index) => !indices.includes(index));
-    if (extract_filename != null && extract_importer != null) {
-      const key = `${extract_filename}:${extract_importer}`;
+    if ($extract_filename && $extract_importer) {
+      const key = `${$extract_filename}:${$extract_importer}`;
       if (entries.length) {
         extract_cache.set(key, entries);
       } else {
@@ -160,9 +162,9 @@
 
 {#if $import_config == null}
   <p>
-    No importers configured. See <a href={$url_for("help/import")}
-      >Help (Import)</a
-    > for more information.
+    No importers configured. See <a href={$url_for("help/import")}>
+      Help (Import)
+    </a> for more information.
   </p>
 {:else}
   <Extract bind:entries close={close_extract} {save} {save_group} />

@@ -8,6 +8,7 @@
   import { get_query_chart } from "../../charts/query-charts.ts";
   import type { CodemirrorBql } from "../../codemirror/types.ts";
   import type { Result } from "../../lib/result.ts";
+  import { get_report_url } from "../report-url.ts";
   import QueryLinks from "./QueryLinks.svelte";
   import QueryTable from "./QueryTable.svelte";
   import type { QueryResult } from "./query_table.ts";
@@ -35,6 +36,8 @@
     ondelete,
     codemirror_bql,
   }: Props = $props();
+
+  const context = chart_context(get_report_url().conversion);
 
   let inactive = $derived(!result);
 </script>
@@ -66,7 +69,7 @@
         {#if result.value.t === "string"}
           <pre><code>{result.value.contents}</code></pre>
         {:else}
-          {@const chart = get_query_chart(result.value, $chart_context)}
+          {const chart = $derived(get_query_chart(result.value, $context))}
           {#if chart}
             <Chart {chart} />
           {/if}

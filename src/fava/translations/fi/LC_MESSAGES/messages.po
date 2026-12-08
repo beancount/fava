@@ -283,7 +283,7 @@ msgid "Move or rename document"
 msgstr "Siirrä tai nimeä uudelleen dokumentti"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:108
+#: frontend/src/reports/import/FileList.svelte:114
 msgid "Move"
 msgstr "Siirrä"
 
@@ -342,7 +342,7 @@ msgstr "Rivi"
 msgid "Show source %(file)s:%(lineno)s"
 msgstr "Näytä lähdekoodi %(file)s:%(lineno)s"
 
-#: frontend/src/reports/errors/Errors.svelte:77
+#: frontend/src/reports/errors/Errors.svelte:78
 msgid "No errors."
 msgstr "Ei virheitä."
 
@@ -451,15 +451,15 @@ msgstr "Lähde"
 msgid "Delete this file?"
 msgstr "Poistetaanko tiedosto?"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Continue"
 msgstr "Jatka"
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Extract"
 msgstr "Pura"
 
-#: frontend/src/reports/import/FileList.svelte:130
+#: frontend/src/reports/import/FileList.svelte:136
 msgid "Clear"
 msgstr "Tyhjennä"
 

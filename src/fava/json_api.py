@@ -69,7 +69,6 @@ if TYPE_CHECKING:  # pragma: no cover
     from fava.core.tree import SerialisedTreeNode
     from fava.internal_api import ChartData
     from fava.util.date import DateRange
-    from fava.util.date import IntervalKey
 
 
 json_api = Blueprint("json_api", __name__)
@@ -790,7 +789,6 @@ class AccountReportTree(Struct, frozen=True):
     interval_balances: Sequence[SerialisedTreeNode]
     budgets: Mapping[str, Sequence[AccountBudget]]
     dates: Sequence[DateRange]
-    interval: IntervalKey
     type: Literal["tree"] = "tree"
 
 
@@ -822,7 +820,6 @@ def get_account_report(
                 interval_balances=[],
                 budgets={},
                 dates=[],
-                interval=g.interval.key,
             )
 
         all_accounts = (
@@ -868,7 +865,6 @@ def get_account_report(
             ],
             dates=dates,
             budgets=budgets,
-            interval=g.interval.key,
         )
 
     journal_table_contents = get_template_attribute(
