@@ -446,3 +446,20 @@ def test_load_extension_endpoint_error(test_client: FlaskClient) -> None:
         "status": HTTPStatus.INTERNAL_SERVER_ERROR.value,
         "detail": "example error",
     }
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("year", "year"),
+        ("week", "week"),
+        ("yearly", "month"),
+        ("Year", "month"),
+        ("", "month"),
+        ("fiscal_year", "month"),
+    ],
+)
+def test_interval_from_url(app: Flask, value: str, expected: str) -> None:
+    with app.test_request_context(f"/long-example/?interval={value}"):
+        app.preprocess_request()
+        assert g.interval.key == expected

@@ -10,7 +10,7 @@
     bar_chart_mode,
     chart_toggled_currencies_set,
   } from "../stores/chart.ts";
-  import { ctx, date_format, short } from "../stores/format.ts";
+  import { ctx, short } from "../stores/format.ts";
   import Axis from "./Axis.svelte";
   import Brush from "./Brush.svelte";
   import type { BarChart } from "./bar.ts";
@@ -114,7 +114,7 @@
     <Axis x axis={x_axis} {inner_height} />
     <Axis y axis={y_axis} line_at_zero={y(0)} />
     {#each bar_groups as group (group.date)}
-      {@const date = group.date}
+      {const date = group.date}
       <g
         class={["group", date > today && "desaturate"]}
         {@attach tooltip.following(() => chart.tooltip_text($ctx, group))}
@@ -126,7 +126,7 @@
           width={x0.step()}
           height={inner_height}
         />
-        <a href={$url_for_time_filter(date)} aria-label={$date_format(date)}>
+        <a href={$url_for_time_filter(group.label)} aria-label={group.label}>
           <rect
             class="axis-group-box"
             y={inner_height}
@@ -158,7 +158,7 @@
       <g class="stacks">
         {#each stacks as [currency, account_stacks] (currency)}
           {#each account_stacks as stack (stack.key)}
-            {@const account = stack.key}
+            {const account = stack.key}
             <a href={$url_for_account(account)}>
               {#each stack as bar (bar.data.date)}
                 <rect

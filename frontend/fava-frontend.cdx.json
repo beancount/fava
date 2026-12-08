@@ -18,10 +18,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40codemirror/commands@6.11.1",
+      "bom-ref": "pkg:npm/%40codemirror/commands@6.11.2",
       "name": "@codemirror/commands",
-      "version": "6.11.1",
-      "purl": "pkg:npm/%40codemirror/commands@6.11.1",
+      "version": "6.11.2",
+      "purl": "pkg:npm/%40codemirror/commands@6.11.2",
       "licenses": [
         {
           "expression": "MIT"
@@ -42,10 +42,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40codemirror/lint@6.9.7",
+      "bom-ref": "pkg:npm/%40codemirror/lint@6.9.8",
       "name": "@codemirror/lint",
-      "version": "6.9.7",
-      "purl": "pkg:npm/%40codemirror/lint@6.9.7",
+      "version": "6.9.8",
+      "purl": "pkg:npm/%40codemirror/lint@6.9.8",
       "licenses": [
         {
           "expression": "MIT"
@@ -54,10 +54,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40codemirror/search@6.7.2",
+      "bom-ref": "pkg:npm/%40codemirror/search@6.7.3",
       "name": "@codemirror/search",
-      "version": "6.7.2",
-      "purl": "pkg:npm/%40codemirror/search@6.7.2",
+      "version": "6.7.3",
+      "purl": "pkg:npm/%40codemirror/search@6.7.3",
       "licenses": [
         {
           "expression": "MIT"
@@ -90,10 +90,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40codemirror/view@6.43.15",
+      "bom-ref": "pkg:npm/%40codemirror/view@6.44.2",
       "name": "@codemirror/view",
-      "version": "6.43.15",
-      "purl": "pkg:npm/%40codemirror/view@6.43.15",
+      "version": "6.44.2",
+      "purl": "pkg:npm/%40codemirror/view@6.44.2",
       "licenses": [
         {
           "expression": "MIT"
@@ -138,10 +138,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40lezer/common@1.5.5",
+      "bom-ref": "pkg:npm/%40lezer/common@1.5.7",
       "name": "@lezer/common",
-      "version": "1.5.5",
-      "purl": "pkg:npm/%40lezer/common@1.5.5",
+      "version": "1.5.7",
+      "purl": "pkg:npm/%40lezer/common@1.5.7",
       "licenses": [
         {
           "expression": "MIT"
@@ -366,10 +366,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/style-mod@4.1.4",
+      "bom-ref": "pkg:npm/style-mod@4.1.5",
       "name": "style-mod",
-      "version": "4.1.4",
-      "purl": "pkg:npm/style-mod@4.1.4",
+      "version": "4.1.5",
+      "purl": "pkg:npm/style-mod@4.1.5",
       "licenses": [
         {
           "expression": "MIT"
@@ -378,10 +378,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/svelte@5.57.3",
+      "bom-ref": "pkg:npm/svelte@5.59.2",
       "name": "svelte",
-      "version": "5.57.3",
-      "purl": "pkg:npm/svelte@5.57.3",
+      "version": "5.59.2",
+      "purl": "pkg:npm/svelte@5.59.2",
       "licenses": [
         {
           "expression": "MIT"

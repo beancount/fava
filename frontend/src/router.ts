@@ -5,14 +5,22 @@
  * load the content of the page and replace the <article> contents with them.
  */
 
-import type { Readable, Writable } from "svelte/store";
-import { derived, writable } from "svelte/store";
+import { tick } from "svelte";
+import { get as store_get } from "svelte/store";
 
 import { handle_extension_page_load } from "./extensions.ts";
 import { get_url_path } from "./helpers.ts";
 import { get_el } from "./lib/dom.ts";
 import { assert_is_error } from "./lib/errors.ts";
+import { LoadingState } from "./lib/loading-state.ts";
+import { number, object } from "./lib/validation.ts";
 import { log_error } from "./log.ts";
+import {
+  type FavaQueryParameters,
+  set_query_param,
+  without_view_only_params,
+} from "./reports/query-params.ts";
+import { current_url } from "./reports/report-url.ts";
 import type { RenderedReport } from "./reports/route.ts";
 import {
   backend_route,
@@ -21,109 +29,72 @@ import {
 } from "./reports/route.ts";
 import { has_changes, raw_page_title } from "./sidebar/page-title.ts";
 import { has_current_mtime } from "./stores/mtime.ts";
-import { current_url } from "./stores/url.ts";
 
-/** Whether this is a left-button click without any modifier keys pressed. */
-const is_normal_click = (event: MouseEvent) =>
-  event.button === 0 &&
-  !event.altKey &&
-  !event.ctrlKey &&
-  !event.metaKey &&
-  !event.shiftKey;
-
-/** Whether this is an external link or has the `data-remote` attribute */
-const is_external_link = (link: HTMLAnchorElement | SVGAElement) =>
-  link.hasAttribute("data-remote") ||
-  (link instanceof HTMLAnchorElement &&
-    (link.host !== window.location.host || !link.protocol.startsWith("http")));
-
-/** The navigation API is still rather new so only optionally depend on it for now. */
+/**
+ * The Navigation API, which handles most routing if available.
+ *
+ * Browsers without it (Safari < 26.2, Firefox < 147) get a fallback that handles link
+ * clicks and popstate.
+ */
 const navigation_api = "navigation" in globalThis ? navigation : null;
 
 /**
- * The various query parameters used in Fava.
+ * Whether going from one URL to the other needs the report to be loaded - this is not
+ * the case if only the hash or view-only parameters change.
  */
-type FavaQueryParameters =
-  | "account"
-  | "chart"
-  | "charts"
-  | "conversion"
-  | "extract_filename"
-  | "extract_importer"
-  | "filter"
-  | "interval"
-  | "query_string"
-  | "time";
+const needs_load = (current: URL, target: URL) =>
+  target.pathname !== current.pathname ||
+  without_view_only_params(target).toString() !==
+    without_view_only_params(current).toString();
 
-/** Set a query parameter, mutating the URL in place. */
-export function set_query_param(
-  url: URL,
-  key: FavaQueryParameters,
-  value: string,
-): void {
-  if (value) {
-    url.searchParams.set(key, value);
-  } else {
-    url.searchParams.delete(key);
-  }
-}
+/**
+ * The scroll position of the <article> that is stored in the state of history entries.
+ */
+class FavaNavigationState {
+  #scroll_top_validator = object({ fava_article_scroll_top: number });
 
-/** These URL parameters only change the view of the current page. */
-const view_only_search_param_names = ["chart", "charts", "query_string"];
-const without_view_only_params = (url: URL) => {
-  const copy = new URL(url);
-  for (const name of view_only_search_param_names) {
-    copy.searchParams.delete(name);
-  }
-  return copy.href;
-};
-
-/** Whether the URLs differ only in view-only parameters, which needs no reload. */
-function is_view_only_change(current: URL, target: URL): boolean {
-  if (current.href === target.href) {
-    return false;
-  }
-  return without_view_only_params(current) === without_view_only_params(target);
-}
-
-class LoadingState {
-  is_loading: Readable<boolean>;
-  #current: Writable<Set<symbol>>;
-
-  constructor() {
-    this.#current = writable(new Set());
-    this.is_loading = derived(this.#current, ($current) => $current.size > 0);
+  /** Get the stored scroll position for a history entry (or the default). */
+  get_scroll_top(
+    entry: NavigationDestination | NavigationHistoryEntry,
+    default_value: "keep" | "top",
+  ): "keep" | "top" | number {
+    return this.#scroll_top_validator(entry.getState())
+      .map((state) => state.fava_article_scroll_top)
+      .unwrap_or(default_value);
   }
 
-  /**
-   * Run the given async function, showing a loading indicator for its duration.
-   */
-  async run<T>(func: () => T | Promise<T>): Promise<T> {
-    const promise = func();
-    return this.await(promise);
+  /** Get the stored scroll position for the current history entry (or the default). */
+  get_current_scroll_top(
+    default_value: "keep" | "top",
+  ): "keep" | "top" | number {
+    const entry = navigation_api?.currentEntry;
+    return entry ? this.get_scroll_top(entry, default_value) : default_value;
   }
 
-  /**
-   * Await the given promise, showing a loading indicator for its duration.
-   */
-  async await<T>(promise: T | Promise<T>): Promise<T> {
-    const tracker = Symbol();
-    try {
-      this.#current.update((s) => {
-        const new_s = new Set(s);
-        new_s.add(tracker);
-        return new_s;
-      });
-      return await promise;
-    } finally {
-      this.#current.update((s) => {
-        const new_s = new Set(s);
-        new_s.delete(tracker);
-        return new_s;
+  /** Store the scroll position for the current history entry. */
+  save_scroll_top(scroll_top: number): void {
+    const entry = navigation_api?.currentEntry;
+    if (entry) {
+      const state: unknown = entry.getState();
+      navigation_api.updateCurrentEntry({
+        state: {
+          ...(typeof state === "object" ? state : null),
+          fava_article_scroll_top: scroll_top,
+        },
       });
     }
   }
 }
+
+const fava_navigation_state = new FavaNavigationState();
+
+/**
+ * Handler for the `committed` promise of navigations started by the router, which is
+ * rejected if the navigation is cancelled (e.g. on unsaved changes).
+ */
+const ignore_cancelled = () => {
+  // nothing to do, the page and URL are kept.
+};
 
 export const loading_state = new LoadingState();
 /** Whether the logo should be spinning to indicate that something is loading. */
@@ -138,8 +109,39 @@ interface InterruptHandlerContext {
 
 type InterruptHandler = (context: InterruptHandlerContext) => string | null;
 
+/**
+ * The Fava router - this is used via the `router` singleton below.
+ *
+ * This supports browsers with and without the Navigation API. In the latter, it might
+ * be buggy / less capable. Can be tested in Firefox by setting
+ * `dom.navigation.webidl.enabled` to `false` in `about:config`.
+ *
+ * Some different kinds of navigation it handles, to test manually:
+ *
+ * - Link to another report or page: load it and scroll to the top.
+ * - Link to the current URL, `router.reload()`: reload the report, keeping the scroll
+ *   position.
+ * - Link that only changes view-only parameters (`chart`, `charts`, `query_string`, ...):
+ *   update the URL without loading.
+ * - Hash link (e.g. `#add-transaction`): open the modal without loading.
+ * - Closing a modal (`close_overlay`): go back if the previous entry is the URL
+ *   without the hash, otherwise push it.
+ * - Back or forward: load across reports or filters, only update the URL between
+ *   hash and view-only entries (modals open or close). Loads restore the scroll
+ *   position of the <article>, which is also restored on a full page reload (both only
+ *   with the Navigation API).
+ * - `router.navigate(url)` (e.g. changing time, account or filter): load, unless only
+ *   the hash or view-only parameters change.
+ * - Unsaved changes (editor, import): confirm before leaving; cancelling keeps the
+ *   page and URL. Leaving the page entirely triggers the beforeunload prompt.
+ * - Navigating again while a report is loading: a navigation that loads replaces the
+ *   load, without an error page. Others (e.g. opening a modal) let it finish.
+ * - Left to the browser: the browser's reload button, links with `data-remote`,
+ *   downloads, form submissions, URLs outside of this ledger, modifier-key clicks and
+ *   `target="_blank"`.
+ */
 export class Router {
-  /** The current URL - internal, should always be accessed by getter/setter. */
+  /** The current URL - internal, only to be changed by `#set_current`. */
   #current: URL;
 
   /** The <article> element. */
@@ -172,20 +174,43 @@ export class Router {
     }
     this.#article = article;
 
+    if (!navigation_api && !window.navigator.userAgent.includes("jsdom")) {
+      console.warn(
+        "Running in a browser without Navigation API, router might be less capable and buggy.",
+      );
+    }
+
     this.#current = new URL(window.location.href);
-    current_url.set(this.#current);
+    current_url.url.set(this.#current);
   }
 
-  /** The current URL. */
+  /** The current URL - a copy, so it is safe to modify. */
   get current(): URL {
-    return this.#current;
+    return new URL(this.#current);
   }
 
   /** Set the current URL. */
-  private set current(url: URL) {
+  #set_current(url: URL) {
     if (this.#current.href !== url.href) {
       this.#current = url;
-      current_url.set(url);
+      current_url.url.set(this.#current);
+      this.#update_report_url();
+    }
+  }
+
+  /**
+   * Pass changes of the current URL that need no load (view-only parameters, hash) to
+   * the shown report. Other changes reach it when the report for them is rendered.
+   */
+  #update_report_url(): void {
+    const report_url = this.#current_report?.report_url;
+    if (report_url == null) {
+      return;
+    }
+    const $url = store_get(report_url.url);
+    const current = this.#current;
+    if ($url.href !== current.href && !needs_load($url, current)) {
+      report_url.url.set(current);
     }
   }
 
@@ -244,7 +269,7 @@ export class Router {
    * Scroll to the element that the hash of the current URL refers to (if any).
    */
   #scroll_to_hash(): void {
-    const hash = this.current.hash.slice(1);
+    const hash = this.#current.hash.slice(1);
     if (hash) {
       document.getElementById(hash)?.scrollIntoView();
     }
@@ -256,7 +281,7 @@ export class Router {
    * Aborts any route that is still loading. Returns false if this render was
    * itself aborted by a subsequent one.
    */
-  async #render_route(url: URL, before_render?: () => void): Promise<boolean> {
+  async #render_route(url: URL): Promise<boolean> {
     this.#abort_controller?.abort();
     const controller = new AbortController();
     this.#abort_controller = controller;
@@ -271,7 +296,7 @@ export class Router {
 
     try {
       this.#current_report = await loading_state.await(
-        route.render(this.#article, url, signal, previous, before_render),
+        route.render(this.#article, url, signal, previous),
       );
     } catch (error: unknown) {
       if (signal.aborted) {
@@ -284,44 +309,43 @@ export class Router {
         url,
         signal,
         previous,
-        before_render,
       );
     }
     this.#loading_url = undefined;
+    this.#update_report_url();
     raw_page_title.set(this.#current_report.title);
     return true;
   }
 
   #beforeunload = (event: BeforeUnloadEvent) => {
-    const leave_message = this.#should_interrupt({ current: this.current });
+    const leave_message = this.#should_interrupt({ current: this.#current });
     if (leave_message != null) {
       event.preventDefault();
     }
   };
 
+  /** Fallback without the Navigation API: handle going back or forward. */
   #popstate = (): void => {
     const target = new URL(window.location.href);
-    // Compare to a route that is still loading to abort it if we moved away.
-    const current = this.#loading_url ?? this.current;
-    if (
-      (target.pathname !== current.pathname ||
-        target.search !== current.search) &&
-      !is_view_only_change(current, target)
-    ) {
+    if (needs_load(this.#current, target)) {
       this.#load_url(target).catch(log_error);
     } else {
-      this.current = target;
+      this.#set_current(target);
     }
   };
 
   /*
-   * Intercept all clicks on links (<a>) and .navigate() to the link instead.
+   * Fallback without the Navigation API: intercept all clicks on links (<a>) and
+   * .navigate() to the link instead.
    *
    * Doesn't intercept if
    *  - a button different from the main button is used,
    *  - a modifier key is pressed,
-   *  - the link starts with a hash '#', or
-   *  - the link has a `data-remote` attribute.
+   *  - the link starts with a hash '#',
+   *  - the link has a `data-remote` or `download` attribute,
+   *  - the link is opened in another browsing context (`target` other than `_self`),
+   *    or
+   *  - the link points to a URL outside of this ledger.
    */
   #intercept_link_click = (event: PointerEvent): void => {
     // closest('a') does not include SVGAElement in the response type, so override
@@ -330,39 +354,91 @@ export class Router {
     if (!(link instanceof HTMLAnchorElement || link instanceof SVGAElement)) {
       return;
     }
-    if (!is_normal_click(event)) {
-      return;
-    }
-    if (event.defaultPrevented) {
-      return;
-    }
-    if (link.getAttribute("href")?.charAt(0) === "#") {
-      return;
-    }
-    if (is_external_link(link)) {
+    const href =
+      link instanceof HTMLAnchorElement ? link.href : link.href.baseVal;
+    const url = new URL(href, window.location.href);
+    if (
+      event.button !== 0 ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.defaultPrevented ||
+      link.getAttribute("href")?.charAt(0) === "#" ||
+      link.hasAttribute("data-remote") ||
+      link.hasAttribute("download") ||
+      !["", "_self"].includes(
+        link.getAttribute("target")?.toLowerCase() ?? "",
+      ) ||
+      url.origin !== window.location.origin ||
+      get_url_path(url).is_err
+    ) {
       return;
     }
 
     event.preventDefault();
-    const href =
-      link instanceof HTMLAnchorElement ? link.href : link.href.baseVal;
-
-    this.navigate(href);
+    this.navigate(url);
   };
 
   /**
-   * Synchronize the current URL if an external router (e.g. an extension module with its own router) pushes or replaces a history entry.
-   * Navigating in the history (going back or forward) is handled by the popstate event.
+   * Handle all navigations in this window: link clicks, router.navigate(), going back
+   * or forward and history entries.
    *
-   * The router must maintain an up-to-date URL, otherwise changing global filters (time, account, filter) would redirect to a stale URL.
+   * Links that are opened elsewhere (modifier keys, target=_blank) do not fire this
+   * event and it cannot intercept cross-origin ones, so those need no special handling.
    */
   #on_navigate = (event: NavigateEvent): void => {
+    const { destination, navigationType } = event;
+    this.#save_scroll_top();
     if (
-      event.destination.sameDocument &&
-      (event.navigationType === "push" || event.navigationType === "replace")
+      !event.canIntercept ||
+      event.formData != null ||
+      event.downloadRequest != null ||
+      event.sourceElement?.closest("[data-remote], [download]") ||
+      (navigationType === "reload" && event.userInitiated)
     ) {
-      this.current = new URL(event.destination.url);
+      return;
     }
+    const target = new URL(destination.url);
+    if (get_url_path(target).is_err) {
+      return;
+    }
+    const current = this.#current;
+
+    const is_reload =
+      navigationType === "reload" ||
+      (!destination.sameDocument && target.href === current.href);
+    const keep_scroll = is_reload && this.#loading_url == null;
+    const scroll = keep_scroll
+      ? "keep"
+      : navigationType === "traverse"
+        ? fava_navigation_state.get_scroll_top(destination, "top")
+        : "top";
+    const load =
+      is_reload ||
+      ((!destination.sameDocument || navigationType === "traverse") &&
+        needs_load(current, target));
+
+    if (!load) {
+      if (!destination.sameDocument) {
+        event.intercept({ scroll: "manual", focusReset: "manual" });
+      }
+      return;
+    }
+
+    if (event.cancelable) {
+      const leave_message = this.#should_interrupt({ current, target });
+      if (leave_message != null && !window.confirm(leave_message)) {
+        event.preventDefault();
+        return;
+      }
+    }
+
+    event.intercept({
+      scroll: keep_scroll ? "manual" : "after-transition",
+      focusReset: "manual",
+      handler: async () => this.#render_url(target, scroll),
+    });
   };
 
   /**
@@ -372,14 +448,23 @@ export class Router {
   async init(frontend_routes: FrontendRoute[]): Promise<void> {
     this.#frontend_routes = frontend_routes;
 
-    window.addEventListener("popstate", this.#popstate);
-    document.addEventListener("click", this.#intercept_link_click);
-    navigation_api?.addEventListener("navigate", this.#on_navigate);
-
-    if (await this.#render_route(this.current)) {
-      handle_extension_page_load();
-      this.#scroll_to_hash();
+    if (navigation_api) {
+      navigation_api.addEventListener("navigate", this.#on_navigate);
+      navigation_api.addEventListener("currententrychange", () => {
+        const url = navigation_api.currentEntry?.url;
+        if (url != null) {
+          this.#set_current(new URL(url));
+        }
+      });
+    } else {
+      window.addEventListener("popstate", this.#popstate);
+      document.addEventListener("click", this.#intercept_link_click);
     }
+
+    await this.#render_url(
+      this.#current,
+      fava_navigation_state.get_current_scroll_top("keep"),
+    );
   }
 
   /**
@@ -394,18 +479,49 @@ export class Router {
   /**
    * Go to URL.
    *
-   * If load is `true`, load the page at URL, otherwise only push
-   * a new history item update and update the current url.
+   * Loads the page at URL if that is needed (reloads it if it is the current URL),
+   * otherwise (only the hash or view-only parameters changed) only pushes a new
+   * history item and updates the current url.
    */
-  navigate(url: string | URL, load = true): void {
+  navigate(url: string | URL): void {
     const target =
       url instanceof URL ? url : new URL(url, window.location.href);
-    if (load && !is_view_only_change(this.current, target)) {
+    if (navigation_api) {
+      navigation_api.navigate(target).committed?.catch(ignore_cancelled);
+    } else if (
+      target.href === this.#current.href ||
+      needs_load(this.#current, target)
+    ) {
       this.#load_url(target).catch(log_error);
     } else {
       window.history.pushState(null, "", target);
-      this.current = target;
+      this.#set_current(target);
     }
+  }
+
+  /**
+   * Go to the page at `url`, pushing a history entry for it if not there yet.
+   *
+   * Like the Navigation API, this commits the URL before loading the page.
+   *
+   * This is the fallback without the Navigation API.
+   */
+  async #load_url(url: URL): Promise<void> {
+    const leave_message = this.#should_interrupt({
+      current: this.#current,
+      target: url,
+    });
+    if (leave_message != null && !window.confirm(leave_message)) {
+      return;
+    }
+
+    const keep_scroll =
+      url.href === this.#current.href && this.#loading_url == null;
+    if (url.href !== window.location.href) {
+      window.history.pushState(null, "", url);
+    }
+    this.#set_current(url);
+    await this.#render_url(url, keep_scroll ? "keep" : "top");
   }
 
   /**
@@ -413,33 +529,32 @@ export class Router {
    *
    * Might render in the frontend or load the whole page contents.
    */
-  async #load_url(url: URL): Promise<void> {
-    const leave_message = this.#should_interrupt({
-      current: this.current,
-      target: url,
-    });
-    if (leave_message != null && !window.confirm(leave_message)) {
-      return;
+  async #render_url(url: URL, scroll: "keep" | "top" | number): Promise<void> {
+    if (await this.#render_route(url)) {
+      if (scroll === "top") {
+        this.#article.scroll(0, 0);
+      }
+      has_changes.set(false);
+      handle_extension_page_load();
+      if (typeof scroll === "number") {
+        tick()
+          .then(() => {
+            this.#article.scrollTop = scroll;
+          })
+          .catch(log_error);
+      } else {
+        this.#scroll_to_hash();
+      }
     }
+  }
 
-    const is_reload = url.href === this.current.href;
-    const before_render = is_reload
-      ? undefined
-      : () => {
-          // Push state and set current URL after loading the data but before rendering.
-          this.#article.scroll(0, 0);
-          if (url.href !== window.location.href) {
-            window.history.pushState(null, "", url);
-          }
-          this.current = url;
-        };
-    if (!(await this.#render_route(url, before_render))) {
-      return;
+  /**
+   * Store the scroll position of the <article> in the state of the current entry.
+   */
+  #save_scroll_top(): void {
+    if (this.#loading_url == null) {
+      fava_navigation_state.save_scroll_top(this.#article.scrollTop);
     }
-
-    has_changes.set(false);
-    handle_extension_page_load();
-    this.#scroll_to_hash();
   }
 
   /**
@@ -457,29 +572,29 @@ export class Router {
     value: string,
   ): void;
   set_search_param(key: FavaQueryParameters, value: string): void {
-    const target = new URL(this.current);
+    const target = new URL(this.#current);
     set_query_param(target, key, value);
-    if (target.href !== this.current.href) {
+    if (target.href !== this.#current.href) {
       this.navigate(target);
     }
   }
 
   /**
-   * Close the modal overlay.
+   * Close the modal overlay, resolving once the URL change has been committed.
    */
-  close_overlay = (): void => {
-    if (this.current.hash) {
-      const target = new URL(this.current);
+  close_overlay = async (): Promise<void> => {
+    if (this.#current.hash) {
+      const target = new URL(this.#current);
       target.hash = "";
       if (navigation_api?.currentEntry != null && navigation_api.canGoBack) {
         const entries = navigation_api.entries();
         const previous_entry = entries[navigation_api.currentEntry.index - 1];
         if (previous_entry?.url === target.href) {
-          navigation_api.back();
+          await navigation_api.back().committed?.catch(ignore_cancelled);
           return;
         }
       }
-      this.navigate(target, false);
+      this.navigate(target);
     }
   };
 
@@ -487,7 +602,11 @@ export class Router {
    * Reload the page (or restart loading the one that is currently loading).
    */
   reload = (): void => {
-    this.#load_url(this.#loading_url ?? this.current).catch(log_error);
+    if (navigation_api) {
+      navigation_api.reload().committed?.catch(ignore_cancelled);
+    } else {
+      this.#load_url(this.#current).catch(log_error);
+    }
   };
 }
 

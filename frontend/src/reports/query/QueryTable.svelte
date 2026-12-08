@@ -103,9 +103,9 @@
           {:else if value instanceof Inventory}
             <td class="num">
               {#each Object.entries(value.value) as [currency, number] (currency)}
-                <span title={$currency_name(currency)}
-                  >{$ctx.amount(number, currency)}</span
-                >
+                <span title={$currency_name(currency)}>
+                  {$ctx.amount(number, currency)}
+                </span>
                 <br />
               {/each}
             </td>

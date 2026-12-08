@@ -6,12 +6,10 @@ import { get } from "svelte/store";
 
 import AmountInput from "../src/entry-forms/AmountInput.svelte";
 import { ledger_data } from "../src/stores/index.ts";
-import { setup_jsdom, user_events } from "./dom.ts";
+import { user_events } from "./dom.ts";
 import { initialise_ledger_data } from "./helpers.ts";
 
 test.before(initialise_ledger_data);
-test.beforeEach(setup_jsdom);
-
 /** Mount the `AmountInput` component and return the `<input>`. */
 function mount_amount_input(
   t: test.TestContext,

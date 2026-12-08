@@ -43,10 +43,12 @@
       {#each sorted_errors as { message, source }}
         <tr>
           {#if source}
-            {@const title = format(_("Show source %(file)s:%(lineno)s"), {
-              file: source.filename,
-              lineno: source.lineno.toString(),
-            })}
+            {const title = $derived(
+              format(_("Show source %(file)s:%(lineno)s"), {
+                file: source.filename,
+                lineno: source.lineno.toString(),
+              }),
+            )}
             <td>{source.filename}</td>
             <td class="num">
               <SourceLink

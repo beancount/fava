@@ -14,9 +14,8 @@ from abc import abstractmethod
 from dataclasses import dataclass
 from datetime import timedelta
 from itertools import pairwise
+from typing import Literal
 from typing import TYPE_CHECKING
-
-from flask_babel import gettext
 
 from fava.util import listify
 
@@ -28,6 +27,7 @@ except ImportError:  # pragma: no cover
 if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Iterable
     from collections.abc import Iterator
+    from typing import ClassVar
 
 ONE_DAY = timedelta(1)
 
@@ -123,17 +123,17 @@ class FiscalYearEnds:
     """Fiscal year for the personal tax year in South Africa (02-28)."""
 
 
+IntervalKey = Literal[
+    "year", "fiscal_year", "quarter", "fiscal_quarter", "month", "week", "day"
+]
+"""The names of the intervals - these need to match the frontend."""
+
+
 class Interval(ABC):
     """An interval."""
 
-    @property
-    @abstractmethod
-    def label(self) -> str:
-        """The label for the interval."""
-
-    @abstractmethod
-    def format_date(self, date: dt.date) -> str:
-        """Format a date for this interval for the Fava time filter."""
+    key: ClassVar[IntervalKey]
+    """The name of the interval, as used in the URL."""
 
     @abstractmethod
     def get_prev(self, date: dt.date) -> dt.date:
@@ -153,12 +153,7 @@ class Interval(ABC):
 class _IntervalYear(Interval):
     """A year interval."""
 
-    @property
-    def label(self) -> str:
-        return gettext("Yearly")
-
-    def format_date(self, date: dt.date) -> str:
-        return f"{date.year:04d}"
+    key = "year"
 
     def get_prev(self, date: dt.date) -> dt.date:
         return dt.date(date.year, 1, 1)
@@ -173,12 +168,7 @@ class _IntervalYear(Interval):
 class _IntervalQuarter(Interval):
     """A quarter interval."""
 
-    @property
-    def label(self) -> str:
-        return gettext("Quarterly")
-
-    def format_date(self, date: dt.date) -> str:
-        return f"{date.year:04d}-Q{(date.month - 1) // 3 + 1}"
+    key = "quarter"
 
     def get_prev(self, date: dt.date) -> dt.date:
         return dt.date(date.year, (date.month - 1) // 3 * 3 + 1, 1)
@@ -194,12 +184,7 @@ class _IntervalQuarter(Interval):
 class _IntervalMonth(Interval):
     """A month interval."""
 
-    @property
-    def label(self) -> str:
-        return gettext("Monthly")
-
-    def format_date(self, date: dt.date) -> str:
-        return f"{date.year:04d}-{date.month:02d}"
+    key = "month"
 
     def get_prev(self, date: dt.date) -> dt.date:
         return dt.date(date.year, date.month, 1)
@@ -215,13 +200,7 @@ class _IntervalMonth(Interval):
 class _IntervalWeek(Interval):
     """A week interval."""
 
-    @property
-    def label(self) -> str:
-        return gettext("Weekly")
-
-    def format_date(self, date: dt.date) -> str:
-        iso = date.isocalendar()
-        return f"{iso.year:04d}-W{iso.week:02d}"
+    key = "week"
 
     def get_prev(self, date: dt.date) -> dt.date:
         return date - timedelta(date.weekday())
@@ -241,12 +220,7 @@ class _IntervalWeek(Interval):
 class _IntervalDay(Interval):
     """A day interval."""
 
-    @property
-    def label(self) -> str:
-        return gettext("Daily")
-
-    def format_date(self, date: dt.date) -> str:
-        return date.isoformat()
+    key = "day"
 
     def get_prev(self, date: dt.date) -> dt.date:
         return date
@@ -266,16 +240,9 @@ class _IntervalDay(Interval):
 class FiscalYear(Interval):
     """A fiscal year interval, for a specific fiscal year end."""
 
+    key = "fiscal_year"
+
     fye: FiscalYearEnd
-
-    @property
-    @override
-    def label(self) -> str:
-        return gettext("Per Fiscal Year")
-
-    @override
-    def format_date(self, date: dt.date) -> str:
-        return f"FY{self.fye.fiscal_year(date):04d}"
 
     @override
     def get_prev(self, date: dt.date) -> dt.date:
@@ -299,21 +266,13 @@ class FiscalYear(Interval):
 class FiscalQuarter(Interval):
     """A fiscal quarter interval, for a specific fiscal year end."""
 
+    key = "fiscal_quarter"
+
     fye: FiscalYearEnd
 
     def __post_init__(self) -> None:
         if self.fye.start_day != 1:
             raise FyeHasNoQuartersError
-
-    @property
-    @override
-    def label(self) -> str:
-        return gettext("Per Fiscal Quarter")
-
-    @override
-    def format_date(self, date: dt.date) -> str:
-        quarter = ((date.month - self.fye.start_month_of_year) % 12) // 3
-        return f"FY{self.fye.fiscal_year(date):04d}-Q{quarter + 1}"
 
     @override
     def get_prev(self, date: dt.date) -> dt.date:

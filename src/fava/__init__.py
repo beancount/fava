@@ -5,11 +5,13 @@ from __future__ import annotations
 LOCALES = [
     "bg",
     "ca",
+    "da",
     "de",
     "es",
     "fa",
     "fi",
     "fr",
+    "hu",
     "ja",
     "ko",
     "nl",

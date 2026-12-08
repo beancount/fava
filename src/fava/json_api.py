@@ -59,6 +59,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Sequence
     from datetime import date
     from decimal import Decimal
+    from typing import Literal
 
     from flask.wrappers import Response
     from werkzeug.datastructures import FileStorage
@@ -272,7 +273,7 @@ def _build_param_struct(func: Callable[..., object]) -> type[Struct] | None:
     if not struct_fields:
         return None
 
-    return msgspec.defstruct(f"{func.__name__}_params", struct_fields)  # ty:ignore[unresolved-attribute]
+    return msgspec.defstruct(f"{func.__name__}_params", struct_fields)  # ty:ignore[missing-attribute]
 
 
 def build_json_body_decoder(
@@ -346,9 +347,9 @@ def api_endpoint(func: Callable[..., object]) -> Callable[[], Response]:
     they are decoded from the JSON request body. Both use a msgspec Struct
     generated from the function's parameters for the typed validation.
     """
-    method, _, name = func.__name__.partition("_")  # ty:ignore[unresolved-attribute]
+    method, _, name = func.__name__.partition("_")  # ty:ignore[missing-attribute]
     assert method in {"get", "delete", "put"}, (  # noqa: S101
-        f"Invalid endpoint function name: {func.__name__}"  # ty: ignore[unresolved-attribute]
+        f"Invalid endpoint function name: {func.__name__}"  # ty: ignore[missing-attribute]
     )
 
     if method == "put":
@@ -814,14 +815,14 @@ def get_income_statement() -> TreeReport:
         ChartApi.interval_totals(
             g.interval,
             options["name_income"],
-            label=f"{gettext('Income')} ({g.interval.label})",
+            label=gettext("Income"),
             key="income",
             invert=invert,
         ),
         ChartApi.interval_totals(
             g.interval,
             options["name_expenses"],
-            label=f"{gettext('Expenses')} ({g.interval.label})",
+            label=gettext("Expenses"),
             key="expenses",
         ),
     ]
@@ -886,6 +887,7 @@ class AccountReportJournal(Struct, frozen=True):
 
     charts: Sequence[ChartData]
     journal: str
+    type: Literal["journal"] = "journal"
 
 
 class AccountReportTree(Struct, frozen=True):
@@ -895,6 +897,7 @@ class AccountReportTree(Struct, frozen=True):
     interval_balances: Sequence[SerialisedTreeNode]
     budgets: Mapping[str, Sequence[AccountBudget]]
     dates: Sequence[DateRange]
+    type: Literal["tree"] = "tree"
 
 
 @api_endpoint
@@ -921,7 +924,10 @@ def get_account_report(
         )
         if not dates:
             return AccountReportTree(
-                charts, interval_balances=[], budgets={}, dates=[]
+                charts,
+                interval_balances=[],
+                budgets={},
+                dates=[],
             )
 
         all_accounts = (

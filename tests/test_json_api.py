@@ -984,6 +984,7 @@ def test_api_account_report_empty(
         "charts": data["charts"],
         "dates": [],
         "interval_balances": [],
+        "type": "tree",
     }
 
 

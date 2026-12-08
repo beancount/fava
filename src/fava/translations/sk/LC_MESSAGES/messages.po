@@ -1,23 +1,22 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Fava\n"
+"Language-Team: Slovak <https://hosted.weblate.org/projects/fava/fava/sk/>\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: POEditor.com\n"
 
-#: frontend/src/app.ts:83
+#: frontend/src/app.ts:80
 msgid "File change detected. Click to reload."
 msgstr "Súbor bol zmenený. Kliknutie obnoví stránku."
 
 #: frontend/src/charts/ChartSwitcher.svelte:35
-#: frontend/src/reports/import/Extract.svelte:100
 msgid "Previous"
 msgstr ""
 
 #: frontend/src/charts/ChartSwitcher.svelte:42
-#: frontend/src/reports/import/Extract.svelte:105
 msgid "Next"
 msgstr ""
 
@@ -39,7 +38,7 @@ msgstr ""
 msgid "Converted to %(currency)s"
 msgstr ""
 
-#: frontend/src/charts/HierarchyContainer.svelte:33
+#: frontend/src/charts/HierarchyContainer.svelte:34
 msgid "Chart is empty."
 msgstr ""
 
@@ -59,22 +58,23 @@ msgid "Saving…"
 msgstr "Ukladá sa..."
 
 #: frontend/src/editor/SaveButton.svelte:14
-#: frontend/src/editor/SliceEditor.svelte:156
-#: frontend/src/modals/AddEntry.svelte:67
-#: frontend/src/reports/import/Extract.svelte:115
+#: frontend/src/editor/SliceEditor.svelte:161
+#: frontend/src/modals/AddEntry.svelte:68
+#: frontend/src/reports/import/Extract.svelte:127
+#: frontend/src/reports/import/Extract.svelte:154
 msgid "Save"
 msgstr "Uložiť"
 
-#: frontend/src/editor/SliceEditor.svelte:138
+#: frontend/src/editor/SliceEditor.svelte:143
 msgid "Duplicate"
 msgstr ""
 
-#: frontend/src/editor/SliceEditor.svelte:144
+#: frontend/src/editor/SliceEditor.svelte:149
 msgid "reload"
 msgstr ""
 
-#: frontend/src/editor/SliceEditor.svelte:152
-#: frontend/src/modals/AddEntry.svelte:46
+#: frontend/src/editor/SliceEditor.svelte:157
+#: frontend/src/modals/AddEntry.svelte:47
 msgid "Add"
 msgstr ""
 
@@ -136,6 +136,8 @@ msgstr "Poznámka"
 
 #: frontend/src/entry-forms/Transaction.svelte:83
 #: frontend/src/entry-forms/Transaction.svelte:85
+#: frontend/src/reports/import/Extract.svelte:87
+#: frontend/src/reports/import/group.ts:22
 #: frontend/src/reports/journal/JournalHeaders.svelte:51
 msgid "Payee"
 msgstr "Príjemca"
@@ -151,31 +153,31 @@ msgstr "Popis"
 msgid "Postings"
 msgstr "Položky"
 
-#: frontend/src/lib/interval.ts:28 src/fava/util/date.py:158
+#: frontend/src/lib/interval.ts:31
 msgid "Yearly"
 msgstr "Ročne"
 
-#: frontend/src/lib/interval.ts:29 src/fava/util/date.py:274
+#: frontend/src/lib/interval.ts:32
 msgid "Per Fiscal Year"
 msgstr ""
 
-#: frontend/src/lib/interval.ts:30 src/fava/util/date.py:178
+#: frontend/src/lib/interval.ts:33
 msgid "Quarterly"
 msgstr "Kvartálne"
 
-#: frontend/src/lib/interval.ts:31 src/fava/util/date.py:311
+#: frontend/src/lib/interval.ts:34
 msgid "Per Fiscal Quarter"
 msgstr ""
 
-#: frontend/src/lib/interval.ts:32 src/fava/util/date.py:199
+#: frontend/src/lib/interval.ts:35
 msgid "Monthly"
 msgstr "Mesačne"
 
-#: frontend/src/lib/interval.ts:33 src/fava/util/date.py:220
+#: frontend/src/lib/interval.ts:36
 msgid "Weekly"
 msgstr "Týždenne"
 
-#: frontend/src/lib/interval.ts:34 src/fava/util/date.py:246
+#: frontend/src/lib/interval.ts:37
 msgid "Daily"
 msgstr "Denne"
 
@@ -183,7 +185,7 @@ msgstr "Denne"
 msgid "Transaction"
 msgstr ""
 
-#: frontend/src/modals/AddEntry.svelte:65
+#: frontend/src/modals/AddEntry.svelte:66
 msgid "continue"
 msgstr ""
 
@@ -233,28 +235,28 @@ msgid "Download currently filtered entries as a Beancount file"
 msgstr "Stiahnuť aktuálne filtrované zápisy ako Beancount súbor"
 
 #: frontend/src/reports/errors/Errors.svelte:24
-#: frontend/src/reports/route.ts:102
+#: frontend/src/reports/route.ts:110
 msgid "Error"
 msgstr "Chyba"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:54
+#: frontend/src/reports/accounts/AccountReport.svelte:52
 msgid "Journal of all entries for this Account and Sub-Accounts"
 msgstr ""
 
-#: frontend/src/reports/accounts/AccountReport.svelte:56
-#: frontend/src/reports/accounts/AccountReport.svelte:59
+#: frontend/src/reports/accounts/AccountReport.svelte:54
+#: frontend/src/reports/accounts/AccountReport.svelte:57
 #, fuzzy
 msgid "Account Journal"
 msgstr "Register účtu"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:65
-#: frontend/src/reports/accounts/AccountReport.svelte:68
-#: src/fava/json_api.py:804
+#: frontend/src/reports/accounts/AccountReport.svelte:63
+#: frontend/src/reports/accounts/AccountReport.svelte:66
+#: src/fava/json_api.py:802
 msgid "Changes"
 msgstr "Zmeny"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:74
-#: frontend/src/reports/accounts/AccountReport.svelte:77
+#: frontend/src/reports/accounts/AccountReport.svelte:72
+#: frontend/src/reports/accounts/AccountReport.svelte:75
 msgid "Balances"
 msgstr "Zostatky"
 
@@ -281,7 +283,7 @@ msgid "Move or rename document"
 msgstr ""
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:108
+#: frontend/src/reports/import/FileList.svelte:114
 msgid "Move"
 msgstr ""
 
@@ -325,13 +327,13 @@ msgstr "Zhrnúť všetko"
 msgid "Options"
 msgstr "Možnosti"
 
-#: frontend/src/reports/editor/index.ts:33
+#: frontend/src/reports/editor/index.ts:31
 #: frontend/src/sidebar/AsideContents.svelte:60
 msgid "Editor"
 msgstr "Editor"
 
 #: frontend/src/reports/errors/Errors.svelte:23
-#: frontend/src/reports/import/Extract.svelte:121
+#: frontend/src/reports/import/ExtractEntry.svelte:41
 msgid "Line"
 msgstr "Riadok"
 
@@ -340,7 +342,7 @@ msgstr "Riadok"
 msgid "Show source %(file)s:%(lineno)s"
 msgstr "Ukázať zdroj %(file)s:%(lineno)s"
 
-#: frontend/src/reports/errors/Errors.svelte:77
+#: frontend/src/reports/errors/Errors.svelte:78
 msgid "No errors."
 msgstr "Žiadne chyby."
 
@@ -410,17 +412,43 @@ msgstr "Mena výdavku"
 msgid "Query"
 msgstr "Dotaz"
 
-#: frontend/src/reports/import/Extract.svelte:58
+#: frontend/src/reports/import/Extract.svelte:80
 #: frontend/src/reports/import/index.ts:70
 #: frontend/src/sidebar/AsideContents.svelte:77
 msgid "Import"
 msgstr "Importovať"
 
-#: frontend/src/reports/import/Extract.svelte:76
+#: frontend/src/reports/import/Extract.svelte:83
+msgid "Group by"
+msgstr ""
+
+#: frontend/src/reports/import/Extract.svelte:85
+#, fuzzy
+#| msgid "Statistics"
+msgid "Status"
+msgstr "Štatistiky"
+
+#: frontend/src/reports/import/Extract.svelte:86
+#: frontend/src/reports/import/group.ts:17
+#, fuzzy
+#| msgid "Account"
+msgid "Accounts"
+msgstr "Účet"
+
+#: frontend/src/reports/import/Extract.svelte:98
+msgid "Regroup"
+msgstr ""
+
+#: frontend/src/reports/import/Extract.svelte:112
+#, python-format
+msgid "%(count)s (%(to_import)s to import)"
+msgstr ""
+
+#: frontend/src/reports/import/ExtractEntry.svelte:29
 msgid "ignore duplicate"
 msgstr ""
 
-#: frontend/src/reports/import/Extract.svelte:120
+#: frontend/src/reports/import/ExtractEntry.svelte:40
 msgid "Source"
 msgstr "Zdroj"
 
@@ -428,33 +456,44 @@ msgstr "Zdroj"
 msgid "Delete this file?"
 msgstr ""
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Continue"
 msgstr ""
 
-#: frontend/src/reports/import/FileList.svelte:121
+#: frontend/src/reports/import/FileList.svelte:127
 msgid "Extract"
 msgstr "Extraktovať"
 
-#: frontend/src/reports/import/FileList.svelte:130
+#: frontend/src/reports/import/FileList.svelte:136
 msgid "Clear"
 msgstr ""
 
-#: frontend/src/reports/import/Import.svelte:146
+#: frontend/src/reports/import/Import.svelte:172
 msgid "No files were found for import."
 msgstr ""
 
-#: frontend/src/reports/import/Import.svelte:149
+#: frontend/src/reports/import/Import.svelte:175
 msgid "Importable Files"
 msgstr ""
 
-#: frontend/src/reports/import/Import.svelte:161
+#: frontend/src/reports/import/Import.svelte:187
 msgid "Non-importable Files"
 msgstr ""
 
 #: frontend/src/reports/import/ImportFileUpload.svelte:34
 msgid "Upload files for import"
 msgstr ""
+
+#: frontend/src/reports/import/group.ts:10
+msgid "Duplicates"
+msgstr ""
+
+#: frontend/src/reports/import/group.ts:10
+#: frontend/src/reports/import/group.ts:38
+#, fuzzy
+#| msgid "Import"
+msgid "To import"
+msgstr "Importovať"
 
 #: frontend/src/reports/journal/JournalFilters.svelte:8
 #, python-format
@@ -511,7 +550,7 @@ msgstr "Výdavok"
 msgid "Change"
 msgstr "Zmena"
 
-#: frontend/src/reports/journal/index.ts:58
+#: frontend/src/reports/journal/index.ts:59
 #: frontend/src/sidebar/AsideContents.svelte:33
 msgid "Journal"
 msgstr "Účtovná kniha"
@@ -586,7 +625,7 @@ msgstr "Zápisy podľa typu"
 msgid "Last Entry"
 msgstr "Posledný zápis"
 
-#: frontend/src/reports/statistics/index.ts:37
+#: frontend/src/reports/statistics/index.ts:42
 #: frontend/src/sidebar/AsideContents.svelte:57
 msgid "Statistics"
 msgstr "Štatistiky"
@@ -629,8 +668,8 @@ msgstr "Čas"
 msgid "Filter by tag, payee, …"
 msgstr "Filtrovať podľa tagu, príjemcu, ..."
 
-#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:702
-#: src/fava/json_api.py:723
+#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:697
+#: src/fava/json_api.py:718
 msgid "Net Profit"
 msgstr "Čistý zisk"
 
@@ -694,18 +733,18 @@ msgstr "Rozšíriť všetko"
 msgid "Other"
 msgstr ""
 
-#: src/fava/internal_api.py:174
+#: src/fava/internal_api.py:176
 msgid "Account Balance"
 msgstr ""
 
-#: src/fava/internal_api.py:225
+#: src/fava/internal_api.py:228
 msgid "Net Worth"
 msgstr ""
 
-#: src/fava/json_api.py:709
+#: src/fava/json_api.py:704
 msgid "Income"
 msgstr "Príjem"
 
-#: src/fava/json_api.py:716
+#: src/fava/json_api.py:711
 msgid "Expenses"
 msgstr "Výdavky"
