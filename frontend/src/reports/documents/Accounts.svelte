@@ -53,7 +53,6 @@
       drag = false;
     }}
     ondrop={drop}
-    title={account}
     class="droptarget"
     data-account-name={account}
     class:selected
@@ -74,6 +73,7 @@
     <button
       type="button"
       class="unset leaf"
+      title={account}
       onclick={() => {
         $selected_account = selected ? "" : account;
       }}

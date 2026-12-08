@@ -402,14 +402,11 @@ kbd {
   border: 1px solid var(--error);
 }
 
-copyable-text {
-  cursor: pointer;
-}
-
 .status-indicator {
   display: inline-block;
   width: 6px;
   height: 6px;
+  padding: 0;
   margin: 5px;
   border-radius: 6px;
 }

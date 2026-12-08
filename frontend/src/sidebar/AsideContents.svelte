@@ -61,6 +61,7 @@
     <a
       href="#add-transaction"
       class="secondary add-transaction"
+      aria-label={_("Add Journal Entry")}
       title={_("Add Journal Entry")}
       {@attach keyboard_shortcut("n")}
     >
@@ -75,13 +76,21 @@
     />
   {/if}
   <Link report="import" name={_("Import")} key="g n">
-    <a href="#export" class="secondary" title={_("Export")}>⬇</a>
+    <a
+      href="#export"
+      class="secondary"
+      aria-label={_("Export")}
+      title={_("Export")}
+    >
+      ⬇
+    </a>
   </Link>
   <Link report="options" name={_("Options")} key="g o" />
   <Link report="help" name={_("Help")} key="g H">
     <button
       type="button"
       class="secondary link"
+      aria-label={_("Show keyboard shortcuts")}
       title={_("Show keyboard shortcuts")}
       onclick={show_keyboard_shortcuts}
       {@attach keyboard_shortcut("?")}

@@ -52,10 +52,11 @@
 </script>
 
 {#each files as file (file.name)}
-  <div class="header" title={file.name} class:selected={selected === file.name}>
+  <div class="header" class:selected={selected === file.name}>
     <button
       type="button"
       class="unset"
+      title={file.name}
       onclick={() => {
         selected = selected === file.name ? undefined : file.name;
       }}
@@ -68,6 +69,7 @@
       onclick={() => {
         remove(file.name).catch(log_error);
       }}
+      aria-label={_("Delete")}
       title={_("Delete")}
       tabindex={-1}
     >
@@ -117,7 +119,6 @@
           {const is_cached = $derived(extract_cache.has(file_importer_key))}
           <button
             type="button"
-            title="{_('Extract')} with importer {info.importer_name}"
             onclick={() => {
               if (info.importer_name != null) {
                 extract(file.name, info.importer_name);

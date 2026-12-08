@@ -1,15 +1,6 @@
 import { log_error } from "./log.ts";
 
-export class CopyableText extends HTMLElement {
-  constructor() {
-    super();
-
-    this.addEventListener("click", (event) => {
-      const text = this.getAttribute("data-clipboard-text");
-      if (text != null) {
-        navigator.clipboard.writeText(text).catch(log_error);
-      }
-      event.stopPropagation();
-    });
-  }
+/** Copy the given text to the clipboard. */
+export function copy_to_clipboard(text: string): void {
+  navigator.clipboard.writeText(text).catch(log_error);
 }

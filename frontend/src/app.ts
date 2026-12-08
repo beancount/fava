@@ -23,7 +23,6 @@ import { get as store_get } from "svelte/store";
 
 import { get_changed, get_ledger_data } from "./api/index.ts";
 import { ledgerDataValidator } from "./api/validators.ts";
-import { CopyableText } from "./clipboard.ts";
 import { BeancountCode } from "./codemirror/dom.ts";
 import { _ } from "./i18n.ts";
 import { init_global_keyboard_shortcuts } from "./keyboard-shortcuts.ts";
@@ -50,7 +49,6 @@ import { TreeTableCustomElement } from "./tree-table/tree-table-custom-element.t
  */
 function define_custom_elements() {
   customElements.define("beancount-code", BeancountCode);
-  customElements.define("copyable-text", CopyableText);
   customElements.define("svelte-component", SvelteCustomElement);
 
   // for extension compatibility (only used in _query_table.html)
