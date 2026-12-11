@@ -74,6 +74,7 @@ plugin "beancount.plugins.auto_accounts"
 2012-12-15 note Expenses:Other "Just some comment"
     meta: "Value"
     test: TRUE
+    no-value:
     account: Expenses:Food
 
 2012-12-15 document Expenses:Food "./import.csv" #tag ^link1

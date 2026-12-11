@@ -348,6 +348,7 @@
       {
         "account": "Expenses:Food",
         "amount": "10.00 EUR",
+        "flag": "!",
         "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 52 }
       },
       {
@@ -389,6 +390,7 @@
       "filename": "TEST_DATA_DIR/example.beancount",
       "lineno": 74,
       "meta": "Value",
+      "no-value": null,
       "test": true
     },
     "t": "Note",
@@ -400,7 +402,7 @@
     "entry_hash": "ENTRY_HASH",
     "filename": "TEST_DATA_DIR/import.csv",
     "links": ["link1"],
-    "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 79 },
+    "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 80 },
     "t": "Document",
     "tags": ["tag"]
   },
@@ -410,7 +412,7 @@
     "entry_hash": "ENTRY_HASH",
     "filename": "TEST_DATA_DIR/receipt.pdf",
     "links": [],
-    "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 80 },
+    "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 81 },
     "t": "Document",
     "tags": ["discovered"]
   },
@@ -420,7 +422,7 @@
     "entry_hash": "ENTRY_HASH",
     "filename": "TEST_DATA_DIR/receipt.pdf",
     "links": [],
-    "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 82 },
+    "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 83 },
     "t": "Document",
     "tags": []
   },
@@ -440,6 +442,7 @@
       {
         "account": "Expenses:Food",
         "amount": "10.00 EUR",
+        "flag": "!",
         "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 56 }
       },
       {
@@ -476,6 +479,7 @@
       {
         "account": "Expenses:Food",
         "amount": "10.00 EUR",
+        "flag": "!",
         "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 61 }
       },
       {
@@ -507,16 +511,19 @@
       {
         "account": "Expenses:Food",
         "amount": "10.00 EUR",
+        "flag": "!",
         "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 65 }
       },
       {
         "account": "Expenses:Food",
         "amount": "10.00 EUR",
+        "flag": "P",
         "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 66 }
       },
       {
         "account": "Expenses:Food",
         "amount": "10.00 EUR",
+        "flag": "*",
         "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 67 }
       },
       {
@@ -536,7 +543,7 @@
     "account": "Assets:Account1",
     "date": "2014-01-01",
     "entry_hash": "ENTRY_HASH",
-    "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 84 },
+    "meta": { "filename": "TEST_DATA_DIR/example.beancount", "lineno": 85 },
     "t": "Close"
   }
 ]

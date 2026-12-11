@@ -58,6 +58,7 @@ SerialisableValue = (
     | str
     | int
     | Decimal
+    | None
     | Mapping[str, "SerialisableValue"]
 )
 
@@ -218,6 +219,7 @@ def _serialise_posting(o: abc.Posting) -> Posting:
     return Posting(
         account=o.account,
         amount=position_str,
+        flag=o.flag or "",
         meta=_serialise_dict(o.meta) if o.meta is not None else None,
     )
 
@@ -243,8 +245,8 @@ _DECIMAL_RE = re.compile(r"-?\d+(?:\.\d+)?")
 
 
 def _deserialise_meta_value(
-    o: str | bool | int | _Amount,  # noqa: FBT001
-) -> str | bool | int | Decimal | protocols.Amount:
+    o: str | bool | int | _Amount | None,  # noqa: FBT001
+) -> str | bool | int | Decimal | protocols.Amount | None:
     """Deserialise a single metadata value, restoring Decimal and Amount."""
     if isinstance(o, str) and _DECIMAL_RE.fullmatch(o):
         return Decimal(o)
@@ -254,8 +256,8 @@ def _deserialise_meta_value(
 
 
 def _deserialise_meta(
-    o: Mapping[str, str | bool | int | _Amount],
-) -> Mapping[str, str | bool | int | Decimal | protocols.Amount]:
+    o: Mapping[str, str | bool | int | _Amount | None],
+) -> Mapping[str, str | bool | int | Decimal | protocols.Amount | None]:
     """Deserialise a metadata mapping, restoring Decimal and Amount values."""
     return {key: _deserialise_meta_value(value) for key, value in o.items()}
 
@@ -275,6 +277,7 @@ def _deserialise_posting(posting: Posting) -> abc.Posting:
     return replace(
         pos,
         account=posting.account,
+        flag=posting.flag or None,
         meta=_deserialise_meta(posting.meta) if posting.meta else None,
     )
 

@@ -19,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from fava.beans import protocols
 
     MetaValue: TypeAlias = (
-        str | int | bool | Decimal | dt.date | protocols.Amount
+        str | int | bool | Decimal | dt.date | protocols.Amount | None
     )
     Meta: TypeAlias = Mapping[str, MetaValue]
     TagsOrLinks: TypeAlias = set[str] | frozenset[str]

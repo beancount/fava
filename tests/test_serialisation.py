@@ -121,7 +121,12 @@ def test_meta_decimal_and_amount_roundtrip() -> None:
     number = Decimal("0.1234567891011121314151617")
     amt = create.amount("10.10 USD")
     txn = create.transaction(
-        {"number-value": number, "amount-value": amt, "lineno": 42},
+        {
+            "number-value": number,
+            "amount-value": amt,
+            "none-value": None,
+            "lineno": 42,
+        },
         dt.date(2017, 12, 12),
         "*",
         "Test3",
@@ -149,6 +154,7 @@ def test_meta_decimal_and_amount_roundtrip() -> None:
             "number": "10.10",
             "currency": "USD",
         },
+        "none-value": None,
         "lineno": 42,
     }
     assert json_txn["postings"][0]["meta"] == {
@@ -165,6 +171,7 @@ def test_meta_decimal_and_amount_roundtrip() -> None:
     assert roundtripped.meta["number-value"] == number
     assert isinstance(roundtripped.meta["number-value"], Decimal)
     assert roundtripped.meta["amount-value"] == amt
+    assert roundtripped.meta["none-value"] is None
     assert roundtripped.meta["lineno"] == 42
     assert isinstance(roundtripped.meta["lineno"], int)
     posting_meta = roundtripped.postings[0].meta
@@ -298,6 +305,11 @@ def test_deserialise_posting(
     if meta is not None:
         json["meta"] = meta
     assert _deserialise_posting(_posting(json)) == pos
+
+
+def test_deserialise_posting_flag() -> None:
+    json = {"account": "Assets", "amount": "10 USD", "flag": "!"}
+    assert _deserialise_posting(_posting(json)).flag == "!"
 
 
 def test_deserialise_posting_invalid_amount() -> None:

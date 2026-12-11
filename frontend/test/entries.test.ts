@@ -48,13 +48,16 @@ test("metadata: validate JSON with fallback", () => {
     boolean: true,
     false: false,
     key: "value",
+    null: null,
     number: 10,
     unsupported: [],
   }).unwrap();
+  equal(meta.get("null"), null);
   deepEqual(meta.entries(), [
     ["boolean", "TRUE"],
     ["false", "FALSE"],
     ["key", "value"],
+    ["null", ""],
     ["number", "10"],
     ["unsupported", "Unsupported metadata value"],
   ]);
@@ -228,9 +231,9 @@ test("create entries from JSON data", () => {
     tags: [],
     links: [],
     postings: [
-      { account: "Expenses:Food", amount: "", meta: {} },
-      { account: "Assets:Cash", amount: "-5.15 EUR", meta: {} },
-      { account: "Assets:Cash", amount: "-5.15 EUR", meta: {} },
+      { account: "Expenses:Food", amount: "", flag: "", meta: {} },
+      { account: "Assets:Cash", amount: "-5.15 EUR", flag: "!", meta: {} },
+      { account: "Assets:Cash", amount: "-5.15 EUR", flag: "", meta: {} },
     ],
   };
   const transaction = entryValidator(raw).unwrap();
