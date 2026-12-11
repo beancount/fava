@@ -12,7 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 2026.12.dev0\n"
 
-#: frontend/src/app.ts:80
+#: frontend/src/app.ts:78
 msgid "File change detected. Click to reload."
 msgstr "Changement de fichier détecté. Cliquez pour recharger."
 
@@ -51,7 +51,8 @@ msgid "Deleting…"
 msgstr "Suppression…"
 
 #: frontend/src/editor/DeleteButton.svelte:12
-#: frontend/src/reports/import/FileList.svelte:71
+#: frontend/src/reports/import/FileList.svelte:72
+#: frontend/src/reports/import/FileList.svelte:73
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -95,6 +96,7 @@ msgid "Account"
 msgstr "Compte"
 
 #: frontend/src/entry-forms/AddMetadataButton.svelte:19
+#: frontend/src/entry-forms/AddMetadataButton.svelte:20
 #: frontend/src/entry-forms/EntryMetadata.svelte:53
 #: frontend/src/entry-forms/EntryMetadata.svelte:54
 msgid "Add metadata"
@@ -226,7 +228,8 @@ msgid "Location"
 msgstr "Lieu"
 
 #: frontend/src/modals/Export.svelte:13
-#: frontend/src/sidebar/AsideContents.svelte:78
+#: frontend/src/sidebar/AsideContents.svelte:82
+#: frontend/src/sidebar/AsideContents.svelte:83
 msgid "Export"
 msgstr "Exporter"
 
@@ -282,7 +285,7 @@ msgid "Move or rename document"
 msgstr "Déplacer ou renommer le document"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:114
+#: frontend/src/reports/import/FileList.svelte:116
 msgid "Move"
 msgstr "Déplacer"
 
@@ -322,7 +325,7 @@ msgstr "Tout réduire"
 
 #: frontend/src/reports/editor/EditorMenu.svelte:79
 #: frontend/src/reports/options/index.ts:15
-#: frontend/src/sidebar/AsideContents.svelte:80
+#: frontend/src/sidebar/AsideContents.svelte:88
 msgid "Options"
 msgstr "Options"
 
@@ -346,7 +349,7 @@ msgid "No errors."
 msgstr "Aucune erreur."
 
 #: frontend/src/reports/errors/index.ts:6
-#: frontend/src/sidebar/AsideContents.svelte:73
+#: frontend/src/sidebar/AsideContents.svelte:74
 msgid "Errors"
 msgstr "Erreurs"
 
@@ -374,7 +377,7 @@ msgid "Help pages"
 msgstr "Pages d’aide"
 
 #: frontend/src/reports/help/index.ts:35
-#: frontend/src/sidebar/AsideContents.svelte:81
+#: frontend/src/sidebar/AsideContents.svelte:89
 msgid "Help"
 msgstr "Aide"
 
@@ -401,14 +404,14 @@ msgstr "Devise pour les coûts"
 
 #: frontend/src/reports/holdings/Holdings.svelte:56
 #: frontend/src/reports/query/index.ts:16
-#: frontend/src/reports/statistics/Statistics.svelte:24
+#: frontend/src/reports/statistics/Statistics.svelte:25
 #: frontend/src/sidebar/AsideContents.svelte:34
 msgid "Query"
 msgstr "Requête"
 
 #: frontend/src/reports/import/Extract.svelte:80
 #: frontend/src/reports/import/index.ts:70
-#: frontend/src/sidebar/AsideContents.svelte:77
+#: frontend/src/sidebar/AsideContents.svelte:78
 msgid "Import"
 msgstr "Importer"
 
@@ -446,15 +449,15 @@ msgstr "Source"
 msgid "Delete this file?"
 msgstr "Supprimer ce fichier ?"
 
-#: frontend/src/reports/import/FileList.svelte:127
+#: frontend/src/reports/import/FileList.svelte:128
 msgid "Continue"
 msgstr "Continuer"
 
-#: frontend/src/reports/import/FileList.svelte:127
+#: frontend/src/reports/import/FileList.svelte:128
 msgid "Extract"
 msgstr "Extraire"
 
-#: frontend/src/reports/import/FileList.svelte:136
+#: frontend/src/reports/import/FileList.svelte:137
 msgid "Clear"
 msgstr "Effacer"
 
@@ -584,15 +587,15 @@ msgstr "# Entrées"
 msgid "Total"
 msgstr "Total"
 
-#: frontend/src/reports/statistics/Statistics.svelte:22
+#: frontend/src/reports/statistics/Statistics.svelte:23
 msgid "Postings per Account"
 msgstr "Opérations par compte"
 
-#: frontend/src/reports/statistics/Statistics.svelte:32
+#: frontend/src/reports/statistics/Statistics.svelte:33
 msgid "Update Activity"
 msgstr "Activité"
 
-#: frontend/src/reports/statistics/Statistics.svelte:35
+#: frontend/src/reports/statistics/Statistics.svelte:38
 msgid ""
 "Click to copy balance directives for accounts (except green ones) to the "
 "clipboard."
@@ -600,11 +603,11 @@ msgstr ""
 "Cliquez pour copier les directives balance des comptes (sauf pour ceux en "
 "verts) dans le presse-papiers."
 
-#: frontend/src/reports/statistics/Statistics.svelte:40
+#: frontend/src/reports/statistics/Statistics.svelte:45
 msgid "Copy balance directives"
 msgstr "Copier les directives balance"
 
-#: frontend/src/reports/statistics/Statistics.svelte:47
+#: frontend/src/reports/statistics/Statistics.svelte:52
 msgid "Entries per Type"
 msgstr "Entrées par type"
 
@@ -637,10 +640,12 @@ msgid "Go to account"
 msgstr "Aller au compte"
 
 #: frontend/src/sidebar/AsideContents.svelte:64
+#: frontend/src/sidebar/AsideContents.svelte:65
 msgid "Add Journal Entry"
 msgstr "Ajouter une entrée au journal"
 
-#: frontend/src/sidebar/AsideContents.svelte:85
+#: frontend/src/sidebar/AsideContents.svelte:93
+#: frontend/src/sidebar/AsideContents.svelte:94
 msgid "Show keyboard shortcuts"
 msgstr "Montrer les raccourcis clavier"
 

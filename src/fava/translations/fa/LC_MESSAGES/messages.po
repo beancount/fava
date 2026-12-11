@@ -11,7 +11,7 @@ msgstr ""
 "X-Generator: Weblate 2026.12.2.dev0\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 
-#: frontend/src/app.ts:80
+#: frontend/src/app.ts:78
 msgid "File change detected. Click to reload."
 msgstr "تغییر‌فایل‌شناسایی‌شده‌است. برای‌بارگیری‌مجدد‌کلیک‌کنید."
 
@@ -50,7 +50,8 @@ msgid "Deleting…"
 msgstr ""
 
 #: frontend/src/editor/DeleteButton.svelte:12
-#: frontend/src/reports/import/FileList.svelte:71
+#: frontend/src/reports/import/FileList.svelte:72
+#: frontend/src/reports/import/FileList.svelte:73
 msgid "Delete"
 msgstr "حذف"
 
@@ -96,6 +97,7 @@ msgid "Account"
 msgstr "حساب‌ کاربری"
 
 #: frontend/src/entry-forms/AddMetadataButton.svelte:19
+#: frontend/src/entry-forms/AddMetadataButton.svelte:20
 #: frontend/src/entry-forms/EntryMetadata.svelte:53
 #: frontend/src/entry-forms/EntryMetadata.svelte:54
 msgid "Add metadata"
@@ -231,7 +233,8 @@ msgid "Location"
 msgstr "محل"
 
 #: frontend/src/modals/Export.svelte:13
-#: frontend/src/sidebar/AsideContents.svelte:78
+#: frontend/src/sidebar/AsideContents.svelte:82
+#: frontend/src/sidebar/AsideContents.svelte:83
 msgid "Export"
 msgstr "صادر‌کردن"
 
@@ -287,7 +290,7 @@ msgid "Move or rename document"
 msgstr "انتقال یا تغییر نام سند"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:114
+#: frontend/src/reports/import/FileList.svelte:116
 msgid "Move"
 msgstr ""
 
@@ -327,7 +330,7 @@ msgstr "بستن‌همه‌چینه‌ها"
 
 #: frontend/src/reports/editor/EditorMenu.svelte:79
 #: frontend/src/reports/options/index.ts:15
-#: frontend/src/sidebar/AsideContents.svelte:80
+#: frontend/src/sidebar/AsideContents.svelte:88
 msgid "Options"
 msgstr "گزینه‌ ها"
 
@@ -352,7 +355,7 @@ msgid "No errors."
 msgstr "بدون خطا."
 
 #: frontend/src/reports/errors/index.ts:6
-#: frontend/src/sidebar/AsideContents.svelte:73
+#: frontend/src/sidebar/AsideContents.svelte:74
 msgid "Errors"
 msgstr "خطا‌ها"
 
@@ -382,7 +385,7 @@ msgid "Help pages"
 msgstr "صفحات‌راهنما"
 
 #: frontend/src/reports/help/index.ts:35
-#: frontend/src/sidebar/AsideContents.svelte:81
+#: frontend/src/sidebar/AsideContents.svelte:89
 msgid "Help"
 msgstr "راهنما"
 
@@ -409,14 +412,14 @@ msgstr "قیمت ارز"
 
 #: frontend/src/reports/holdings/Holdings.svelte:56
 #: frontend/src/reports/query/index.ts:16
-#: frontend/src/reports/statistics/Statistics.svelte:24
+#: frontend/src/reports/statistics/Statistics.svelte:25
 #: frontend/src/sidebar/AsideContents.svelte:34
 msgid "Query"
 msgstr "پرس ‌و ‌جو"
 
 #: frontend/src/reports/import/Extract.svelte:80
 #: frontend/src/reports/import/index.ts:70
-#: frontend/src/sidebar/AsideContents.svelte:77
+#: frontend/src/sidebar/AsideContents.svelte:78
 msgid "Import"
 msgstr "واردکردن"
 
@@ -458,15 +461,15 @@ msgstr "منبع"
 msgid "Delete this file?"
 msgstr ""
 
-#: frontend/src/reports/import/FileList.svelte:127
+#: frontend/src/reports/import/FileList.svelte:128
 msgid "Continue"
 msgstr "ادامه"
 
-#: frontend/src/reports/import/FileList.svelte:127
+#: frontend/src/reports/import/FileList.svelte:128
 msgid "Extract"
 msgstr "استخراج"
 
-#: frontend/src/reports/import/FileList.svelte:136
+#: frontend/src/reports/import/FileList.svelte:137
 msgid "Clear"
 msgstr "پاک کردن"
 
@@ -598,25 +601,25 @@ msgstr "# ورودی‌ها"
 msgid "Total"
 msgstr "کل"
 
-#: frontend/src/reports/statistics/Statistics.svelte:22
+#: frontend/src/reports/statistics/Statistics.svelte:23
 msgid "Postings per Account"
 msgstr "پست‌برای‌هر‌حساب"
 
-#: frontend/src/reports/statistics/Statistics.svelte:32
+#: frontend/src/reports/statistics/Statistics.svelte:33
 msgid "Update Activity"
 msgstr "بروزرسانی‌فعالیت"
 
-#: frontend/src/reports/statistics/Statistics.svelte:35
+#: frontend/src/reports/statistics/Statistics.svelte:38
 msgid ""
 "Click to copy balance directives for accounts (except green ones) to the "
 "clipboard."
 msgstr "برای‌کپی‌کردن‌دستورات تراز‌ها‌‌برای‌حساب‌ها‌(به‌جزموارد‌سبز)درکلیپ‌بور‌کلیک‌کنید."
 
-#: frontend/src/reports/statistics/Statistics.svelte:40
+#: frontend/src/reports/statistics/Statistics.svelte:45
 msgid "Copy balance directives"
 msgstr "کپی‌دستورات‌ترازها"
 
-#: frontend/src/reports/statistics/Statistics.svelte:47
+#: frontend/src/reports/statistics/Statistics.svelte:52
 msgid "Entries per Type"
 msgstr "ورودی‌ها‌درهرنوع"
 
@@ -649,10 +652,12 @@ msgid "Go to account"
 msgstr "رفتن به حساب"
 
 #: frontend/src/sidebar/AsideContents.svelte:64
+#: frontend/src/sidebar/AsideContents.svelte:65
 msgid "Add Journal Entry"
 msgstr ""
 
-#: frontend/src/sidebar/AsideContents.svelte:85
+#: frontend/src/sidebar/AsideContents.svelte:93
+#: frontend/src/sidebar/AsideContents.svelte:94
 msgid "Show keyboard shortcuts"
 msgstr ""
 
