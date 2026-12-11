@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { getAbortSignal } from "svelte";
   import { SvelteMap } from "svelte/reactivity";
 
   import { get_extract, save_entries } from "../../api/index.ts";
@@ -75,16 +76,24 @@
   const extract_importer = report_url.param("extract_importer");
 
   /** Load the entries to extract for given file and importer. */
-  async function load_extract(filename: string, importer: string) {
+  async function load_extract(
+    filename: string,
+    importer: string,
+    signal: AbortSignal,
+  ) {
     try {
-      entries = await loading_state.await(get_extract({ filename, importer }));
+      entries = await loading_state.await(
+        get_extract({ filename, importer }, signal),
+      );
       if (entries.length) {
         extract_cache.set(`${filename}:${importer}`, entries);
       } else {
         notify("No entries to import from this file.", "warning");
       }
     } catch (error) {
-      notify_err(error);
+      if (!signal.aborted) {
+        notify_err(error);
+      }
     }
   }
 
@@ -97,7 +106,11 @@
       if (cached) {
         entries = cached;
       } else {
-        load_extract($extract_filename, $extract_importer).catch(log_error);
+        load_extract(
+          $extract_filename,
+          $extract_importer,
+          getAbortSignal(),
+        ).catch(log_error);
       }
     } else {
       entries = [];
