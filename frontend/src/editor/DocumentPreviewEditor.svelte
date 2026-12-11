@@ -4,6 +4,8 @@
   at the given URL.
 -->
 <script lang="ts">
+  import { getAbortSignal } from "svelte";
+
   import { attach_editor } from "../codemirror/dom.ts";
   import type { CodemirrorBql } from "../codemirror/types.ts";
   import { fetch_text } from "../lib/fetch.ts";
@@ -27,8 +29,11 @@
   };
 
   $effect(() => {
-    fetch_text(url).then(set_editor_content, () => {
-      set_editor_content(`Loading ${url} failed...`);
+    const signal = getAbortSignal();
+    fetch_text(url, { signal }).then(set_editor_content, () => {
+      if (!signal.aborted) {
+        set_editor_content(`Loading ${url} failed...`);
+      }
     });
   });
 </script>
