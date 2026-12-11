@@ -73,6 +73,8 @@
   {#each buttons as [type, button_text, title, shortcut, supertype] (type)}
     <button
       type="button"
+      aria-label={title}
+      aria-pressed={active(type, supertype)}
       title={title ?? format(toggleText, { type: button_text })}
       {@attach keyboard_shortcut(shortcut)}
       class:inactive={!active(type, supertype)}

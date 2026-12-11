@@ -21,6 +21,6 @@
   }
 </script>
 
-<button type="button" class="muted" {onclick} title={content}>
+<button type="button" class="muted" {onclick}>
   {content}
 </button>
