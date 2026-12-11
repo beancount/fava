@@ -5,7 +5,13 @@
     "meta": { "filename": "<string>", "lineno": 20 },
     "t": "Custom",
     "type": "string",
-    "values": [{ "currency": "EUR", "number": "1" }, false]
+    "values": [
+      { "currency": "EUR", "number": "1", "t": "Amount" },
+      false,
+      { "t": "Account", "value": "Assets:Cash" },
+      { "t": "date", "value": "2012-12-12" },
+      { "t": "Decimal", "value": "10.00" }
+    ]
   },
   {
     "account": "Assets:Cash",
@@ -22,13 +28,13 @@
     "entry_hash": "ENTRY_HASH",
     "meta": {
       "account-value": "Assets:Cash",
-      "amount-value": { "currency": "USD", "number": "10" },
+      "amount-value": { "currency": "USD", "number": "10", "t": "Amount" },
       "bool-value": true,
       "currency-value": "USD",
-      "date-value": "2022-12-12",
+      "date-value": { "t": "date", "value": "2022-12-12" },
       "filename": "<string>",
       "lineno": 6,
-      "number-value": "20",
+      "number-value": { "t": "Decimal", "value": "20" },
       "string-value": "value"
     },
     "t": "Event",

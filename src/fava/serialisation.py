@@ -11,13 +11,14 @@ This is not intended to work well enough for full roundtrips yet.
 from __future__ import annotations
 
 import datetime as dt
-import re
 from collections.abc import Mapping
 from decimal import Decimal
 from functools import singledispatch
 from typing import Any
+from typing import TYPE_CHECKING
 
 from beancount.core import amount
+from beancount.core.account import TYPE as ACCOUNT_TYPE
 from beancount.parser.parser import parse_string
 
 from fava._structs import Balance
@@ -32,6 +33,10 @@ from fava._structs import Pad
 from fava._structs import Posting
 from fava._structs import Price
 from fava._structs import Query
+from fava._structs import TaggedAccount
+from fava._structs import TaggedAmount
+from fava._structs import TaggedDate
+from fava._structs import TaggedDecimal
 from fava._structs import Transaction
 from fava.beans import abc
 from fava.beans import create
@@ -41,6 +46,10 @@ from fava.beans.helpers import replace
 from fava.beans.str import to_string
 from fava.core.inventory import _Amount
 from fava.helpers import FavaAPIError
+
+if TYPE_CHECKING:  # pragma: no cover
+    from fava._structs import CustomValue
+    from fava._structs import MetaValue
 
 
 class InvalidAmountError(FavaAPIError):
@@ -79,9 +88,36 @@ def _serialise_dict(o: Mapping[str, SerialisableValue]) -> dict[str, Any]:
 serialise.register(dict, _serialise_dict)
 
 
-@serialise.register
-def _(o: amount.Amount) -> _Amount:
-    return _Amount.from_amount(o)
+def _tag_value(
+    o: Decimal | dt.date | amount.Amount | protocols.Amount,
+) -> TaggedDecimal | TaggedDate | TaggedAmount:
+    """Tag a metadata or custom value that is not a native JSON type."""
+    if isinstance(o, Decimal):
+        return TaggedDecimal(o)
+    if isinstance(o, dt.date):
+        return TaggedDate(o)
+    return TaggedAmount(o.number, o.currency)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+
+
+def _serialise_meta_value(o: SerialisableValue) -> object:
+    if isinstance(o, (Decimal, amount.Amount)) or (
+        isinstance(o, dt.date) and not isinstance(o, dt.datetime)
+    ):
+        return _tag_value(o)
+    return serialise(o)
+
+
+def _serialise_custom_value(o: protocols.ValueType) -> CustomValue:
+    value = o.value
+    if isinstance(value, str) and o.dtype == ACCOUNT_TYPE:
+        return TaggedAccount(value)
+    if isinstance(value, (str, bool)):
+        return value
+    return _tag_value(value)
+
+
+def _serialise_meta(o: abc.Meta) -> dict[str, Any]:
+    return {k: _serialise_meta_value(v) for k, v in o.items()}
 
 
 @serialise.register
@@ -89,7 +125,7 @@ def _(o: abc.Balance) -> Balance:
     return Balance(
         entry_hash=hash_entry(o),
         date=o.date,
-        meta=_serialise_dict(o.meta),
+        meta=_serialise_meta(o.meta),
         account=o.account,
         amount=_Amount.from_amount(o.amount),
         diff_amount=_Amount.from_amount(o.diff_amount),
@@ -102,7 +138,7 @@ def _(o: abc.Close) -> Close:
     return Close(
         entry_hash=hash_entry(o),
         date=o.date,
-        meta=_serialise_dict(o.meta),
+        meta=_serialise_meta(o.meta),
         account=o.account,
     )
 
@@ -112,7 +148,7 @@ def _(o: abc.Commodity) -> Commodity:
     return Commodity(
         entry_hash=hash_entry(o),
         date=o.date,
-        meta=_serialise_dict(o.meta),
+        meta=_serialise_meta(o.meta),
         currency=o.currency,
     )
 
@@ -122,9 +158,9 @@ def _(o: abc.Custom) -> Custom:
     return Custom(
         entry_hash=hash_entry(o),
         date=o.date,
-        meta=_serialise_dict(o.meta),
+        meta=_serialise_meta(o.meta),
         type=o.type,
-        values=[serialise(v.value) for v in o.values],  # type: ignore[misc]  # ty: ignore[invalid-argument-type]
+        values=[_serialise_custom_value(v) for v in o.values],
     )
 
 
@@ -133,7 +169,7 @@ def _(o: abc.Document) -> Document:
     return Document(
         entry_hash=hash_entry(o),
         date=o.date,
-        meta=_serialise_dict(o.meta),
+        meta=_serialise_meta(o.meta),
         account=o.account,
         filename=o.filename,
         tags=o.tags,
@@ -146,7 +182,7 @@ def _(o: abc.Event) -> Event:
     return Event(
         entry_hash=hash_entry(o),
         date=o.date,
-        meta=_serialise_dict(o.meta),
+        meta=_serialise_meta(o.meta),
         type=o.type,
         description=o.description,
     )
@@ -157,7 +193,7 @@ def _(o: abc.Note) -> Note:
     return Note(
         entry_hash=hash_entry(o),
         date=o.date,
-        meta=_serialise_dict(o.meta),
+        meta=_serialise_meta(o.meta),
         account=o.account,
         comment=o.comment,
         tags=o.tags,
@@ -170,7 +206,7 @@ def _(o: abc.Open) -> Open:
     return Open(
         entry_hash=hash_entry(o),
         date=o.date,
-        meta=_serialise_dict(o.meta),
+        meta=_serialise_meta(o.meta),
         account=o.account,
         currencies=list(o.currencies) if o.currencies else None,
         booking=o.booking,
@@ -182,7 +218,7 @@ def _(o: abc.Pad) -> Pad:
     return Pad(
         entry_hash=hash_entry(o),
         date=o.date,
-        meta=_serialise_dict(o.meta),
+        meta=_serialise_meta(o.meta),
         account=o.account,
         source_account=o.source_account,
     )
@@ -193,7 +229,7 @@ def _(o: abc.Price) -> Price:
     return Price(
         entry_hash=hash_entry(o),
         date=o.date,
-        meta=_serialise_dict(o.meta),
+        meta=_serialise_meta(o.meta),
         currency=o.currency,
         amount=_Amount.from_amount(o.amount),
     )
@@ -204,7 +240,7 @@ def _(o: abc.Query) -> Query:
     return Query(
         entry_hash=hash_entry(o),
         date=o.date,
-        meta=_serialise_dict(o.meta),
+        meta=_serialise_meta(o.meta),
         name=o.name,
         query_string=o.query_string,
     )
@@ -220,7 +256,7 @@ def _serialise_posting(o: abc.Posting) -> Posting:
         account=o.account,
         amount=position_str,
         flag=o.flag or "",
-        meta=_serialise_dict(o.meta) if o.meta is not None else None,
+        meta=_serialise_meta(o.meta) if o.meta is not None else None,
     )
 
 
@@ -229,7 +265,7 @@ def _(o: abc.Transaction) -> Transaction:
     return Transaction(
         entry_hash=hash_entry(o),
         date=o.date,
-        meta=_serialise_dict(o.meta),
+        meta=_serialise_meta(o.meta),
         flag=o.flag,
         narration=o.narration,
         postings=list(map(_serialise_posting, o.postings)),
@@ -239,26 +275,21 @@ def _(o: abc.Transaction) -> Transaction:
     )
 
 
-# Matches a bare decimal number, e.g. "10.10" or "-5", as sent by the
-# frontend for metadata values that are Decimal instances there.
-_DECIMAL_RE = re.compile(r"-?\d+(?:\.\d+)?")
-
-
 def _deserialise_meta_value(
-    o: str | bool | int | _Amount | None,  # noqa: FBT001
-) -> str | bool | int | Decimal | protocols.Amount | None:
-    """Deserialise a single metadata value, restoring Decimal and Amount."""
-    if isinstance(o, str) and _DECIMAL_RE.fullmatch(o):
-        return Decimal(o)
-    if isinstance(o, _Amount):
+    o: MetaValue,
+) -> str | bool | int | Decimal | dt.date | protocols.Amount | None:
+    """Deserialise a single metadata value, unwrapping the tagged types."""
+    if isinstance(o, (TaggedDecimal, TaggedDate)):
+        return o.value
+    if isinstance(o, TaggedAmount):
         return create.amount(o.number, o.currency)
     return o
 
 
 def _deserialise_meta(
-    o: Mapping[str, str | bool | int | _Amount | None],
-) -> Mapping[str, str | bool | int | Decimal | protocols.Amount | None]:
-    """Deserialise a metadata mapping, restoring Decimal and Amount values."""
+    o: Mapping[str, MetaValue],
+) -> abc.Meta:
+    """Deserialise a metadata mapping, restoring the tagged values."""
     return {key: _deserialise_meta_value(value) for key, value in o.items()}
 
 

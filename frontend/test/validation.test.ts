@@ -76,6 +76,9 @@ test("validate date", () => {
   equal(+date("2012-12-12").unwrap(), +d);
   deepEqual(date(d).unwrap(), d);
   ok(date("2-40").is_err);
+  ok(date("2022-02-30").is_err);
+  ok(date("2024-13-01").is_err);
+  ok(date("2024-02-29").is_ok);
   ok(date("").is_err);
   ok(date("2012-12-40").is_err);
   ok(date("2012-12-20T20:00").is_err);
