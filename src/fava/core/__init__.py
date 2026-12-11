@@ -15,6 +15,8 @@ from typing import TYPE_CHECKING
 from beancount.utils.encryption import is_encrypted_file
 
 from fava.beans.abc import Balance
+from fava.beans.abc import Commodity
+from fava.beans.abc import Event
 from fava.beans.abc import Price
 from fava.beans.abc import Transaction
 from fava.beans.account import account_tester
@@ -184,9 +186,16 @@ class FilteredLedger:
         return entries
 
     @cached_property
-    def entries_without_prices(self) -> Sequence[Directive]:
-        """The filtered entries, without prices for journals."""
-        return [e for e in self.entries if not isinstance(e, Price)]
+    def journal_entries(self) -> Sequence[Directive]:
+        """The filtered entries that are shown in journals.
+
+        Commodity, Event, and Price entries are not shown in journals.
+        """
+        return [
+            e
+            for e in self.entries
+            if not isinstance(e, (Commodity, Event, Price))
+        ]
 
     @cached_property
     def root_tree(self) -> Tree:
@@ -273,7 +282,7 @@ class FilteredLedger:
             or self._pages[1] != order
         ):
             pages: list[Sequence[tuple[int, Directive]]] = []
-            enumerated = list(enumerate(self.entries_without_prices))
+            enumerated = list(enumerate(self.journal_entries))
             entries = (
                 iter(enumerated) if order == "asc" else reversed(enumerated)
             )
@@ -594,7 +603,7 @@ class FavaLedger:
 
         prices = self.prices
         balance = CounterInventory()
-        for index, entry in enumerate(filtered.entries_without_prices):
+        for index, entry in enumerate(filtered.journal_entries):
             change = CounterInventory()
             entry_is_relevant = False
             postings = getattr(entry, "postings", None)

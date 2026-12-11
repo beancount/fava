@@ -12,7 +12,6 @@ const default_journal_show = [
   "note",
   "pending",
   "query",
-  "statement",
   "transaction",
 ];
 

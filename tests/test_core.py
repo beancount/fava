@@ -144,7 +144,7 @@ def test_paginate_journal(small_example_ledger: FavaLedger) -> None:
     assert first_page.total_pages == 1
 
     filtered = FilteredLedger(small_example_ledger)
-    total_entries = len(filtered.entries_without_prices)
+    total_entries = len(filtered.journal_entries)
     assert total_entries > 4, "Need at least 4 entries for this test"
 
     per_page = 2

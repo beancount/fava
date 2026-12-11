@@ -4,10 +4,11 @@ import type { SafeValidator, Validator } from "../lib/validation.ts";
 import { record } from "../lib/validation.ts";
 import { RawAmount } from "./amount.ts";
 
-export type MetadataValue = string | boolean | number | RawAmount;
+export type MetadataValue = string | boolean | number | RawAmount | null;
 
 const entry_meta_item: SafeValidator<MetadataValue> = (json) => {
   if (
+    json === null ||
     typeof json === "boolean" ||
     typeof json === "number" ||
     typeof json === "string"
@@ -29,7 +30,7 @@ function meta_value_to_string(value: MetadataValue): string {
   if (typeof value === "boolean") {
     return value ? "TRUE" : "FALSE";
   }
-  return value.toString();
+  return value?.toString() ?? "";
 }
 
 // Matches a decimal number followed by a currency, e.g. "10.10 USD".

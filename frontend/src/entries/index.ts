@@ -23,11 +23,13 @@ export class Posting {
   readonly meta: EntryMetadata;
   readonly account: string;
   readonly amount: string;
+  readonly flag: string;
 
-  constructor(meta: EntryMetadata, account: string, amount: string) {
+  constructor(meta: EntryMetadata, account: string, amount: string, flag = "") {
     this.meta = meta;
     this.account = account;
     this.amount = amount;
+    this.flag = flag;
   }
 
   /** Create a new empty Posting. */
@@ -41,7 +43,7 @@ export class Posting {
 
   /** Set a property and return an updated copy. */
   set<K extends keyof Posting>(key: K, value: Posting[K]): Posting {
-    const copy = new Posting(this.meta, this.account, this.amount);
+    const copy = new Posting(this.meta, this.account, this.amount, this.flag);
     copy[key] = value;
     return copy;
   }
@@ -50,11 +52,13 @@ export class Posting {
     meta: default_value(EntryMetadata.validator, () => new EntryMetadata()),
     account: string,
     amount: default_value(string, () => ""),
+    flag: default_value(string, () => ""),
   });
 
   static validator: Validator<Posting> = (json) =>
     Posting.raw_validator(json).map(
-      ({ meta, account, amount }) => new Posting(meta, account, amount),
+      ({ meta, account, amount, flag }) =>
+        new Posting(meta, account, amount, flag),
     );
 }
 
