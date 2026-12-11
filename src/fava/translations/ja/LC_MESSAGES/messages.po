@@ -100,12 +100,13 @@ msgstr "アカウント"
 
 #: frontend/src/entry-forms/AddMetadataButton.svelte:19
 #: frontend/src/entry-forms/AddMetadataButton.svelte:20
-#: frontend/src/entry-forms/EntryMetadata.svelte:53
-#: frontend/src/entry-forms/EntryMetadata.svelte:54
+#: frontend/src/entry-forms/EntryMetadata.svelte:86
+#: frontend/src/entry-forms/EntryMetadata.svelte:87
 msgid "Add metadata"
 msgstr "メタデータを追加"
 
 #: frontend/src/entry-forms/AmountInput.svelte:36
+#: frontend/src/entry-forms/EntryMetadata.svelte:20
 msgid "Amount"
 msgstr "金額"
 
@@ -117,6 +118,7 @@ msgid "Balance"
 msgstr "残高"
 
 #: frontend/src/entry-forms/Balance.svelte:44
+#: frontend/src/entry-forms/EntryMetadata.svelte:18
 msgid "Number"
 msgstr "数値"
 
@@ -126,15 +128,40 @@ msgstr "数値"
 msgid "Currency"
 msgstr "通貨"
 
-#: frontend/src/entry-forms/EntryMetadata.svelte:29
+#: frontend/src/entry-forms/EntryMetadata.svelte:16
+msgid "None"
+msgstr ""
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:17
+msgid "Boolean"
+msgstr ""
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:19
+#: frontend/src/reports/commodities/CommodityTable.svelte:18
+#: frontend/src/reports/documents/Table.svelte:26
+#: frontend/src/reports/events/EventTable.svelte:14
+#: frontend/src/reports/journal/JournalHeaders.svelte:29
+msgid "Date"
+msgstr "日付"
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:21
+msgid "String"
+msgstr ""
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:40
 #: frontend/src/reports/options/OptionsTable.svelte:14
 msgid "Key"
 msgstr "キー"
 
-#: frontend/src/entry-forms/EntryMetadata.svelte:40
+#: frontend/src/entry-forms/EntryMetadata.svelte:51
 #: frontend/src/reports/options/OptionsTable.svelte:15
 msgid "Value"
 msgstr "値"
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:73
+#: frontend/src/reports/statistics/EntriesByType.svelte:14
+msgid "Type"
+msgstr "タイプ"
 
 #: frontend/src/entry-forms/Note.svelte:27
 #: frontend/src/modals/AddEntry.svelte:21
@@ -268,13 +295,6 @@ msgstr "変更"
 #: frontend/src/reports/accounts/AccountReport.svelte:74
 msgid "Balances"
 msgstr "残高"
-
-#: frontend/src/reports/commodities/CommodityTable.svelte:18
-#: frontend/src/reports/documents/Table.svelte:26
-#: frontend/src/reports/events/EventTable.svelte:14
-#: frontend/src/reports/journal/JournalHeaders.svelte:29
-msgid "Date"
-msgstr "日付"
 
 #: frontend/src/reports/commodities/CommodityTable.svelte:19
 #: frontend/src/reports/journal/JournalHeaders.svelte:66
@@ -590,10 +610,6 @@ msgstr "送信"
 #: frontend/src/reports/query/QueryLinks.svelte:21
 msgid "Download as"
 msgstr "ダウンロード形式"
-
-#: frontend/src/reports/statistics/EntriesByType.svelte:14
-msgid "Type"
-msgstr "タイプ"
 
 #: frontend/src/reports/statistics/EntriesByType.svelte:15
 msgid "# Entries"
