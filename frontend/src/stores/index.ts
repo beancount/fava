@@ -30,12 +30,12 @@ export const accounts_set: Readable<ReadonlySet<string>> = derived(
 /** All non-leaf accounts. */
 export const accounts_internal = derived_array(accounts, get_internal_accounts);
 
-/** Get the name (as given per metadata) of a currency. */
+/** Get the name (as given per metadata) of a currency or undefined if not set. */
 export const currency_name = derived(
   ledger_data,
   ({ currency_names }) =>
     (c: string) =>
-      currency_names[c] ?? c,
+      currency_names[c],
 );
 
 /** Account information. */
