@@ -174,7 +174,8 @@ export const date: Validator<Date> = (json) => {
   }
   if (typeof json === "string" && json.length === 10) {
     const parsed = new Date(json);
-    return Number.isNaN(+parsed)
+    // Days like 2022-02-30 roll over into the next month in some browsers.
+    return Number.isNaN(+parsed) || parsed.getUTCDate() !== +json.slice(8)
       ? err(new InvalidDateValidationError())
       : ok(parsed);
   }

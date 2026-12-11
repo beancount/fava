@@ -192,8 +192,8 @@
     "values": [
       true,
       true,
-      "Assets:Other",
-      { "currency": "USD", "number": "20" }
+      { "t": "Account", "value": "Assets:Other" },
+      { "currency": "USD", "number": "20", "t": "Amount" }
     ]
   },
   {
@@ -203,9 +203,9 @@
     "t": "Custom",
     "type": "budget",
     "values": [
-      "Expenses:Books",
+      { "t": "Account", "value": "Expenses:Books" },
       "weekly",
-      { "currency": "EUR", "number": "20.00" }
+      { "currency": "EUR", "number": "20.00", "t": "Amount" }
     ]
   },
   {

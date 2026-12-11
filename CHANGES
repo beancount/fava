@@ -6,6 +6,9 @@ Unreleased
 
 A Danish and a Hungarian translation were added. Aligning amounts in the editor
 now uses the parse tree, which handles arithmetic expressions correctly.
+Metadata values keep their type (string, number, amount, date, boolean) when
+edited in the entry form - the type is auto-detected from the entered value and
+can be changed with a dropdown (e.g. to store "10.00" as a string).
 
 v1.31 (2026-11-10)
 ------------------

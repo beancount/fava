@@ -8,13 +8,14 @@ import {
   optional_string,
   string,
   tagged_union,
-  unknown,
 } from "../lib/validation.ts";
 import { Amount, RawAmount } from "./amount.ts";
 import { Cost } from "./cost.ts";
 import type { MetadataValue } from "./metadata.ts";
 import { EntryMetadata } from "./metadata.ts";
 import { Position } from "./position.ts";
+import type { CustomValue } from "./tagged.ts";
+import { custom_value } from "./tagged.ts";
 
 export { Amount, Cost, EntryMetadata, Position };
 
@@ -449,14 +450,14 @@ export class Query extends EntryBase<"Query"> {
 /** A Custom entry. */
 export class Custom extends EntryBase<"Custom"> {
   readonly type: string; // This is the custom directive type string
-  readonly values: unknown[];
+  readonly values: CustomValue[];
 
   constructor(
     meta: EntryMetadata,
     date: string,
     entry_hash: string,
     type: string, // This is the custom directive type string
-    values: unknown[],
+    values: CustomValue[],
   ) {
     super("Custom", meta, date, entry_hash);
     this.type = type;
@@ -469,7 +470,7 @@ export class Custom extends EntryBase<"Custom"> {
     date: string,
     entry_hash: string,
     type: string,
-    values: array(unknown),
+    values: array(custom_value),
   });
 
   static validator: Validator<Custom> = (json) =>

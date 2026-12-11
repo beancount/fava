@@ -116,14 +116,18 @@ def test_serialise_txn_missing_tolerances(get_ledger: GetFavaLedger) -> None:
     assert json_txn["meta"]["__tolerances__"] == {"USD": "0.005"}
 
 
-def test_meta_decimal_and_amount_roundtrip() -> None:
-    """Decimal, Amount, and int metadata values roundtrip through JSON."""
+def test_meta_typed_values_roundtrip() -> None:
+    """Metadata values roundtrip through JSON keeping their types."""
     number = Decimal("0.1234567891011121314151617")
     amt = create.amount("10.10 USD")
     txn = create.transaction(
         {
             "number-value": number,
             "amount-value": amt,
+            "date-value": dt.date(2022, 12, 12),
+            "datetime-value": dt.datetime(2022, 12, 12, 10, 30, tzinfo=dt.UTC),
+            "number-string": "10.00",
+            "date-string": "2022-12-12",
             "none-value": None,
             "lineno": 42,
         },
@@ -149,17 +153,25 @@ def test_meta_decimal_and_amount_roundtrip() -> None:
     json_txn = loads(dumps(serialise(txn)))
     assert isinstance(json_txn, dict)
     assert json_txn["meta"] == {
-        "number-value": "0.1234567891011121314151617",
-        "amount-value": {
-            "number": "10.10",
-            "currency": "USD",
+        "number-value": {
+            "t": "Decimal",
+            "value": "0.1234567891011121314151617",
         },
+        "amount-value": {"t": "Amount", "number": "10.10", "currency": "USD"},
+        "date-value": {"t": "date", "value": "2022-12-12"},
+        "datetime-value": "2022-12-12T10:30:00Z",
+        "number-string": "10.00",
+        "date-string": "2022-12-12",
         "none-value": None,
         "lineno": 42,
     }
     assert json_txn["postings"][0]["meta"] == {
-        "posting-number": "0.1234567891011121314151617",
+        "posting-number": {
+            "t": "Decimal",
+            "value": "0.1234567891011121314151617",
+        },
         "posting-amount": {
+            "t": "Amount",
             "number": "10.10",
             "currency": "USD",
         },
@@ -171,6 +183,10 @@ def test_meta_decimal_and_amount_roundtrip() -> None:
     assert roundtripped.meta["number-value"] == number
     assert isinstance(roundtripped.meta["number-value"], Decimal)
     assert roundtripped.meta["amount-value"] == amt
+    assert roundtripped.meta["date-value"] == dt.date(2022, 12, 12)
+    assert roundtripped.meta["datetime-value"] == "2022-12-12T10:30:00Z"
+    assert roundtripped.meta["number-string"] == "10.00"
+    assert roundtripped.meta["date-string"] == "2022-12-12"
     assert roundtripped.meta["none-value"] is None
     assert roundtripped.meta["lineno"] == 42
     assert isinstance(roundtripped.meta["lineno"], int)
@@ -206,7 +222,7 @@ def test_serialise_entry_types(
 
     2018-12-15 commodity USD
     2018-12-16 price USD 1 EUR
-    2012-12-12 custom "string" 1 EUR FALSE
+    2012-12-12 custom "string" 1 EUR FALSE Assets:Cash 2012-12-12 10.00
 
     2019-12-12 query "query name" "journal"
     """

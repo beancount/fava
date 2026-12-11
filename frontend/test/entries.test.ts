@@ -1,11 +1,11 @@
 import { deepEqual, equal, ok } from "node:assert/strict";
 import { test } from "node:test";
 
-import { RawAmount } from "../src/entries/amount.ts";
 import {
   Amount,
   Balance,
   Cost,
+  Custom,
   Document,
   EntryMetadata,
   entryValidator,
@@ -13,6 +13,8 @@ import {
   Posting,
   Transaction,
 } from "../src/entries/index.ts";
+import type { MetadataType } from "../src/entries/metadata.ts";
+import { meta_value_types } from "../src/entries/metadata.ts";
 import { Position } from "../src/entries/position.ts";
 import { formatter_context } from "../src/format.ts";
 
@@ -22,98 +24,104 @@ test("metadata: basic operations", () => {
   deepEqual(meta.toJSON(), { key: "value" });
   equal(meta.get("key"), "value");
   equal(meta.get("nokey"), undefined);
-  deepEqual(meta.entries(), [["key", "value"]]);
+  deepEqual(meta.entries(), [["key", "value", "str"]]);
 
   const meta_empty = meta.delete("key");
   ok(meta_empty.is_empty());
 
   const meta_added = meta.add();
   deepEqual(meta_added.entries(), [
-    ["key", "value"],
-    ["", ""],
+    ["key", "value", "str"],
+    ["", "", "str"],
   ]);
 
   const meta_updated = meta.update_key("key", "newkey");
-  deepEqual(meta_updated.entries(), [["newkey", "value"]]);
+  deepEqual(meta_updated.entries(), [["newkey", "value", "str"]]);
 
   const meta_added_updated = meta_added.update_key("key", "newkey");
   deepEqual(meta_added_updated.entries(), [
-    ["newkey", "value"],
-    ["", ""],
+    ["newkey", "value", "str"],
+    ["", "", "str"],
   ]);
 });
 
 test("metadata: validate JSON with fallback", () => {
-  const meta = EntryMetadata.validator({
+  const json = {
     boolean: true,
     false: false,
     key: "value",
     null: null,
     number: 10,
+    decimal: { t: "Decimal", value: "0.1234567891011121314151617" },
+    decimal_string: "10.00",
+    date: { t: "date", value: "2022-12-12" },
+    amount: { t: "Amount", number: "10.10", currency: "USD" },
     unsupported: [],
-  }).unwrap();
+  };
+  const meta = EntryMetadata.validator(json).unwrap();
   equal(meta.get("null"), null);
   deepEqual(meta.entries(), [
-    ["boolean", "TRUE"],
-    ["false", "FALSE"],
-    ["key", "value"],
-    ["null", ""],
-    ["number", "10"],
-    ["unsupported", "Unsupported metadata value"],
+    ["boolean", "TRUE", "bool"],
+    ["false", "FALSE", "bool"],
+    ["key", "value", "str"],
+    ["null", "", "None"],
+    ["number", "10", "Decimal"],
+    ["decimal", "0.1234567891011121314151617", "Decimal"],
+    ["decimal_string", "10.00", "str"],
+    ["date", "2022-12-12", "date"],
+    ["amount", "10.10 USD", "Amount"],
+    ["unsupported", "Unsupported metadata value", "str"],
   ]);
-});
-
-test("metadata: entries as strings", () => {
-  const meta = new EntryMetadata({
-    boolean: true,
-    false: false,
-    key: "value",
-    number: 10,
-  });
-  deepEqual(meta.entries(), [
-    ["boolean", "TRUE"],
-    ["false", "FALSE"],
-    ["key", "value"],
-    ["number", "10"],
-  ]);
-});
-
-test("metadata: set from string", () => {
-  const meta = new EntryMetadata();
-  equal(meta.set_string("key", "TRUE").get("key"), true);
-  equal(meta.set_string("key", "true").get("key"), "true");
-  equal(meta.set_string("key", "string").get("key"), "string");
-  equal(meta.set_string("key", "FALSE").get("key"), false);
-
-  equal(
-    meta.set_string("key", "0.1234567891011121314151617").get("key"),
-    "0.1234567891011121314151617",
-  );
-
-  const amount = meta.set_string("key", "10.10 USD").get("key");
-  ok(amount instanceof RawAmount);
-  equal(amount.number, "10.10");
-  equal(amount.currency, "USD");
-
-  equal(meta.set_string("key", "10.10 usd").get("key"), "10.10 usd");
-  equal(meta.set_string("key", "10.10.10").get("key"), "10.10.10");
-});
-
-test("metadata: Amount values roundtrip, Decimal stays a string", () => {
-  const meta = EntryMetadata.validator({
-    decimal: "0.1234567891011121314151617",
-    amount: { number: "10.10", currency: "USD" },
-  }).unwrap();
-  deepEqual(meta.entries(), [
-    ["decimal", "0.1234567891011121314151617"],
-    ["amount", "10.10 USD"],
-  ]);
-  ok(meta.get("amount") instanceof RawAmount);
-  equal(meta.get("decimal"), "0.1234567891011121314151617");
   deepEqual(JSON.parse(JSON.stringify(meta)), {
-    decimal: "0.1234567891011121314151617",
-    amount: { number: "10.10", currency: "USD" },
+    ...json,
+    unsupported: "Unsupported metadata value",
   });
+});
+
+test("metadata: set from string with auto-detected type", () => {
+  const meta = new EntryMetadata();
+  const set = (value: string) => meta.set_string("key", value).get("key");
+  equal(set(""), null);
+  equal(set("TRUE"), true);
+  equal(set("true"), "true");
+  equal(set("string"), "string");
+  equal(set("FALSE"), false);
+  deepEqual(set("0.1234567891011121314151617"), {
+    t: "Decimal",
+    value: "0.1234567891011121314151617",
+  });
+  deepEqual(set("-10"), { t: "Decimal", value: "-10" });
+  deepEqual(set("2022-12-12"), { t: "date", value: "2022-12-12" });
+  deepEqual(set("2022-02-30"), "2022-02-30");
+  deepEqual(set("2024-13-01"), "2024-13-01");
+  deepEqual(set("10.10 USD"), {
+    t: "Amount",
+    number: "10.10",
+    currency: "USD",
+  });
+  equal(set("10.10 usd"), "10.10 usd");
+  equal(set("10.10.10"), "10.10.10");
+});
+
+test("metadata: set from string with explicit type", () => {
+  const meta = new EntryMetadata();
+  const set = (value: string, type: MetadataType) =>
+    meta.set_string("key", value, type).get("key");
+  equal(set("10.00", "str"), "10.00");
+  equal(set("", "str"), "");
+  equal(set("TRUE", "str"), "TRUE");
+  equal(set("2022-12-12", "str"), "2022-12-12");
+  // falls back to auto-detection for invalid types
+  deepEqual(set("10.00", "date"), { t: "Decimal", value: "10.00" });
+});
+
+test("metadata: possible types for a string", () => {
+  deepEqual(meta_value_types(""), ["None", "str"]);
+  deepEqual(meta_value_types("TRUE"), ["bool", "str"]);
+  deepEqual(meta_value_types("10.00"), ["Decimal", "str"]);
+  deepEqual(meta_value_types("2022-12-12"), ["date", "str"]);
+  deepEqual(meta_value_types("10 USD"), ["Amount", "str"]);
+  deepEqual(meta_value_types("text"), ["str"]);
 });
 
 test("metadata: get filename and lineno", () => {
@@ -219,6 +227,32 @@ test("create entries from JSON data", () => {
     comment: "Some note for the expenses account",
   }).unwrap();
   ok(note instanceof Note);
+
+  const custom_values = [
+    "string",
+    true,
+    { t: "Decimal", value: "10.00" },
+    { t: "date", value: "2022-12-12" },
+    { t: "Amount", number: "10", currency: "USD" },
+    { t: "Account", value: "Assets:Cash" },
+  ];
+  const raw_custom = {
+    t: "Custom",
+    meta: { filename: "/home/test/test.beancount", lineno: 1 },
+    date: "2022-12-12",
+    entry_hash: "ENTRY_HASH",
+    type: "some-type",
+    values: custom_values,
+  };
+  const custom = entryValidator(raw_custom).unwrap();
+  ok(custom instanceof Custom);
+  deepEqual(custom.values, custom_values);
+  ok(
+    entryValidator({
+      ...raw_custom,
+      values: [{ number: "10", currency: "USD" }],
+    }).is_err,
+  );
 
   const raw = {
     t: "Transaction",

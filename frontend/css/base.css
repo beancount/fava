@@ -167,12 +167,14 @@ a:focus-visible {
 
 button,
 input,
+select,
 textarea {
   font: inherit;
   color: var(--text-color);
 }
 
 input,
+select,
 textarea {
   padding: var(--input-padding, 6px 10px);
   background: var(--placeholder-background);
@@ -181,10 +183,6 @@ textarea {
 
 label {
   cursor: pointer;
-}
-
-select {
-  font-size: inherit;
 }
 
 input:invalid {

@@ -12,13 +12,44 @@ from msgspec import Struct
 from fava.core.inventory import _Amount  # noqa: TC001 - needed for msgspec
 
 
+class TaggedDecimal(Struct, frozen=True, tag="Decimal", tag_field="t"):
+    """A Decimal value (in metadata or custom entries)."""
+
+    value: Decimal
+
+
+class TaggedDate(Struct, frozen=True, tag="date", tag_field="t"):
+    """A date value (in metadata or custom entries)."""
+
+    value: dt.date
+
+
+class TaggedAmount(Struct, frozen=True, tag="Amount", tag_field="t"):
+    """An Amount value (in metadata or custom entries)."""
+
+    number: Decimal
+    currency: str
+
+
+class TaggedAccount(Struct, frozen=True, tag="Account", tag_field="t"):
+    """An account value (in custom entries)."""
+
+    value: str
+
+
+MetaValue = str | bool | int | TaggedDecimal | TaggedDate | TaggedAmount | None
+CustomValue = (
+    str | bool | TaggedDecimal | TaggedDate | TaggedAmount | TaggedAccount
+)
+
+
 # mark it so that ty realizes the subclasses are frozen as well:
 @dataclass_transform(frozen_default=True)
 class EntryStruct(Struct, frozen=True, tag_field="t", kw_only=True):
     """msgspec Struct representations of entries."""
 
     date: dt.date
-    meta: dict[str, str | bool | int | _Amount | None]
+    meta: dict[str, MetaValue]
     # Only present when sending entries to the frontend.
     entry_hash: str = ""
 
@@ -40,7 +71,7 @@ class Commodity(EntryStruct):
 
 class Custom(EntryStruct):
     type: str
-    values: list[str | bool | dt.date | Decimal | _Amount]
+    values: list[CustomValue]
 
 
 class Document(EntryStruct):
@@ -87,7 +118,7 @@ class Posting(Struct, frozen=True, kw_only=True, omit_defaults=True):
     account: str
     amount: str = ""
     flag: str = ""
-    meta: dict[str, str | bool | int | _Amount | None] | None = None
+    meta: dict[str, MetaValue] | None = None
 
 
 class Transaction(EntryStruct):
