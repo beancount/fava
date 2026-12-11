@@ -463,15 +463,15 @@ msgstr "추출"
 msgid "Clear"
 msgstr "비우기"
 
-#: frontend/src/reports/import/Import.svelte:174
+#: frontend/src/reports/import/Import.svelte:187
 msgid "No files were found for import."
 msgstr "가져올 파일이 없습니다."
 
-#: frontend/src/reports/import/Import.svelte:177
+#: frontend/src/reports/import/Import.svelte:190
 msgid "Importable Files"
 msgstr "가져올 수 있는 파일"
 
-#: frontend/src/reports/import/Import.svelte:189
+#: frontend/src/reports/import/Import.svelte:202
 msgid "Non-importable Files"
 msgstr "가져올 수 없는 파일"
 

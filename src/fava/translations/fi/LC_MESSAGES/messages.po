@@ -463,15 +463,15 @@ msgstr "Pura"
 msgid "Clear"
 msgstr "Tyhjennä"
 
-#: frontend/src/reports/import/Import.svelte:174
+#: frontend/src/reports/import/Import.svelte:187
 msgid "No files were found for import."
 msgstr "Tuotavia tiedostoja ei löytynyt."
 
-#: frontend/src/reports/import/Import.svelte:177
+#: frontend/src/reports/import/Import.svelte:190
 msgid "Importable Files"
 msgstr "Tuotavat tiedostot"
 
-#: frontend/src/reports/import/Import.svelte:189
+#: frontend/src/reports/import/Import.svelte:202
 msgid "Non-importable Files"
 msgstr "Ei-tuotavat tiedostot"
 

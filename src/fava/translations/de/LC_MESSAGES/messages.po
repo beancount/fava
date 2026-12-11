@@ -463,15 +463,15 @@ msgstr "Extrahieren"
 msgid "Clear"
 msgstr "Leeren"
 
-#: frontend/src/reports/import/Import.svelte:174
+#: frontend/src/reports/import/Import.svelte:187
 msgid "No files were found for import."
 msgstr "Keine Dateien zum Importieren gefunden."
 
-#: frontend/src/reports/import/Import.svelte:177
+#: frontend/src/reports/import/Import.svelte:190
 msgid "Importable Files"
 msgstr "Importierbare Dateien"
 
-#: frontend/src/reports/import/Import.svelte:189
+#: frontend/src/reports/import/Import.svelte:202
 msgid "Non-importable Files"
 msgstr "Nicht importierbare Dateien"
 

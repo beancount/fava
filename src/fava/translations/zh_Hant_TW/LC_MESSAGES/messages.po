@@ -468,15 +468,15 @@ msgstr "匯出"
 msgid "Clear"
 msgstr "清除"
 
-#: frontend/src/reports/import/Import.svelte:174
+#: frontend/src/reports/import/Import.svelte:187
 msgid "No files were found for import."
 msgstr "未發現有可供匯入的檔案"
 
-#: frontend/src/reports/import/Import.svelte:177
+#: frontend/src/reports/import/Import.svelte:190
 msgid "Importable Files"
 msgstr "可匯入檔案"
 
-#: frontend/src/reports/import/Import.svelte:189
+#: frontend/src/reports/import/Import.svelte:202
 msgid "Non-importable Files"
 msgstr "不可匯入檔案"
 
