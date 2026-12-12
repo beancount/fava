@@ -1,7 +1,5 @@
-import { type FormatterContext, day as format_day } from "../format.ts";
+import type { FormatterContext } from "../format.ts";
 import {
-  date,
-  decimal,
   object,
   optional,
   optional_string,
@@ -9,17 +7,20 @@ import {
   type Validator,
 } from "../lib/validation.ts";
 
-/** A cost is a pair of number and currency with date and an optional label. */
+/**
+ * A cost is a pair of number and currency with date and an optional label.
+ * The number and date are kept as strings, as in the input.
+ */
 export class Cost {
-  readonly number: number;
+  readonly number: string;
   readonly currency: string;
-  readonly date: Date | null;
+  readonly date: string | null;
   readonly label: string | null;
 
   constructor(
-    number: number,
+    number: string,
     currency: string,
-    date: Date | null,
+    date: string | null,
     label: string | null,
   ) {
     this.number = number;
@@ -28,11 +29,16 @@ export class Cost {
     this.label = label;
   }
 
-  /** Render to a string. */
+  /** The number (parsed to a float). */
+  get num(): number {
+    return Number(this.number);
+  }
+
+  /** Render to a string (formatted with the precision of the currency). */
   str($ctx: FormatterContext): string {
-    const strs = [$ctx.amount(this.number, this.currency)];
-    if (this.date) {
-      strs.push(format_day(this.date));
+    const strs = [$ctx.amount(this.num, this.currency)];
+    if (this.date != null) {
+      strs.push(this.date);
     }
     if (this.label != null && this.label) {
       strs.push(`"${this.label}"`);
@@ -41,9 +47,9 @@ export class Cost {
   }
 
   private static raw_validator = object({
-    number: decimal,
+    number: string,
     currency: string,
-    date: optional(date),
+    date: optional(string),
     label: optional_string,
   });
 

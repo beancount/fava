@@ -1,7 +1,7 @@
 import { deepEqual } from "node:assert/strict";
 import { test } from "node:test";
 
-import { RawAmount } from "../src/entries/amount.ts";
+import { Amount } from "../src/entries/amount.ts";
 import {
   Balance,
   EntryMetadata,
@@ -29,7 +29,7 @@ const balance = new Balance(
   "2022-12-12",
   "",
   "Assets:Cash",
-  new RawAmount("10", "USD"),
+  new Amount("10", "USD"),
 );
 
 const entries = [
