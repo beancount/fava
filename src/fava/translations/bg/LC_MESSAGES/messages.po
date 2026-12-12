@@ -9,32 +9,32 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: POEditor.com\n"
 
-#: frontend/src/app.ts:80
+#: frontend/src/app.ts:78
 msgid "File change detected. Click to reload."
 msgstr "Файла е променен. Кликнете, за да презаредите."
 
-#: frontend/src/charts/ChartSwitcher.svelte:35
+#: frontend/src/charts/ChartSwitcher.svelte:42
 msgid "Previous"
 msgstr "Предишен"
 
-#: frontend/src/charts/ChartSwitcher.svelte:42
+#: frontend/src/charts/ChartSwitcher.svelte:49
 msgid "Next"
 msgstr "Следващ"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:19
+#: frontend/src/charts/ConversionAndInterval.svelte:22
 msgid "At Cost"
 msgstr "На Цена"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:21
+#: frontend/src/charts/ConversionAndInterval.svelte:24
 msgid "At Market Value"
 msgstr "По Пазарна Стойност"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:23
+#: frontend/src/charts/ConversionAndInterval.svelte:26
 #: frontend/src/reports/journal/JournalHeaders.svelte:53
 msgid "Units"
 msgstr "Единици"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:25
+#: frontend/src/charts/ConversionAndInterval.svelte:28
 #, python-format
 msgid "Converted to %(currency)s"
 msgstr "Преобразуване в %(currency)s"
@@ -50,7 +50,8 @@ msgid "Deleting…"
 msgstr "Изтриване..."
 
 #: frontend/src/editor/DeleteButton.svelte:12
-#: frontend/src/reports/import/FileList.svelte:71
+#: frontend/src/reports/import/FileList.svelte:72
+#: frontend/src/reports/import/FileList.svelte:73
 msgid "Delete"
 msgstr "Изтрий"
 
@@ -96,12 +97,14 @@ msgid "Account"
 msgstr "Сметка"
 
 #: frontend/src/entry-forms/AddMetadataButton.svelte:19
-#: frontend/src/entry-forms/EntryMetadata.svelte:53
-#: frontend/src/entry-forms/EntryMetadata.svelte:54
+#: frontend/src/entry-forms/AddMetadataButton.svelte:20
+#: frontend/src/entry-forms/EntryMetadata.svelte:86
+#: frontend/src/entry-forms/EntryMetadata.svelte:87
 msgid "Add metadata"
 msgstr "Добави метаданни"
 
 #: frontend/src/entry-forms/AmountInput.svelte:36
+#: frontend/src/entry-forms/EntryMetadata.svelte:20
 msgid "Amount"
 msgstr "Сума"
 
@@ -113,6 +116,7 @@ msgid "Balance"
 msgstr "Баланс"
 
 #: frontend/src/entry-forms/Balance.svelte:44
+#: frontend/src/entry-forms/EntryMetadata.svelte:18
 msgid "Number"
 msgstr "Количество"
 
@@ -122,15 +126,40 @@ msgstr "Количество"
 msgid "Currency"
 msgstr "Валута"
 
-#: frontend/src/entry-forms/EntryMetadata.svelte:29
+#: frontend/src/entry-forms/EntryMetadata.svelte:16
+msgid "None"
+msgstr ""
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:17
+msgid "Boolean"
+msgstr ""
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:19
+#: frontend/src/reports/commodities/CommodityTable.svelte:18
+#: frontend/src/reports/documents/Table.svelte:26
+#: frontend/src/reports/events/EventTable.svelte:14
+#: frontend/src/reports/journal/JournalHeaders.svelte:29
+msgid "Date"
+msgstr "Дата"
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:21
+msgid "String"
+msgstr ""
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:40
 #: frontend/src/reports/options/OptionsTable.svelte:14
 msgid "Key"
 msgstr "Ключ"
 
-#: frontend/src/entry-forms/EntryMetadata.svelte:40
+#: frontend/src/entry-forms/EntryMetadata.svelte:51
 #: frontend/src/reports/options/OptionsTable.svelte:15
 msgid "Value"
 msgstr "Стойност"
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:73
+#: frontend/src/reports/statistics/EntriesByType.svelte:14
+msgid "Type"
+msgstr "Тип"
 
 #: frontend/src/entry-forms/Note.svelte:27
 #: frontend/src/modals/AddEntry.svelte:21
@@ -231,7 +260,8 @@ msgid "Location"
 msgstr "Положение"
 
 #: frontend/src/modals/Export.svelte:13
-#: frontend/src/sidebar/AsideContents.svelte:78
+#: frontend/src/sidebar/AsideContents.svelte:82
+#: frontend/src/sidebar/AsideContents.svelte:83
 msgid "Export"
 msgstr "Изнасяне"
 
@@ -240,36 +270,29 @@ msgid "Download currently filtered entries as a Beancount file"
 msgstr "Изтеглете филтрираните в момента записи като Beancount файл"
 
 #: frontend/src/reports/errors/Errors.svelte:24
-#: frontend/src/reports/route.ts:110
+#: frontend/src/reports/route.ts:127
 msgid "Error"
 msgstr "Грешка"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:52
+#: frontend/src/reports/accounts/AccountReport.svelte:51
 msgid "Journal of all entries for this Account and Sub-Accounts"
 msgstr ""
 
-#: frontend/src/reports/accounts/AccountReport.svelte:54
-#: frontend/src/reports/accounts/AccountReport.svelte:57
+#: frontend/src/reports/accounts/AccountReport.svelte:53
+#: frontend/src/reports/accounts/AccountReport.svelte:56
 msgid "Account Journal"
 msgstr "Счетоводен Дневник"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:63
-#: frontend/src/reports/accounts/AccountReport.svelte:66
-#: src/fava/json_api.py:802
+#: frontend/src/reports/accounts/AccountReport.svelte:62
+#: frontend/src/reports/accounts/AccountReport.svelte:65
+#: src/fava/json_api.py:800
 msgid "Changes"
 msgstr "Промени"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:72
-#: frontend/src/reports/accounts/AccountReport.svelte:75
+#: frontend/src/reports/accounts/AccountReport.svelte:71
+#: frontend/src/reports/accounts/AccountReport.svelte:74
 msgid "Balances"
 msgstr "Баланс"
-
-#: frontend/src/reports/commodities/CommodityTable.svelte:18
-#: frontend/src/reports/documents/Table.svelte:26
-#: frontend/src/reports/events/EventTable.svelte:14
-#: frontend/src/reports/journal/JournalHeaders.svelte:29
-msgid "Date"
-msgstr "Дата"
 
 #: frontend/src/reports/commodities/CommodityTable.svelte:19
 #: frontend/src/reports/journal/JournalHeaders.svelte:66
@@ -287,7 +310,7 @@ msgid "Move or rename document"
 msgstr "Преместване или преименуване на документ"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:114
+#: frontend/src/reports/import/FileList.svelte:116
 msgid "Move"
 msgstr ""
 
@@ -300,38 +323,38 @@ msgstr "Име"
 msgid "Documents"
 msgstr "Документи"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:42
+#: frontend/src/reports/editor/EditorMenu.svelte:40
 #: frontend/src/reports/errors/Errors.svelte:22
 msgid "File"
 msgstr "Файл"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:52
+#: frontend/src/reports/editor/EditorMenu.svelte:50
 msgid "Edit"
 msgstr "Редактиране"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:56
+#: frontend/src/reports/editor/EditorMenu.svelte:54
 msgid "Align Amounts"
 msgstr "Подравняване на празното пространство между сумите"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:62
+#: frontend/src/reports/editor/EditorMenu.svelte:60
 msgid "Toggle Comment (selection)"
 msgstr "Превключи коментар (на избраното)"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:68
+#: frontend/src/reports/editor/EditorMenu.svelte:66
 msgid "Open all folds"
 msgstr "Разпъни всички категории"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:74
+#: frontend/src/reports/editor/EditorMenu.svelte:72
 msgid "Close all folds"
 msgstr "Събери всички категории"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:81
+#: frontend/src/reports/editor/EditorMenu.svelte:79
 #: frontend/src/reports/options/index.ts:15
-#: frontend/src/sidebar/AsideContents.svelte:80
+#: frontend/src/sidebar/AsideContents.svelte:88
 msgid "Options"
 msgstr "Настройки"
 
-#: frontend/src/reports/editor/index.ts:31
+#: frontend/src/reports/editor/index.ts:27
 #: frontend/src/sidebar/AsideContents.svelte:60
 msgid "Editor"
 msgstr "Редактор"
@@ -351,7 +374,7 @@ msgid "No errors."
 msgstr "Няма грешки."
 
 #: frontend/src/reports/errors/index.ts:6
-#: frontend/src/sidebar/AsideContents.svelte:73
+#: frontend/src/sidebar/AsideContents.svelte:74
 msgid "Errors"
 msgstr "Грешки"
 
@@ -381,7 +404,7 @@ msgid "Help pages"
 msgstr "Помощни страници"
 
 #: frontend/src/reports/help/index.ts:35
-#: frontend/src/sidebar/AsideContents.svelte:81
+#: frontend/src/sidebar/AsideContents.svelte:89
 msgid "Help"
 msgstr "Помощ"
 
@@ -408,14 +431,14 @@ msgstr "Валута на разходите"
 
 #: frontend/src/reports/holdings/Holdings.svelte:56
 #: frontend/src/reports/query/index.ts:16
-#: frontend/src/reports/statistics/Statistics.svelte:24
+#: frontend/src/reports/statistics/Statistics.svelte:25
 #: frontend/src/sidebar/AsideContents.svelte:34
 msgid "Query"
 msgstr "Търсене"
 
 #: frontend/src/reports/import/Extract.svelte:80
 #: frontend/src/reports/import/index.ts:70
-#: frontend/src/sidebar/AsideContents.svelte:77
+#: frontend/src/sidebar/AsideContents.svelte:78
 msgid "Import"
 msgstr "Внасяне"
 
@@ -457,27 +480,27 @@ msgstr "Източник"
 msgid "Delete this file?"
 msgstr "Да се изтрие ли този файл?"
 
-#: frontend/src/reports/import/FileList.svelte:127
+#: frontend/src/reports/import/FileList.svelte:128
 msgid "Continue"
 msgstr "Продължи"
 
-#: frontend/src/reports/import/FileList.svelte:127
+#: frontend/src/reports/import/FileList.svelte:128
 msgid "Extract"
 msgstr "Извадка"
 
-#: frontend/src/reports/import/FileList.svelte:136
+#: frontend/src/reports/import/FileList.svelte:137
 msgid "Clear"
 msgstr "Изчисти"
 
-#: frontend/src/reports/import/Import.svelte:172
+#: frontend/src/reports/import/Import.svelte:187
 msgid "No files were found for import."
 msgstr "Не бяха намерени файлове за внасяне."
 
-#: frontend/src/reports/import/Import.svelte:175
+#: frontend/src/reports/import/Import.svelte:190
 msgid "Importable Files"
 msgstr ""
 
-#: frontend/src/reports/import/Import.svelte:187
+#: frontend/src/reports/import/Import.svelte:202
 msgid "Non-importable Files"
 msgstr ""
 
@@ -585,10 +608,6 @@ msgstr "Изпрати"
 msgid "Download as"
 msgstr "Изтегли като"
 
-#: frontend/src/reports/statistics/EntriesByType.svelte:14
-msgid "Type"
-msgstr "Тип"
-
 #: frontend/src/reports/statistics/EntriesByType.svelte:15
 msgid "# Entries"
 msgstr "Записи"
@@ -597,15 +616,15 @@ msgstr "Записи"
 msgid "Total"
 msgstr "Общо"
 
-#: frontend/src/reports/statistics/Statistics.svelte:22
+#: frontend/src/reports/statistics/Statistics.svelte:23
 msgid "Postings per Account"
 msgstr "Публикации по Сметка"
 
-#: frontend/src/reports/statistics/Statistics.svelte:32
+#: frontend/src/reports/statistics/Statistics.svelte:33
 msgid "Update Activity"
 msgstr "Обновления"
 
-#: frontend/src/reports/statistics/Statistics.svelte:35
+#: frontend/src/reports/statistics/Statistics.svelte:38
 msgid ""
 "Click to copy balance directives for accounts (except green ones) to the "
 "clipboard."
@@ -613,11 +632,11 @@ msgstr ""
 "Кликнете, за да копирате балансовите директивите на сметките (с изключение "
 "на зелените) в клипборда."
 
-#: frontend/src/reports/statistics/Statistics.svelte:40
+#: frontend/src/reports/statistics/Statistics.svelte:45
 msgid "Copy balance directives"
 msgstr "Копирай балансовите директивите"
 
-#: frontend/src/reports/statistics/Statistics.svelte:47
+#: frontend/src/reports/statistics/Statistics.svelte:52
 msgid "Entries per Type"
 msgstr "Записи по Тип"
 
@@ -650,10 +669,12 @@ msgid "Go to account"
 msgstr "Отвори сметката"
 
 #: frontend/src/sidebar/AsideContents.svelte:64
+#: frontend/src/sidebar/AsideContents.svelte:65
 msgid "Add Journal Entry"
 msgstr ""
 
-#: frontend/src/sidebar/AsideContents.svelte:85
+#: frontend/src/sidebar/AsideContents.svelte:93
+#: frontend/src/sidebar/AsideContents.svelte:94
 msgid "Show keyboard shortcuts"
 msgstr ""
 
@@ -667,8 +688,8 @@ msgstr "Време"
 msgid "Filter by tag, payee, …"
 msgstr "Филтриране по таг, бенефициент, ..."
 
-#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:697
-#: src/fava/json_api.py:718
+#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:696
+#: src/fava/json_api.py:717
 msgid "Net Profit"
 msgstr "Чиста Печалба"
 
@@ -740,10 +761,10 @@ msgstr "Баланс по сметката"
 msgid "Net Worth"
 msgstr "Нетна Стойност"
 
-#: src/fava/json_api.py:704
+#: src/fava/json_api.py:703
 msgid "Income"
 msgstr "Доход"
 
-#: src/fava/json_api.py:711
+#: src/fava/json_api.py:710
 msgid "Expenses"
 msgstr "Разходи"

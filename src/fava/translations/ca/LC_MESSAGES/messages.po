@@ -11,32 +11,32 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.11.dev0\n"
 
-#: frontend/src/app.ts:80
+#: frontend/src/app.ts:78
 msgid "File change detected. Click to reload."
 msgstr "S'ha detectat un canvi al fitxer. Feu clic per tornar-lo a carregar."
 
-#: frontend/src/charts/ChartSwitcher.svelte:35
+#: frontend/src/charts/ChartSwitcher.svelte:42
 msgid "Previous"
 msgstr "Anterior"
 
-#: frontend/src/charts/ChartSwitcher.svelte:42
+#: frontend/src/charts/ChartSwitcher.svelte:49
 msgid "Next"
 msgstr "Següent"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:19
+#: frontend/src/charts/ConversionAndInterval.svelte:22
 msgid "At Cost"
 msgstr "Cost"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:21
+#: frontend/src/charts/ConversionAndInterval.svelte:24
 msgid "At Market Value"
 msgstr "Valor de mercat"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:23
+#: frontend/src/charts/ConversionAndInterval.svelte:26
 #: frontend/src/reports/journal/JournalHeaders.svelte:53
 msgid "Units"
 msgstr "Unitats"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:25
+#: frontend/src/charts/ConversionAndInterval.svelte:28
 #, python-format
 msgid "Converted to %(currency)s"
 msgstr "S'ha convertit a %(currency)s"
@@ -50,7 +50,8 @@ msgid "Deleting…"
 msgstr "S'està suprimint…"
 
 #: frontend/src/editor/DeleteButton.svelte:12
-#: frontend/src/reports/import/FileList.svelte:71
+#: frontend/src/reports/import/FileList.svelte:72
+#: frontend/src/reports/import/FileList.svelte:73
 msgid "Delete"
 msgstr "Suprimeix"
 
@@ -94,12 +95,14 @@ msgid "Account"
 msgstr "Compte"
 
 #: frontend/src/entry-forms/AddMetadataButton.svelte:19
-#: frontend/src/entry-forms/EntryMetadata.svelte:53
-#: frontend/src/entry-forms/EntryMetadata.svelte:54
+#: frontend/src/entry-forms/AddMetadataButton.svelte:20
+#: frontend/src/entry-forms/EntryMetadata.svelte:86
+#: frontend/src/entry-forms/EntryMetadata.svelte:87
 msgid "Add metadata"
 msgstr "Afegeix metadades"
 
 #: frontend/src/entry-forms/AmountInput.svelte:36
+#: frontend/src/entry-forms/EntryMetadata.svelte:20
 msgid "Amount"
 msgstr "Import"
 
@@ -111,6 +114,7 @@ msgid "Balance"
 msgstr "Balanç"
 
 #: frontend/src/entry-forms/Balance.svelte:44
+#: frontend/src/entry-forms/EntryMetadata.svelte:18
 msgid "Number"
 msgstr "Número"
 
@@ -120,15 +124,40 @@ msgstr "Número"
 msgid "Currency"
 msgstr "Moneda"
 
-#: frontend/src/entry-forms/EntryMetadata.svelte:29
+#: frontend/src/entry-forms/EntryMetadata.svelte:16
+msgid "None"
+msgstr ""
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:17
+msgid "Boolean"
+msgstr ""
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:19
+#: frontend/src/reports/commodities/CommodityTable.svelte:18
+#: frontend/src/reports/documents/Table.svelte:26
+#: frontend/src/reports/events/EventTable.svelte:14
+#: frontend/src/reports/journal/JournalHeaders.svelte:29
+msgid "Date"
+msgstr "Data"
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:21
+msgid "String"
+msgstr ""
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:40
 #: frontend/src/reports/options/OptionsTable.svelte:14
 msgid "Key"
 msgstr "Clau"
 
-#: frontend/src/entry-forms/EntryMetadata.svelte:40
+#: frontend/src/entry-forms/EntryMetadata.svelte:51
 #: frontend/src/reports/options/OptionsTable.svelte:15
 msgid "Value"
 msgstr "Valor"
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:73
+#: frontend/src/reports/statistics/EntriesByType.svelte:14
+msgid "Type"
+msgstr "Tipus"
 
 #: frontend/src/entry-forms/Note.svelte:27
 #: frontend/src/modals/AddEntry.svelte:21
@@ -225,7 +254,8 @@ msgid "Location"
 msgstr "Ubicació"
 
 #: frontend/src/modals/Export.svelte:13
-#: frontend/src/sidebar/AsideContents.svelte:78
+#: frontend/src/sidebar/AsideContents.svelte:82
+#: frontend/src/sidebar/AsideContents.svelte:83
 msgid "Export"
 msgstr "Exporta"
 
@@ -234,36 +264,29 @@ msgid "Download currently filtered entries as a Beancount file"
 msgstr "Baixa les entrades filtrades actualment com un fitxer del Beancount"
 
 #: frontend/src/reports/errors/Errors.svelte:24
-#: frontend/src/reports/route.ts:110
+#: frontend/src/reports/route.ts:127
 msgid "Error"
 msgstr "Error"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:52
+#: frontend/src/reports/accounts/AccountReport.svelte:51
 msgid "Journal of all entries for this Account and Sub-Accounts"
 msgstr ""
 
-#: frontend/src/reports/accounts/AccountReport.svelte:54
-#: frontend/src/reports/accounts/AccountReport.svelte:57
+#: frontend/src/reports/accounts/AccountReport.svelte:53
+#: frontend/src/reports/accounts/AccountReport.svelte:56
 msgid "Account Journal"
 msgstr "Llibre diari del compte"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:63
-#: frontend/src/reports/accounts/AccountReport.svelte:66
-#: src/fava/json_api.py:802
+#: frontend/src/reports/accounts/AccountReport.svelte:62
+#: frontend/src/reports/accounts/AccountReport.svelte:65
+#: src/fava/json_api.py:800
 msgid "Changes"
 msgstr "Canvis"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:72
-#: frontend/src/reports/accounts/AccountReport.svelte:75
+#: frontend/src/reports/accounts/AccountReport.svelte:71
+#: frontend/src/reports/accounts/AccountReport.svelte:74
 msgid "Balances"
 msgstr "Balanços"
-
-#: frontend/src/reports/commodities/CommodityTable.svelte:18
-#: frontend/src/reports/documents/Table.svelte:26
-#: frontend/src/reports/events/EventTable.svelte:14
-#: frontend/src/reports/journal/JournalHeaders.svelte:29
-msgid "Date"
-msgstr "Data"
 
 #: frontend/src/reports/commodities/CommodityTable.svelte:19
 #: frontend/src/reports/journal/JournalHeaders.svelte:66
@@ -281,7 +304,7 @@ msgid "Move or rename document"
 msgstr "Mou o canvia el nom del document"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:114
+#: frontend/src/reports/import/FileList.svelte:116
 msgid "Move"
 msgstr "Mou"
 
@@ -294,38 +317,38 @@ msgstr "Nom"
 msgid "Documents"
 msgstr "Documents"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:42
+#: frontend/src/reports/editor/EditorMenu.svelte:40
 #: frontend/src/reports/errors/Errors.svelte:22
 msgid "File"
 msgstr "Fitxer"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:52
+#: frontend/src/reports/editor/EditorMenu.svelte:50
 msgid "Edit"
 msgstr "Edita"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:56
+#: frontend/src/reports/editor/EditorMenu.svelte:54
 msgid "Align Amounts"
 msgstr "Alinea els imports"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:62
+#: frontend/src/reports/editor/EditorMenu.svelte:60
 msgid "Toggle Comment (selection)"
 msgstr "Commuta el comentari (selecció)"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:68
+#: frontend/src/reports/editor/EditorMenu.svelte:66
 msgid "Open all folds"
 msgstr "Desplega les línies"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:74
+#: frontend/src/reports/editor/EditorMenu.svelte:72
 msgid "Close all folds"
 msgstr "Plega les línies"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:81
+#: frontend/src/reports/editor/EditorMenu.svelte:79
 #: frontend/src/reports/options/index.ts:15
-#: frontend/src/sidebar/AsideContents.svelte:80
+#: frontend/src/sidebar/AsideContents.svelte:88
 msgid "Options"
 msgstr "Opcions"
 
-#: frontend/src/reports/editor/index.ts:31
+#: frontend/src/reports/editor/index.ts:27
 #: frontend/src/sidebar/AsideContents.svelte:60
 msgid "Editor"
 msgstr "Editor"
@@ -345,7 +368,7 @@ msgid "No errors."
 msgstr "No hi ha cap error."
 
 #: frontend/src/reports/errors/index.ts:6
-#: frontend/src/sidebar/AsideContents.svelte:73
+#: frontend/src/sidebar/AsideContents.svelte:74
 msgid "Errors"
 msgstr "Errors"
 
@@ -373,7 +396,7 @@ msgid "Help pages"
 msgstr "Pàgines d'ajuda"
 
 #: frontend/src/reports/help/index.ts:35
-#: frontend/src/sidebar/AsideContents.svelte:81
+#: frontend/src/sidebar/AsideContents.svelte:89
 msgid "Help"
 msgstr "Ajuda"
 
@@ -400,14 +423,14 @@ msgstr "Moneda de cost"
 
 #: frontend/src/reports/holdings/Holdings.svelte:56
 #: frontend/src/reports/query/index.ts:16
-#: frontend/src/reports/statistics/Statistics.svelte:24
+#: frontend/src/reports/statistics/Statistics.svelte:25
 #: frontend/src/sidebar/AsideContents.svelte:34
 msgid "Query"
 msgstr "Consulta"
 
 #: frontend/src/reports/import/Extract.svelte:80
 #: frontend/src/reports/import/index.ts:70
-#: frontend/src/sidebar/AsideContents.svelte:77
+#: frontend/src/sidebar/AsideContents.svelte:78
 msgid "Import"
 msgstr "Importa"
 
@@ -445,27 +468,27 @@ msgstr "Font"
 msgid "Delete this file?"
 msgstr "Voleu suprimir aquest fitxer?"
 
-#: frontend/src/reports/import/FileList.svelte:127
+#: frontend/src/reports/import/FileList.svelte:128
 msgid "Continue"
 msgstr "Continua"
 
-#: frontend/src/reports/import/FileList.svelte:127
+#: frontend/src/reports/import/FileList.svelte:128
 msgid "Extract"
 msgstr "Extreu"
 
-#: frontend/src/reports/import/FileList.svelte:136
+#: frontend/src/reports/import/FileList.svelte:137
 msgid "Clear"
 msgstr "Esborra"
 
-#: frontend/src/reports/import/Import.svelte:172
+#: frontend/src/reports/import/Import.svelte:187
 msgid "No files were found for import."
 msgstr "No s'ha trobat cap fitxer per importar."
 
-#: frontend/src/reports/import/Import.svelte:175
+#: frontend/src/reports/import/Import.svelte:190
 msgid "Importable Files"
 msgstr "Fitxers importables"
 
-#: frontend/src/reports/import/Import.svelte:187
+#: frontend/src/reports/import/Import.svelte:202
 msgid "Non-importable Files"
 msgstr "Fitxers no importables"
 
@@ -571,10 +594,6 @@ msgstr "Envia"
 msgid "Download as"
 msgstr "Anomena i desa"
 
-#: frontend/src/reports/statistics/EntriesByType.svelte:14
-msgid "Type"
-msgstr "Tipus"
-
 #: frontend/src/reports/statistics/EntriesByType.svelte:15
 msgid "# Entries"
 msgstr "Nombre d'entrades"
@@ -583,15 +602,15 @@ msgstr "Nombre d'entrades"
 msgid "Total"
 msgstr "Total"
 
-#: frontend/src/reports/statistics/Statistics.svelte:22
+#: frontend/src/reports/statistics/Statistics.svelte:23
 msgid "Postings per Account"
 msgstr "Comptabilitzacions per compte"
 
-#: frontend/src/reports/statistics/Statistics.svelte:32
+#: frontend/src/reports/statistics/Statistics.svelte:33
 msgid "Update Activity"
 msgstr "Activitat d'actualització"
 
-#: frontend/src/reports/statistics/Statistics.svelte:35
+#: frontend/src/reports/statistics/Statistics.svelte:38
 msgid ""
 "Click to copy balance directives for accounts (except green ones) to the "
 "clipboard."
@@ -599,11 +618,11 @@ msgstr ""
 "Feu clic per copiar les directives de balanç dels comptes (excepte les de "
 "color verd) al porta-retalls."
 
-#: frontend/src/reports/statistics/Statistics.svelte:40
+#: frontend/src/reports/statistics/Statistics.svelte:45
 msgid "Copy balance directives"
 msgstr "Copia les directives de balanç"
 
-#: frontend/src/reports/statistics/Statistics.svelte:47
+#: frontend/src/reports/statistics/Statistics.svelte:52
 msgid "Entries per Type"
 msgstr "Entrades per tipus"
 
@@ -636,10 +655,12 @@ msgid "Go to account"
 msgstr "Vés al compte"
 
 #: frontend/src/sidebar/AsideContents.svelte:64
+#: frontend/src/sidebar/AsideContents.svelte:65
 msgid "Add Journal Entry"
 msgstr "Afegeix una entrada al llibre diari"
 
-#: frontend/src/sidebar/AsideContents.svelte:85
+#: frontend/src/sidebar/AsideContents.svelte:93
+#: frontend/src/sidebar/AsideContents.svelte:94
 msgid "Show keyboard shortcuts"
 msgstr "Mostra les dreceres del teclat"
 
@@ -651,8 +672,8 @@ msgstr "Data"
 msgid "Filter by tag, payee, …"
 msgstr "Filtreu per etiqueta, beneficiari…"
 
-#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:697
-#: src/fava/json_api.py:718
+#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:696
+#: src/fava/json_api.py:717
 msgid "Net Profit"
 msgstr "Benefici net"
 
@@ -724,10 +745,10 @@ msgstr "Balanç del compte"
 msgid "Net Worth"
 msgstr "Patrimoni net"
 
-#: src/fava/json_api.py:704
+#: src/fava/json_api.py:703
 msgid "Income"
 msgstr "Ingressos"
 
-#: src/fava/json_api.py:711
+#: src/fava/json_api.py:710
 msgid "Expenses"
 msgstr "Despeses"
