@@ -9,7 +9,7 @@ import {
   string,
   tagged_union,
 } from "../lib/validation.ts";
-import { Amount, RawAmount } from "./amount.ts";
+import { Amount } from "./amount.ts";
 import { Cost } from "./cost.ts";
 import type { MetadataValue } from "./metadata.ts";
 import { EntryMetadata } from "./metadata.ts";
@@ -119,14 +119,14 @@ abstract class EntryBase<T extends string> {
 /** A balance. */
 export class Balance extends EntryBase<"Balance"> {
   readonly account: string;
-  readonly amount: RawAmount;
+  readonly amount: Amount;
 
   constructor(
     meta: EntryMetadata,
     date: string,
     entry_hash: string,
     account: string,
-    amount: RawAmount,
+    amount: Amount,
   ) {
     super("Balance", meta, date, entry_hash);
     this.account = account;
@@ -135,7 +135,7 @@ export class Balance extends EntryBase<"Balance"> {
 
   /** Create a new empty Balance entry on the date. */
   static empty(date: string): Balance {
-    return new Balance(new EntryMetadata(), date, "", "", RawAmount.empty());
+    return new Balance(new EntryMetadata(), date, "", "", Amount.empty());
   }
 
   override summary(): string {
@@ -148,7 +148,7 @@ export class Balance extends EntryBase<"Balance"> {
     date: string,
     entry_hash: string,
     account: string,
-    amount: RawAmount.validator,
+    amount: Amount.validator,
   });
 
   static validator: Validator<Balance> = (json) =>
@@ -351,14 +351,14 @@ export class Close extends EntryBase<"Close"> {
 /** A Price entry. */
 export class Price extends EntryBase<"Price"> {
   readonly currency: string;
-  readonly amount: RawAmount;
+  readonly amount: Amount;
 
   constructor(
     meta: EntryMetadata,
     date: string,
     entry_hash: string,
     currency: string,
-    amount: RawAmount,
+    amount: Amount,
   ) {
     super("Price", meta, date, entry_hash);
     this.currency = currency;
@@ -371,7 +371,7 @@ export class Price extends EntryBase<"Price"> {
     date: string,
     entry_hash: string,
     currency: string,
-    amount: RawAmount.validator,
+    amount: Amount.validator,
   });
 
   static validator: Validator<Price> = (json) =>

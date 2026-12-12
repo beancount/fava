@@ -160,7 +160,7 @@ function get_query_column(type: QueryType, index: number) {
         type,
         index,
         optional(Amount.validator),
-        (v) => v?.number ?? 0,
+        (v) => v?.num ?? 0,
       );
     case "Inventory":
       return new NumberSortedQueryColumn(
@@ -174,7 +174,7 @@ function get_query_column(type: QueryType, index: number) {
         type,
         index,
         optional(Position.validator),
-        (v) => v?.units.number ?? 0,
+        (v) => v?.units.num ?? 0,
       );
     default:
       return type.dtype;

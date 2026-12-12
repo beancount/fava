@@ -155,7 +155,8 @@ test("create empty entries on a date", () => {
 
 test("create amounts, cost, and positions from JSON data", () => {
   const amt = Amount.validator({ number: "10", currency: "EUR" }).unwrap();
-  equal(amt.number, 10);
+  equal(amt.number, "10");
+  equal(amt.num, 10);
   ok(amt instanceof Amount);
 
   const cost = Cost.validator({
@@ -164,13 +165,15 @@ test("create amounts, cost, and positions from JSON data", () => {
     date: "2012-12-12",
     label: "a label",
   }).unwrap();
-  equal(cost.number, 10);
+  equal(cost.number, "10");
+  equal(cost.num, 10);
+  equal(cost.date, "2012-12-12");
   ok(cost instanceof Cost);
 
   const position = Position.validator({
     units: { number: "10", currency: "EUR" },
   }).unwrap();
-  equal(position.units.number, 10);
+  equal(position.units.num, 10);
   equal(position.cost, null);
   ok(position instanceof Position);
 
