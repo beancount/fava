@@ -21,7 +21,7 @@
 
 {#if sidebar_links.length}
   <ul class="navigation">
-    {#each sidebar_links as [label, link] (link)}
+    {#each sidebar_links as [label, link], index (index)}
       <Link report={link} name={label} raw_url />
     {/each}
   </ul>
@@ -34,7 +34,7 @@
   <Link report="query" name={_("Query")} key="g q">
     {#if user_queries.length}
       <ul class="submenu">
-        {#each user_queries as { query_string, name } (query_string)}
+        {#each user_queries as { query_string, name }, index (index)}
           <li>
             <a href={$url_for("query/", { query_string })}>{truncate(name)}</a>
           </li>

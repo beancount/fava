@@ -28,7 +28,7 @@
     </tr>
   </thead>
   <tbody>
-    {#each sorted_events as event (`${event.date}-${event.description}`)}
+    {#each sorted_events as event (event)}
       <tr>
         <td>{event.date}</td>
         <td>{event.description}</td>

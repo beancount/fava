@@ -8,7 +8,7 @@
 </script>
 
 <ChartSwitcher {charts} />
-{#each commodities as { base, quote, prices } (`${base}-${quote}`)}
+{#each commodities as { base, quote, prices } (`${base} ${quote}`)}
   <div class="left">
     <h3>
       <span title={$currency_name(base)}>{base}</span> /
