@@ -6,7 +6,7 @@ repos:
         args: ["--fix"]
       - id: ruff-format
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: v0.0.114
+    rev: v1.2.0
     hooks:
       - id: ty
         args: [--no-default-groups, --group=types]
@@ -18,7 +18,7 @@ repos:
         additional_dependencies:
           - mdformat-gfm
   - repo: https://github.com/biomejs/pre-commit
-    rev: v2.6.9
+    rev: v2.6.10
     hooks:
       - id: biome-check
         args: ["--error-on-warnings"]
@@ -31,9 +31,9 @@ repos:
         types_or: ["svelte", "yaml"]
         require_serial: true
         additional_dependencies:
-          - "prettier@3.10.1"
+          - "prettier@3.10.2"
           - "prettier-plugin-svelte@4.2.0"
-          - "svelte@5.59.2"
+          - "svelte@5.60.2"
       - id: eslint
         name: eslint
         language: node

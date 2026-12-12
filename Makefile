@@ -110,9 +110,10 @@ update-github-actions:
 	uv run --no-dev --group github-actions gha-update
 	uv run --no-dev --group github-actions zizmor .github/workflows/*.yml
 
-# Update frontend deps, Python deps and prek
+# Update frontend deps, Python deps and prek and rebuild the frontend SBOM.
 .PHONY: update
 update: update-constraints update-frontend-deps update-precommit update-github-actions
+	cd frontend; npm run build
 
 # Build the website
 .PHONY: docs
