@@ -890,10 +890,10 @@
     {
       "date": "2016-01-01",
       "entry_hash": "ENTRY_HASH",
-      "meta": {
-        "filename": "TEST_DATA_DIR/long-example.beancount",
-        "lineno": 11
-      },
+      "meta": [
+        ["filename", "TEST_DATA_DIR/long-example.beancount"],
+        ["lineno", 11]
+      ],
       "name": "fava",
       "query_string": "journal",
       "t": "Query"

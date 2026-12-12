@@ -89,4 +89,11 @@
     right: auto;
     left: 4px;
   }
+
+  @media (width <= 767px) {
+    .head .flag {
+      flex-grow: 1;
+      text-align: left;
+    }
+  }
 </style>

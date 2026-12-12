@@ -46,6 +46,10 @@ export const show_closed_accounts = derived(
   fava_options,
   ($fava_options) => $fava_options.show_closed_accounts,
 );
+export const show_metadata_indicators = derived(
+  fava_options,
+  ($fava_options) => $fava_options.show_metadata_indicators,
+);
 export const uptodate_indicator_grey_lookback_days = derived(
   fava_options,
   ($fava_options) => $fava_options.uptodate_indicator_grey_lookback_days,

@@ -4,7 +4,7 @@ import {
   Document,
   type Entry,
   Event,
-  entryValidator,
+  entry_validator,
   Transaction,
 } from "../entries/index.ts";
 import type { NonEmptyArray } from "../lib/array.ts";
@@ -23,11 +23,11 @@ import { query_validator } from "../reports/query/query_table.ts";
 import { base_url } from "../stores/index.ts";
 import { set_mtime } from "../stores/mtime.ts";
 import {
+  account_journal_page_validator,
   account_report_validator,
   commodities_validator,
   context_validator,
   error_validator,
-  html_fragment,
   importable_files_validator,
   ledgerDataValidator,
   options_validator,
@@ -52,6 +52,7 @@ class InvalidResponseDataError extends Error {
 type DeleteEndpoint = "document" | "source_slice";
 type GetEndpoint =
   | "balance_sheet"
+  | "account_journal_page"
   | "account_report"
   | "changed"
   | "commodities"
@@ -239,6 +240,11 @@ const filters_conversion_interval = [
 
 // GET endpoints
 
+export const get_account_journal_page = define_endpoint(
+  "account_journal_page",
+  account_journal_page_validator,
+  [...filters_conversion_interval, "a", "page"],
+);
 export const get_account_report = define_endpoint(
   "account_report",
   account_report_validator,
@@ -272,7 +278,7 @@ export const get_events = define_endpoint(
   array(Event.validator),
   filters,
 );
-export const get_extract = define_endpoint("extract", array(entryValidator), [
+export const get_extract = define_endpoint("extract", array(entry_validator), [
   "filename",
   "importer",
 ]);
@@ -292,7 +298,7 @@ export const get_income_statement = define_endpoint(
 );
 export const get_journal_page = define_endpoint(
   "journal_page",
-  object({ journal: html_fragment, total_pages: number }),
+  object({ entries: array(entry_validator), total_pages: number }),
   [...filters_conversion_interval, "page", "order"],
 );
 export const get_ledger_data = define_paramless_endpoint(

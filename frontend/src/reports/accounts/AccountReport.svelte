@@ -10,13 +10,17 @@
   import IntervalTreeTable from "../../tree-table/IntervalTreeTable.svelte";
   import JournalTable from "../journal/JournalTable.svelte";
   import { get_report_url } from "../report-url.ts";
-  import type { AccountReportProps } from "./index.ts";
+  import { type AccountReportProps, to_journal_rows } from "./index.ts";
 
-  let { account, report_type, report }: AccountReportProps = $props();
+  let { account, report_type, report, more_rows }: AccountReportProps =
+    $props();
 
   const { interval } = get_report_url();
 
   let accumulate = $derived(report_type === "balances");
+  let journal_rows = $derived(
+    report.type === "journal" ? to_journal_rows(report.journal) : [],
+  );
 
   let all_charts = $derived.by(() => {
     if (report.type === "journal") {
@@ -77,9 +81,10 @@
   </div>
   {#if report.type === "journal"}
     <JournalTable
-      journal={report.journal}
-      initial_sort={["date", "desc"]}
-      show_change_and_balance={true}
+      rows={journal_rows}
+      {more_rows}
+      fetched_order="desc"
+      {account}
     />
   {:else if is_non_empty(report.interval_balances)}
     <IntervalTreeTable

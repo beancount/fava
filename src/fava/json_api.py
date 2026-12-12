@@ -21,7 +21,6 @@ from typing import TypeVar
 
 import msgspec
 from flask import Blueprint
-from flask import get_template_attribute
 from flask import jsonify
 from flask import request
 from flask_babel import gettext
@@ -49,6 +48,8 @@ from fava.internal_api import get_errors
 from fava.internal_api import get_ledger_data
 from fava.serialisation import deserialise
 from fava.serialisation import serialise
+from fava.serialisation import serialise_journal_entry
+from fava.util.pagination import paginate
 
 if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Callable
@@ -561,19 +562,16 @@ def get_journal() -> Sequence[object]:
 
 
 class JournalPage(Struct, frozen=True):
-    """A rendered journal page."""
+    """A journal page."""
 
     page: int
     total_pages: int
-    journal: str
+    entries: Sequence[object]
 
 
 @api_endpoint
 def get_journal_page(page: int, order: str) -> JournalPage:
-    """Get the HTML contents for a Journal page."""
-    journal_table_contents = get_template_attribute(
-        "_journal_table.html", "journal_table_contents"
-    )
+    """Get the entries for a Journal page."""
     if page == 1:
         g.ledger.changed()
     journal_page = g.filtered.paginate_journal(
@@ -584,7 +582,7 @@ def get_journal_page(page: int, order: str) -> JournalPage:
     return JournalPage(
         page=page,
         total_pages=journal_page.total_pages,
-        journal=journal_table_contents(journal_page.entries),
+        entries=[serialise_journal_entry(e) for e in journal_page.entries],
     )
 
 
@@ -771,8 +769,41 @@ class AccountReportJournal(Struct, frozen=True):
     """Data for the journal account report."""
 
     charts: Sequence[ChartData]
-    journal: str
+    journal: Sequence[
+        tuple[object, SimpleCounterInventory, SimpleCounterInventory]
+    ]
+    total_pages: int
     type: Literal["journal"] = "journal"
+
+
+class AccountJournalPage(Struct, frozen=True):
+    """A page of the account journal (in reverse chronological order)."""
+
+    journal: Sequence[
+        tuple[object, SimpleCounterInventory, SimpleCounterInventory]
+    ]
+    total_pages: int
+
+
+def _account_journal_page(account: str, page: int) -> AccountJournalPage:
+    """Get a page of the account journal."""
+    entries = g.ledger.account_journal(
+        g.filtered,
+        account,
+        g.conversion,
+        with_children=g.ledger.fava_options.account_journal_include_children,
+    )
+    result = paginate(entries, page, 1000, "desc")
+    if result is None:
+        raise NotFoundError
+    rows, total_pages = result
+    return AccountJournalPage(
+        journal=[
+            (serialise_journal_entry(entry), change, balance)
+            for entry, change, balance in rows
+        ],
+        total_pages=total_pages,
+    )
 
 
 class AccountReportTree(Struct, frozen=True):
@@ -860,21 +891,18 @@ def get_account_report(
             budgets=budgets,
         )
 
-    journal_table_contents = get_template_attribute(
-        "_journal_table.html", "journal_table_contents"
-    )
-    entries = reversed(
-        g.ledger.account_journal(
-            g.filtered,
-            a,
-            g.conv,
-            with_children=g.ledger.fava_options.account_journal_include_children,
-        )
-    )
+    first_page = _account_journal_page(a, 1)
     return AccountReportJournal(
         charts,
-        journal=journal_table_contents(entries, show_change_and_balance=True),
+        journal=first_page.journal,
+        total_pages=first_page.total_pages,
     )
+
+
+@api_endpoint
+def get_account_journal_page(a: str, page: int) -> AccountJournalPage:
+    """Get a page of the account journal."""
+    return _account_journal_page(a, page)
 
 
 class Statistics(Struct, frozen=True):

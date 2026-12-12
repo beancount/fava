@@ -10,6 +10,7 @@ from beancount.core.data import Booking  # noqa: TC002 - needed for msgspec
 from msgspec import Struct
 
 from fava.core.inventory import _Amount  # noqa: TC001 - needed for msgspec
+from fava.core.inventory import _Cost  # noqa: TC001 - needed for msgspec
 
 
 class TaggedDecimal(Struct, frozen=True, tag="Decimal", tag_field="t"):
@@ -49,7 +50,7 @@ class EntryStruct(Struct, frozen=True, tag_field="t", kw_only=True):
     """msgspec Struct representations of entries."""
 
     date: dt.date
-    meta: dict[str, MetaValue]
+    meta: list[tuple[str, MetaValue]]
     # Only present when sending entries to the frontend.
     entry_hash: str = ""
 
@@ -118,7 +119,11 @@ class Posting(Struct, frozen=True, kw_only=True, omit_defaults=True):
     account: str
     amount: str = ""
     flag: str = ""
-    meta: dict[str, MetaValue] | None = None
+    meta: list[tuple[str, MetaValue]] | None = None
+    # Only set for booked postings, which are sent to display in the journal.
+    units: _Amount | None = None
+    cost: _Cost | None = None
+    price: _Amount | None = None
 
 
 class Transaction(EntryStruct):

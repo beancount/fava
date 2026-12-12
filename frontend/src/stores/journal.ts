@@ -1,3 +1,5 @@
+import { derived } from "svelte/store";
+
 import { local_storage_synced_store } from "../lib/store.ts";
 import { array, constants, string, tuple } from "../lib/validation.ts";
 import type { JournalSortColumn } from "../reports/journal/sort.ts";
@@ -22,8 +24,18 @@ export const journal_show = local_storage_synced_store(
   () => default_journal_show,
 );
 
-export type JournalSort = [JournalSortColumn, "asc" | "desc"];
-const default_journal_sort: JournalSort = ["date", "desc"];
+/** Whether the metadata of all entries is shown. */
+export const journal_show_metadata = derived(journal_show, ($show) =>
+  $show.includes("metadata"),
+);
+
+/** Whether the postings of all entries are shown. */
+export const journal_show_postings = derived(journal_show, ($show) =>
+  $show.includes("postings"),
+);
+
+export type JournalSort = readonly [JournalSortColumn, "asc" | "desc"];
+const default_journal_sort = ["date", "desc"] as const;
 
 /** The column and order that the journal should be sorted in. */
 export const journal_sort = local_storage_synced_store<JournalSort>(

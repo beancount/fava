@@ -1,7 +1,6 @@
-import { is_empty } from "../lib/objects.ts";
 import { ok } from "../lib/result.ts";
 import type { SafeValidator, Validator } from "../lib/validation.ts";
-import { date, record } from "../lib/validation.ts";
+import { array, date, string, tuple } from "../lib/validation.ts";
 import type { TaggedAmount, TaggedDate, TaggedDecimal } from "./tagged.ts";
 import { tagged_meta_value } from "./tagged.ts";
 
@@ -62,12 +61,12 @@ function meta_value_type(value: MetadataValue): MetadataType {
 }
 
 /**
- * Convert a metadata value to a string ready for an input field.
+ * Convert a metadata value to a string (null for a missing value).
  * @param value - the metadata value.
  */
-function meta_value_to_string(value: MetadataValue): string {
+function meta_value_to_string(value: MetadataValue): string | null {
   if (value === null) {
-    return "";
+    return null;
   }
   switch (typeof value) {
     case "boolean":
@@ -140,63 +139,86 @@ export function meta_value_types(s: string): MetadataType[] {
   );
 }
 
-/** Metadate of a entry or posting. */
-export class EntryMetadata {
-  #meta: Readonly<Record<string, MetadataValue>>;
+const items_validator = array(tuple(string, entry_meta_item));
 
-  constructor(meta?: Record<string, MetadataValue>) {
-    this.#meta = meta ?? {};
+/** A metadata key-value pair. */
+type MetadataItem = readonly [key: string, value: MetadataValue];
+
+/**
+ * Metadata of an entry or posting.
+ *
+ * Stored as key-value pairs (and sent as such in JSON) to keep the order.
+ */
+export class EntryMetadata {
+  #items: readonly MetadataItem[];
+
+  constructor(items?: readonly MetadataItem[]) {
+    this.#items = items ?? [];
   }
 
   /** Whether the metadata is empty. */
   is_empty(): boolean {
-    return is_empty(this.#meta);
+    return this.#items.length === 0;
   }
 
   /** Get the filename, falling back to an empty string if missing. */
   get filename(): string {
-    const value = this.#meta.filename;
+    const value = this.get("filename");
     return typeof value === "string" ? value : "";
   }
 
   /** Get the line number as a string, falling back to an empty string if missing. */
   get lineno(): string {
-    const value = this.#meta.lineno;
+    const value = this.get("lineno");
     return typeof value === "number" ? value.toString() : "";
   }
 
-  toJSON(): Record<string, MetadataValue> {
-    return this.#meta;
+  toJSON(): readonly MetadataItem[] {
+    return this.#items;
   }
 
   /** Delete a key from the metadata and return an updated copy. */
   delete(key: string): EntryMetadata {
-    const { [key]: _ignored, ...rest } = this.#meta;
-    return new EntryMetadata(rest);
+    return new EntryMetadata(this.#items.filter(([k]) => k !== key));
   }
 
-  /** All metadata entries (values as strings), filtering out hidden ones. */
-  entries(): [key: string, value: string, type: MetadataType][] {
-    return Object.entries(this.#meta)
+  /** Metadata entries (filtering hidden ones) with values as strings. */
+  entries_str(): [key: string, value: string | null][] {
+    return this.#items
+      .filter(
+        ([key]) =>
+          !key.startsWith("_") && key !== "filename" && key !== "lineno",
+      )
+      .map(([key, value]) => [key, meta_value_to_string(value)]);
+  }
+
+  /** Metadata entries (filtering hidden ones) with values as strings and their types. */
+  entries_with_type(): [key: string, value: string, type: MetadataType][] {
+    return this.#items
       .filter(
         ([key]) =>
           !key.startsWith("_") && key !== "filename" && key !== "lineno",
       )
       .map(([key, value]) => [
         key,
-        meta_value_to_string(value),
+        meta_value_to_string(value) ?? "",
         meta_value_type(value),
       ]);
   }
 
   /** Get the value for a key. */
   get(key: string): MetadataValue | undefined {
-    return this.#meta[key];
+    return this.#items.find(([k]) => k === key)?.[1];
   }
 
   /** Set the value for a key and return an updated copy. */
   set(key: string, value: MetadataValue): EntryMetadata {
-    return new EntryMetadata({ ...this.#meta, [key]: value });
+    const item = [key, value] as const;
+    return new EntryMetadata(
+      this.#items.some(([k]) => k === key)
+        ? this.#items.map((i) => (i[0] === key ? item : i))
+        : [...this.#items, item],
+    );
   }
 
   /**
@@ -218,20 +240,19 @@ export class EntryMetadata {
     return this.set("", "");
   }
 
-  /** Change a key and a return an updated copy. */
+  /**
+   * Change a key and a return an updated copy.
+   *
+   * An existing item with the new key is replaced.
+   */
   update_key(current_key: string, new_key: string): EntryMetadata {
     return new EntryMetadata(
-      Object.fromEntries(
-        Object.entries(this.#meta).map(([key, value]) => [
-          key === current_key ? new_key : key,
-          value,
-        ]),
-      ),
+      this.#items
+        .filter(([key]) => key === current_key || key !== new_key)
+        .map(([key, value]) => [key === current_key ? new_key : key, value]),
     );
   }
 
-  private static raw_validator = record(entry_meta_item);
-
   static validator: Validator<EntryMetadata> = (json) =>
-    EntryMetadata.raw_validator(json).map((meta) => new EntryMetadata(meta));
+    items_validator(json).map((items) => new EntryMetadata(items));
 }

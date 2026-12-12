@@ -1,0 +1,43 @@
+<!--
+  @component
+  A single entry in the journal, rendered by the component for its type.
+
+  Commodity, Event, and Price entries are not part of journals (the backend
+  does not send them).
+-->
+<script lang="ts">
+  import BalanceEntry from "./entries/BalanceEntry.svelte";
+  import CloseEntry from "./entries/CloseEntry.svelte";
+  import CustomEntry from "./entries/CustomEntry.svelte";
+  import DocumentEntry from "./entries/DocumentEntry.svelte";
+  import NoteEntry from "./entries/NoteEntry.svelte";
+  import OpenEntry from "./entries/OpenEntry.svelte";
+  import PadEntry from "./entries/PadEntry.svelte";
+  import QueryEntry from "./entries/QueryEntry.svelte";
+  import TransactionEntry from "./entries/TransactionEntry.svelte";
+  import type { JournalRow } from "./entry.ts";
+
+  let { row }: { row: JournalRow } = $props();
+
+  let { entry, change, balance } = $derived(row);
+</script>
+
+{#if entry.t === "Transaction"}
+  <TransactionEntry {entry} {change} {balance} />
+{:else if entry.t === "Balance"}
+  <BalanceEntry {entry} {balance} />
+{:else if entry.t === "Close"}
+  <CloseEntry {entry} {balance} />
+{:else if entry.t === "Custom"}
+  <CustomEntry {entry} {balance} />
+{:else if entry.t === "Document"}
+  <DocumentEntry {entry} {balance} />
+{:else if entry.t === "Note"}
+  <NoteEntry {entry} {balance} />
+{:else if entry.t === "Open"}
+  <OpenEntry {entry} {balance} />
+{:else if entry.t === "Pad"}
+  <PadEntry {entry} {balance} />
+{:else if entry.t === "Query"}
+  <QueryEntry {entry} {balance} />
+{/if}

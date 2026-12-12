@@ -42,6 +42,124 @@
       "type": "bar"
     }
   ],
-  "journal": "<li class='transaction  cleared'>\n        <p>\n        <span class='datecell' data-sort-value='4'><a href='#context-ENTRY_HASH'>2022-01-01</a></span>\n        <span class='flag'>*</span>\n        <span class='description'>\n            <strong class='payee'></strong>Buy\n            \n        </span>\n        <span class='indicators'><span></span><span></span></span>\n            <span class='change num'><span title='USD'>1 USD</span><br></span>\n          <span class='num'><span title='USD'>101 USD</span><br></span>\n        </p>\n        \n          <ul class='postings'>\n        <li>\n            <p>\n                <span class='datecell'></span>\n                <span class='flag'></span>\n                <span class='description'><a href='/off-by-one/account/Assets:Cash/?conversion=at_value&amp;interval=day'>Assets:Cash</a></span>\n                <span class='num'>-100 USD</span>\n                <span class='num'> </span>\n                <span class='num'></span>\n            </p>\n            \n        </li>\n        <li>\n            <p>\n                <span class='datecell'></span>\n                <span class='flag'></span>\n                <span class='description'><a href='/off-by-one/account/Assets:Commodity/?conversion=at_value&amp;interval=day'>Assets:Commodity</a></span>\n                <span class='num'>1 COM</span>\n                <span class='num'>100 USD, 2022-01-01</span>\n                <span class='num'></span>\n            </p>\n            \n        </li>\n        </ul>\n    </li><li class='transaction  cleared'>\n        <p>\n        <span class='datecell' data-sort-value='3'><a href='#context-ENTRY_HASH'>2022-01-01</a></span>\n        <span class='flag'>*</span>\n        <span class='description'>\n            <strong class='payee'></strong>Transfer\n            \n        </span>\n        <span class='indicators'><span></span><span></span></span>\n            <span class='change num'><span title='USD'>100 USD</span><br></span>\n          <span class='num'><span title='USD'>100 USD</span><br></span>\n        </p>\n        \n          <ul class='postings'>\n        <li>\n            <p>\n                <span class='datecell'></span>\n                <span class='flag'></span>\n                <span class='description'><a href='/off-by-one/account/Assets:Cash/?conversion=at_value&amp;interval=day'>Assets:Cash</a></span>\n                <span class='num'>100 USD</span>\n                <span class='num'> </span>\n                <span class='num'></span>\n            </p>\n            \n        </li>\n        <li>\n            <p>\n                <span class='datecell'></span>\n                <span class='flag'></span>\n                <span class='description'><a href='/off-by-one/account/Income:All/?conversion=at_value&amp;interval=day'>Income:All</a></span>\n                <span class='num'>-100 USD</span>\n                <span class='num'> </span>\n                <span class='num'></span>\n            </p>\n            \n        </li>\n        </ul>\n    </li><li class='open  '>\n        <p>\n        <span class='datecell' data-sort-value='1'><a href='#context-ENTRY_HASH'>2022-01-01</a></span>\n        <span class='flag'>Open</span>\n        <span class='description'>\n            <a href='/off-by-one/account/Assets:Cash/?conversion=at_value&amp;interval=day'>Assets:Cash</a>\n        </span>\n        <span class='indicators'></span>\n          <span class='num'></span>\n        </p>\n        \n    </li><li class='open  '>\n        <p>\n        <span class='datecell' data-sort-value='0'><a href='#context-ENTRY_HASH'>2022-01-01</a></span>\n        <span class='flag'>Open</span>\n        <span class='description'>\n            <a href='/off-by-one/account/Assets:Commodity/?conversion=at_value&amp;interval=day'>Assets:Commodity</a>\n        </span>\n        <span class='indicators'></span>\n          <span class='num'></span>\n        </p>\n        \n    </li>",
+  "journal": [
+    [
+      {
+        "date": "2022-01-01",
+        "entry_hash": "ENTRY_HASH",
+        "flag": "*",
+        "links": [],
+        "meta": [
+          ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+          ["lineno", 12],
+          ["__tolerances__", {}]
+        ],
+        "narration": "Buy",
+        "payee": "",
+        "postings": [
+          {
+            "account": "Assets:Cash",
+            "amount": "-100 USD",
+            "meta": [
+              ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+              ["lineno", 13]
+            ],
+            "units": { "currency": "USD", "number": "-100" }
+          },
+          {
+            "account": "Assets:Commodity",
+            "amount": "1 COM {100 USD, 2022-01-01}",
+            "cost": {
+              "currency": "USD",
+              "date": "2022-01-01",
+              "label": null,
+              "number": "100"
+            },
+            "meta": [
+              ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+              ["lineno", 14]
+            ],
+            "units": { "currency": "COM", "number": "1" }
+          }
+        ],
+        "t": "Transaction",
+        "tags": []
+      },
+      { "USD": "1" },
+      { "USD": "101" }
+    ],
+    [
+      {
+        "date": "2022-01-01",
+        "entry_hash": "ENTRY_HASH",
+        "flag": "*",
+        "links": [],
+        "meta": [
+          ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+          ["lineno", 8],
+          ["__tolerances__", {}]
+        ],
+        "narration": "Transfer",
+        "payee": "",
+        "postings": [
+          {
+            "account": "Assets:Cash",
+            "amount": "100 USD",
+            "meta": [
+              ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+              ["lineno", 9]
+            ],
+            "units": { "currency": "USD", "number": "100" }
+          },
+          {
+            "account": "Income:All",
+            "amount": "-100 USD",
+            "meta": [
+              ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+              ["lineno", 10]
+            ],
+            "units": { "currency": "USD", "number": "-100" }
+          }
+        ],
+        "t": "Transaction",
+        "tags": []
+      },
+      { "USD": "100" },
+      { "USD": "100" }
+    ],
+    [
+      {
+        "account": "Assets:Cash",
+        "booking": null,
+        "currencies": ["USD"],
+        "date": "2022-01-01",
+        "entry_hash": "ENTRY_HASH",
+        "meta": [
+          ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+          ["lineno", 5]
+        ],
+        "t": "Open"
+      },
+      {},
+      {}
+    ],
+    [
+      {
+        "account": "Assets:Commodity",
+        "booking": null,
+        "currencies": ["COM"],
+        "date": "2022-01-01",
+        "entry_hash": "ENTRY_HASH",
+        "meta": [
+          ["filename", "TEST_DATA_DIR/off-by-one.beancount"],
+          ["lineno", 4]
+        ],
+        "t": "Open"
+      },
+      {},
+      {}
+    ]
+  ],
+  "total_pages": 1,
   "type": "journal"
 }

@@ -44,6 +44,8 @@ export interface FormatterContext {
   num: (num: number, currency: string) => string;
   /** Render a percentage, e.g. a 0.8345 as "83.45%". */
   percentage: (num: number) => string;
+  /** Render a number as it was in the input file, obscured in incognito mode. */
+  raw: (num: string) => string;
 }
 
 /** Build the formatter context for the given configuration */
@@ -66,8 +68,9 @@ export function formatter_context(
     ? (n: number, c: string) => replace_numbers(num_raw(n, c))
     : num_raw;
   const amount = (n: number, c: string) => `${num(n, c)} ${c}`;
+  const raw = incognito ? replace_numbers : (n: string) => n;
 
-  return { amount, num, percentage };
+  return { amount, num, percentage, raw };
 }
 
 /** Format the date as a ISO-8601 date string. */

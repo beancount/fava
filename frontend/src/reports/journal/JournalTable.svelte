@@ -1,129 +1,94 @@
 <script lang="ts">
-  import { untrack } from "svelte";
+  import { getAbortSignal } from "svelte";
 
-  import { _ } from "../../i18n.ts";
-  import { get_el } from "../../lib/dom.ts";
   import { shallow_equal } from "../../lib/equals.ts";
   import { log_error } from "../../log.ts";
-  import { is_supported_datatransfer } from "../../modals/document-upload.ts";
   import { is_loading, loading_state } from "../../router.ts";
+  import type { SortOrder } from "../../sort/index.ts";
   import {
-    type JournalSort,
     journal_show,
+    journal_show_postings,
     journal_sort,
   } from "../../stores/journal.ts";
-  import { get_account_from_url } from "../accounts/index.ts";
-  import { handle_journal_click } from "./click_handler.ts";
+  import { journal_ondragenter } from "./dragenter.ts";
+  import { is_shown, type JournalRow } from "./entry.ts";
+  import JournalEntry from "./JournalEntry.svelte";
   import JournalFilters from "./JournalFilters.svelte";
   import JournalHeaders from "./JournalHeaders.svelte";
   import type { JournalSortColumn } from "./sort.ts";
   import { sort_journal } from "./sort.ts";
 
   interface Props {
-    all_pages?: Promise<DocumentFragment | null>[];
-    initial_sort: JournalSort;
-    journal: DocumentFragment;
-    show_change_and_balance: boolean;
+    /** The rows of the first page. */
+    rows: readonly JournalRow[];
+    /** The rows of all further pages (which are appended once loaded). */
+    more_rows?: Promise<readonly JournalRow[]> | null;
+    /** The date-wise order that the rows were fetched in. */
+    fetched_order: SortOrder;
+    /** The account of this journal, if this is an account journal. */
+    account?: string | null;
   }
 
   let {
-    all_pages = [],
-    initial_sort,
-    journal,
-    show_change_and_balance,
+    rows,
+    more_rows = null,
+    fetched_order,
+    account = null,
   }: Props = $props();
 
-  let ol: HTMLOListElement | undefined = $state();
+  let show = $derived(new Set($journal_show));
 
-  /** Set the data attributes for drag-and-drop on dragenter */
-  function ondragenter(event: DragEvent) {
-    const closest_element = get_el(event.target);
-    const description = closest_element?.closest(".description");
-    // Get the closest `<li>` to also find the first posting account in a transaction.
-    const li = description?.closest("li");
-    if (
-      description instanceof Element &&
-      li &&
-      is_supported_datatransfer(event.dataTransfer)
-    ) {
-      const account = [...li.querySelectorAll("a")]
-        .map((a) => new URL(a.href))
-        .map(get_account_from_url)
-        .find((res) => res.is_ok)?.value;
-      if (account != null) {
-        description.setAttribute("data-account-name", account);
-        description.classList.add("dragover");
-        event.preventDefault();
+  let all_rows = $derived(rows);
 
-        const date_link = description
-          .closest(".journal > li")
-          ?.querySelector(".datecell")
-          ?.querySelector("a");
-        if (date_link != null) {
-          const entry_date = date_link.textContent;
-          const hash = new URL(date_link.href).hash;
-          if (hash.startsWith("#context-")) {
-            const entry_hash = hash.slice(9);
-            description.setAttribute("data-entry-date", entry_date);
-            description.setAttribute("data-entry-hash", entry_hash);
+  $effect(() => {
+    if (more_rows != null) {
+      const signal = getAbortSignal();
+      loading_state
+        .run(async () => {
+          const rows = await more_rows;
+          if (!signal.aborted) {
+            all_rows = [...all_rows, ...rows];
           }
-        }
-      }
+        })
+        .catch(log_error);
     }
-  }
+  });
+
+  // Sort before filtering, so that toggling entry types does not re-sort.
+  let sorted_rows = $derived(sort_journal(all_rows, $journal_sort));
+  let shown_rows = $derived(
+    sorted_rows.filter((row) => is_shown(row.entry, show)),
+  );
+
+  /** Whether to show the rows in reverse (see `sort_journal`). */
+  let reversed = $derived(
+    $journal_sort[0] === "date" && $journal_sort[1] !== fetched_order,
+  );
 </script>
 
 <JournalFilters />
 <JournalHeaders
   disabled={$is_loading}
-  {show_change_and_balance}
+  show_change_and_balance={account != null}
   set_sort_column={(column: JournalSortColumn) => {
-    const sort: JournalSort = [
+    $journal_sort = [
       column,
       shallow_equal($journal_sort, [column, "asc"]) ? "desc" : "asc",
     ];
-    if (ol) {
-      sort_journal(ol, sort);
-      $journal_sort = sort;
-    }
   }}
 />
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<!-- svelte-ignore a11y_click_events_have_key_events -->
 <ol
-  class={["flex-table", "journal", ...$journal_show.map((s) => `show-${s}`)]}
-  bind:this={ol}
-  onclick={handle_journal_click}
-  {ondragenter}
-  {@attach (node: HTMLOListElement) => {
-    // Re-run on any change to the journal
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    journal;
-    untrack(() => {
-      const sort = $journal_sort;
-      node.innerHTML = "";
-      node.append(journal);
-      // If the data is already sorted by the fetched order, we do not need to sort again
-      // For the non-datewise sorts, only sort once for the initial page and once at the end.
-      const needs_sorting = !shallow_equal(sort, initial_sort);
-      if (needs_sorting) {
-        sort_journal(node, sort);
-      }
-      if (all_pages.length > 0) {
-        loading_state
-          .run(async () => {
-            for (const page of all_pages) {
-              const fragment = await page;
-              if (fragment) {
-                node.append(fragment);
-              }
-            }
-            if (needs_sorting) {
-              sort_journal(node, sort);
-            }
-          })
-          .catch(log_error);
-      }
-    });
+  ondragenter={(event) => {
+    journal_ondragenter(event, account, all_rows);
   }}
-></ol>
+  class={[
+    "flex-table",
+    "journal",
+    $journal_show_postings && "show-postings",
+    reversed && "reversed",
+  ]}
+>
+  {#each shown_rows as row (row)}
+    <JournalEntry {row} />
+  {/each}
+</ol>
