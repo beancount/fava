@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 from dataclasses import dataclass
 from dataclasses import field
 from typing import TYPE_CHECKING
@@ -10,6 +11,7 @@ from fava.beans.abc import Balance
 from fava.beans.abc import Close
 from fava.beans.flags import FLAG_UNREALIZED
 from fava.beans.funcs import hash_entry
+from fava.beans.helpers import slice_entry_dates
 from fava.core.conversion import UNITS
 from fava.core.group_entries import group_entries_by_account
 from fava.core.group_entries import TransactionPosting
@@ -18,7 +20,6 @@ from fava.core.tree import Tree
 from fava.util.date import local_today
 
 if TYPE_CHECKING:  # pragma: no cover
-    import datetime as dt
     from collections.abc import Sequence
     from typing import Literal
 
@@ -67,13 +68,16 @@ def uptodate_status(
     return None
 
 
-def balance_string(tree_node: TreeNode) -> str:
-    """Balance directive for the given account for today."""
+def balance_string(tree_node: TreeNode, date: dt.date) -> str:
+    """Balance directive for the given account on the given date.
+
+    The tree node should only contain the postings before this date, since
+    a balance directive checks the balance at the start of its date.
+    """
     account = tree_node.name
-    today = str(local_today())
     res = ""
     for currency, number in UNITS.apply(tree_node.balance).items():
-        res += f"{today} balance {account:<28} {number:>15} {currency}\n"
+        res += f"{date} balance {account:<28} {number:>15} {currency}\n"
     return res
 
 
@@ -134,7 +138,10 @@ class AccountDict(FavaModule, dict[str, AccountData]):
     def load_file(self) -> None:  # noqa: D102
         self.clear()
         entries_by_account = group_entries_by_account(self.ledger.all_entries)
-        tree = Tree(self.ledger.all_entries)
+        today = local_today()
+        tree = Tree(
+            slice_entry_dates(self.ledger.all_entries, dt.date.min, today)
+        )
         for open_entry in self.ledger.all_entries_by_type.Open:
             meta = open_entry.meta
             account_data = self.setdefault(open_entry.account)
@@ -152,7 +159,7 @@ class AccountDict(FavaModule, dict[str, AccountData]):
                 account_data.uptodate_status = uptodate_status(txn_postings)
                 if account_data.uptodate_status != "green":
                     account_data.balance_string = balance_string(
-                        tree.get(open_entry.account),
+                        tree.get(open_entry.account), today
                     )
         for close in self.ledger.all_entries_by_type.Close:
             self.setdefault(close.account).close_date = close.date
