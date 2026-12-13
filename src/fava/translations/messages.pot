@@ -236,7 +236,7 @@ msgstr ""
 msgid "Balances after entry"
 msgstr ""
 
-#: frontend/src/modals/EntryContextLocation.svelte:14
+#: frontend/src/modals/EntryContextLocation.svelte:15
 msgid "Location"
 msgstr ""
 
@@ -250,7 +250,7 @@ msgstr ""
 msgid "Download currently filtered entries as a Beancount file"
 msgstr ""
 
-#: frontend/src/reports/errors/Errors.svelte:24
+#: frontend/src/reports/errors/Errors.svelte:25
 #: frontend/src/reports/route.ts:127
 msgid "Error"
 msgstr ""
@@ -266,7 +266,7 @@ msgstr ""
 
 #: frontend/src/reports/accounts/AccountReport.svelte:62
 #: frontend/src/reports/accounts/AccountReport.svelte:65
-#: src/fava/json_api.py:800
+#: src/fava/json_api.py:915
 msgid "Changes"
 msgstr ""
 
@@ -305,7 +305,7 @@ msgid "Documents"
 msgstr ""
 
 #: frontend/src/reports/editor/EditorMenu.svelte:40
-#: frontend/src/reports/errors/Errors.svelte:22
+#: frontend/src/reports/errors/Errors.svelte:23
 msgid "File"
 msgstr ""
 
@@ -340,17 +340,17 @@ msgstr ""
 msgid "Editor"
 msgstr ""
 
-#: frontend/src/reports/errors/Errors.svelte:23
+#: frontend/src/reports/errors/Errors.svelte:24
 #: frontend/src/reports/import/ExtractEntry.svelte:41
 msgid "Line"
 msgstr ""
 
-#: frontend/src/reports/errors/Errors.svelte:49
+#: frontend/src/reports/errors/Errors.svelte:47
 #, python-format
 msgid "Show source %(file)s:%(lineno)s"
 msgstr ""
 
-#: frontend/src/reports/errors/Errors.svelte:78
+#: frontend/src/reports/errors/Errors.svelte:82
 msgid "No errors."
 msgstr ""
 
@@ -655,8 +655,8 @@ msgstr ""
 msgid "Filter by tag, payee, …"
 msgstr ""
 
-#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:696
-#: src/fava/json_api.py:717
+#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:811
+#: src/fava/json_api.py:832
 msgid "Net Profit"
 msgstr ""
 
@@ -718,19 +718,19 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: src/fava/internal_api.py:176
+#: src/fava/internal_api.py:178
 msgid "Account Balance"
 msgstr ""
 
-#: src/fava/internal_api.py:228
+#: src/fava/internal_api.py:230
 msgid "Net Worth"
 msgstr ""
 
-#: src/fava/json_api.py:703
+#: src/fava/json_api.py:818
 msgid "Income"
 msgstr ""
 
-#: src/fava/json_api.py:710
+#: src/fava/json_api.py:825
 msgid "Expenses"
 msgstr ""
 
