@@ -2,6 +2,10 @@
 msgid "File change detected. Click to reload."
 msgstr ""
 
+#: frontend/src/charts/ChartLegend.svelte:56
+msgid "All"
+msgstr ""
+
 #: frontend/src/charts/ChartSwitcher.svelte:42
 msgid "Previous"
 msgstr ""
