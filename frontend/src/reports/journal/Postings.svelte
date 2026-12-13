@@ -63,7 +63,12 @@
 
       p {
         /* In place of the (empty) date column. */
-        border-left: 6rem solid var(--entry-background, transparent);
+        &::before {
+          flex-shrink: 0;
+          width: 6rem;
+          content: "";
+          background-color: var(--entry-background, transparent);
+        }
 
         .description {
           white-space: normal;
@@ -79,7 +84,9 @@
     @media (width <= 767px) {
       .journal .postings {
         p {
-          border-left: none;
+          &::before {
+            display: none;
+          }
 
           .description {
             flex-grow: 1;
