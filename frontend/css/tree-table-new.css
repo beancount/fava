@@ -1,0 +1,48 @@
+/* Collapsible trees
+ *
+ * Styles for the account trees (balance sheet, income statement, etc.). Some of
+ * the shared styles are in `journal-table.css`.
+ */
+
+.flex-table.tree {
+  p {
+    position: relative;
+
+    & > span {
+      border-top: 1px solid var(--table-border);
+
+      &:first-child {
+        border-left: 1px solid var(--table-border);
+      }
+
+      &:last-child {
+        border-right: 1px solid var(--table-border);
+      }
+    }
+
+    & .num {
+      /** Space for about 14 characters, so a number like 1234512345.123 fits. */
+      width: 9em;
+    }
+
+    & .other {
+      /** Space for about 18 (four more) characters, so an amount like 1234512345.123 USD fits. */
+      width: 12em;
+    }
+  }
+
+  /* The very last row needs a bottom border. */
+  li:last-child:not(:has(> ol), li:not(:last-child) *) > p > span {
+    border-bottom: 1px solid var(--table-border);
+  }
+
+  /* Children are indented, so continue the top border of the first one to the left. */
+  li:has(> ol) > p > span:first-child::after {
+    position: absolute;
+    top: 100%;
+    left: var(--account-indent, 0em);
+    width: 1em;
+    content: "";
+    border-top: 1px solid var(--table-border);
+  }
+}

@@ -18,6 +18,7 @@ import "../css/fonts.css";
 import "../css/journal-table.css";
 import "../css/notifications.css";
 import "../css/tree-table.css";
+import "../css/tree-table-new.css";
 
 import { get as store_get } from "svelte/store";
 

@@ -55,7 +55,7 @@
   );
 </script>
 
-<ol class="flex-table tree-table-new">
+<ol class="flex-table tree">
   <li class="head">
     <p>
       <AccountCellHeader {account} />
