@@ -50,14 +50,14 @@
   :global {
     .journal .transaction {
       .payee {
-        font-weight: bold;
+        font-weight: 500;
         color: inherit;
       }
 
       .separator::before {
         padding: 2px;
         margin: 0 3px;
-        font-weight: bold;
+        font-weight: 500;
         color: var(--text-color-lighter);
         content: "•";
       }
