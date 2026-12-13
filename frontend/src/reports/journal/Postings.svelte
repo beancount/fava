@@ -76,7 +76,6 @@
 
         .num {
           overflow: auto;
-          line-height: 1rem;
         }
       }
     }
