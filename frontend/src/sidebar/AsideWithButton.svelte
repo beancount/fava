@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { current_url } from "../reports/report-url.ts";
   import AsideContents from "./AsideContents.svelte";
 
   /** Whether the sidebar is currently shown. */
@@ -6,6 +7,11 @@
   const toggle = () => {
     active = !active;
   };
+
+  current_url.url.subscribe(() => {
+    // Close the sidebar after navigation.
+    active = false;
+  });
 </script>
 
 {#if active}
