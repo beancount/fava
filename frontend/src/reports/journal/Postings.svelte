@@ -6,13 +6,11 @@
   import type { Transaction } from "../../entries/index.ts";
   import { url_for_account } from "../../helpers.ts";
   import { ctx } from "../../stores/format.ts";
-  import { currency_name } from "../../stores/index.ts";
   import { flag_to_type } from "./entry.ts";
   import Metadata from "./Metadata.svelte";
 
   interface Props {
     entry: Transaction;
-    /** Whether to show the metadata of the postings. */
     show_metadata: boolean;
   }
 
@@ -27,19 +25,22 @@
         <span class="description">
           <a href={$url_for_account(account)}>{account}</a>
         </span>
-        <!-- These are shown with the same precision as in the input file. -->
-        <span class="num">
-          {#if units}
-            {$ctx.raw(units.number)} {units.currency}
-          {/if}
-        </span>
-        <span class="num">
-          {#if cost}
-            {cost.str($ctx, true)}
-          {/if}
-        </span>
+        {#if units}
+          <span class="num" title={units.str($ctx, true)}>
+            {units.str($ctx)}
+          </span>
+        {:else}
+          <span class="num"></span>
+        {/if}
+        {#if cost}
+          <span class="num" title={cost.str($ctx, true)}>
+            {cost.str($ctx)}
+          </span>
+        {:else}
+          <span class="num"></span>
+        {/if}
         {#if price}
-          <span class="num" title={$currency_name(price.currency)}>
+          <span class="num" title={price.str($ctx, true)}>
             {price.str($ctx)}
           </span>
         {:else}

@@ -17,9 +17,14 @@ export class Amount {
     return Number(this.number);
   }
 
-  /** Render to a string (formatted with the precision of the currency). */
-  str($ctx: FormatterContext): string {
-    return $ctx.amount(this.num, this.currency);
+  /**
+   * Render to a string like `10.00 USD`.
+   * @param raw - Show the number as is instead of formatting with the precision of the currency.
+   */
+  str($ctx: FormatterContext, raw = false): string {
+    return raw
+      ? `${$ctx.raw(this.number)} ${this.currency}`
+      : $ctx.amount(this.num, this.currency);
   }
 
   toString(): string {

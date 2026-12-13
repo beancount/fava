@@ -111,7 +111,13 @@ test("journal: render entries", async (t) => {
     [...(posting?.querySelectorAll(".num") ?? [])].map((s) =>
       s.textContent.trim().replace(/\s+/g, " "),
     ),
-    ["1 COM", "100 USD, 2022-01-01", ""],
+    ["1.00 COM", "100.00 USD, 2022-01-01", ""],
+  );
+  deepEqual(
+    [...(posting?.querySelectorAll(".num") ?? [])].map((s) =>
+      s.getAttribute("title"),
+    ),
+    ["1 COM", "100 USD, 2022-01-01", null],
   );
 
   // Reversing the (fetched) date order is done with CSS.

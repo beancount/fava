@@ -193,6 +193,11 @@ test("create amounts, cost, and positions from JSON data", () => {
 
   const ctx = formatter_context(false, null, {});
   equal(amt.str(ctx), "10.00 EUR");
+  equal(amt.str(ctx, true), "10 EUR");
+  equal(
+    new Amount("1.5", "USD").str(formatter_context(true, null, {}), true),
+    "X.X USD",
+  );
   equal(cost.str(ctx), '10.00 EUR, 2012-12-12, "a label"');
   equal(cost.str(ctx, true), '10 EUR, 2012-12-12, "a label"');
   equal(
