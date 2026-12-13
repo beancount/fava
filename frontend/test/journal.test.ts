@@ -14,9 +14,15 @@ import {
   Posting,
   Transaction,
 } from "../src/entries/index.ts";
-import type { JournalRow } from "../src/reports/journal/entry.ts";
+import { FiscalYearEnd } from "../src/lib/interval.ts";
+import type { Inventory, JournalRow } from "../src/reports/journal/entry.ts";
 import { is_shown } from "../src/reports/journal/entry.ts";
 import { filter_url } from "../src/reports/journal/filter.ts";
+import {
+  group_journal,
+  type JournalGroup,
+  JournalHeading,
+} from "../src/reports/journal/group.ts";
 import JournalTable from "../src/reports/journal/JournalTable.svelte";
 import { current_url } from "../src/reports/report-url.ts";
 import { journal_show, journal_sort } from "../src/stores/journal.ts";
@@ -26,8 +32,8 @@ import { initialise_ledger_data, load_json_snapshot } from "./helpers.ts";
 test.before(initialise_ledger_data);
 
 /** A note (with the hash as comment). */
-const note = (hash: string, account = "Assets:Cash") =>
-  new Note(new EntryMetadata(), "2022-01-01", hash, account, hash, null, null);
+const note = (hash: string, account = "Assets:Cash", date = "2022-01-01") =>
+  new Note(new EntryMetadata(), date, hash, account, hash, null, null);
 
 /** Mount the journal with the given entry types shown (all reset after the test). */
 function mount_journal(
@@ -316,4 +322,57 @@ test("journal: rows of further pages are appended", async (t) => {
   await new Promise((resolve) => setTimeout(resolve, 0));
   flushSync();
   deepEqual(descriptions(), ["one", "two", "three"]);
+});
+
+test("journal: group rows by interval", () => {
+  const rows = ["2022-01-30", "2022-01-31", "2022-02-01"].map((date) => ({
+    entry: note(date, "Assets:Cash", date),
+  }));
+  const [a, b, c] = rows;
+  const fye = FiscalYearEnd.default;
+  const group = (label: string, rows: unknown[]) => ({
+    heading: { entry: new JournalHeading(label) },
+    rows,
+  });
+  deepEqual(group_journal(rows, "month", fye, "asc"), [
+    group("2022-01", [a, b]),
+    group("2022-02", [c]),
+  ]);
+  deepEqual(group_journal(rows, "year", fye, "asc"), [
+    group("2022", [a, b, c]),
+  ]);
+  deepEqual(
+    group_journal(rows, "fiscal_year", new FiscalYearEnd(1, 31), "asc"),
+    [group("FY2022", [a, b]), group("FY2023", [c])],
+  );
+  deepEqual(group_journal([], "day", fye, "asc"), []);
+});
+
+test("journal: sum changes and take latest balance per group", () => {
+  const row = (date: string, change: Inventory, balance: Inventory) => ({
+    entry: note(date, "Assets:Cash", date),
+    change,
+    balance,
+  });
+  const rows = [
+    row("2022-01-30", { EUR: 1, USD: 2 }, { EUR: 1, USD: 2 }),
+    row("2022-01-31", {}, { EUR: 1, USD: 2 }),
+    row("2022-01-31", { EUR: 3 }, { EUR: 4, USD: 2 }),
+    row("2022-02-01", { EUR: -4 }, { EUR: 0, USD: 2 }),
+  ];
+  const fye = FiscalYearEnd.default;
+  const totals = (groups: JournalGroup[]) =>
+    groups.map(({ heading: { entry, change, balance } }) => [
+      entry.label,
+      change,
+      balance,
+    ]);
+  deepEqual(totals(group_journal(rows, "month", fye, "asc")), [
+    ["2022-01", { EUR: 4, USD: 2 }, { EUR: 4, USD: 2 }],
+    ["2022-02", { EUR: -4 }, { EUR: 0, USD: 2 }],
+  ]);
+  deepEqual(totals(group_journal(rows.toReversed(), "month", fye, "desc")), [
+    ["2022-02", { EUR: -4 }, { EUR: 0, USD: 2 }],
+    ["2022-01", { EUR: 4, USD: 2 }, { EUR: 4, USD: 2 }],
+  ]);
 });

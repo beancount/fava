@@ -1,13 +1,22 @@
 <script lang="ts">
   import { getAbortSignal } from "svelte";
+  import { SvelteSet } from "svelte/reactivity";
 
   import { shallow_equal } from "../../lib/equals.ts";
+  import { toggle } from "../../lib/set.ts";
   import { log_error } from "../../log.ts";
   import { is_loading, loading_state } from "../../router.ts";
   import type { SortOrder } from "../../sort/index.ts";
-  import { journal_show_set, journal_sort } from "../../stores/journal.ts";
+  import { fiscal_year_end } from "../../stores/fava_options.ts";
+  import {
+    journal_show_grouped,
+    journal_show_set,
+    journal_sort,
+  } from "../../stores/journal.ts";
+  import { get_report_url } from "../report-url.ts";
   import { journal_ondragenter } from "./dragenter.ts";
   import { is_shown, type JournalRow } from "./entry.ts";
+  import { group_journal, set_collapsed_journal_groups } from "./group.ts";
   import JournalEntry from "./JournalEntry.svelte";
   import JournalFilters from "./JournalFilters.svelte";
   import JournalHeaders from "./JournalHeaders.svelte";
@@ -32,6 +41,15 @@
     account = null,
   }: Props = $props();
 
+  const collapsed = new SvelteSet<string>();
+  set_collapsed_journal_groups({
+    collapsed,
+    toggle: (label) => {
+      toggle(collapsed, label);
+    },
+  });
+
+  const { interval } = get_report_url();
   let all_rows = $derived(rows);
 
   $effect(() => {
@@ -58,6 +76,23 @@
   let reversed = $derived(
     $journal_sort[0] === "date" && $journal_sort[1] !== fetched_order,
   );
+
+  let groups = $derived(
+    $journal_sort[0] === "date" && $journal_show_grouped
+      ? group_journal(shown_rows, $interval, $fiscal_year_end, fetched_order)
+      : null,
+  );
+
+  let items = $derived(
+    groups != null
+      ? groups.flatMap(({ heading, rows }) => {
+          if (collapsed.has(heading.entry.label)) {
+            return [heading];
+          }
+          return reversed ? [...rows, heading] : [heading, ...rows];
+        })
+      : shown_rows,
+  );
 </script>
 
 <JournalFilters />
@@ -77,7 +112,7 @@
   }}
   class={["flex-table", "journal", reversed && "reversed"]}
 >
-  {#each shown_rows as row (row)}
-    <JournalEntry {...row} />
+  {#each items as item (item)}
+    <JournalEntry {...item} />
   {/each}
 </ol>

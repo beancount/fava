@@ -1,4 +1,5 @@
 <script lang="ts" module>
+  import IntervalSelect from "../../components/IntervalSelect.svelte";
   import { _, format } from "../../i18n.ts";
   import type { KeySpec } from "../../keyboard-shortcuts.ts";
   import { keyboard_shortcut } from "../../keyboard-shortcuts.ts";
@@ -42,6 +43,7 @@
     ["budget", "B", _("Budget entries"), "s B", "custom"],
     ["metadata", _("Metadata"), _("Toggle metadata"), "m"],
     ["postings", _("Postings"), _("Toggle postings"), "p"],
+    ["group", _("Group"), _("Group by interval"), "i"],
   ];
 </script>
 
@@ -83,6 +85,7 @@
       {button_text}
     </button>
   {/each}
+  <IntervalSelect />
 </form>
 
 <style>

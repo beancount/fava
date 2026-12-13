@@ -30,6 +30,9 @@
 }
 
 .journal {
+  /* The three number columns (units, cost, price) get about half of the width. */
+  --journal-num-column-width: min(calc(15%), 20rem);
+
   /* display flex seems to improve performance in Firefox. */
   display: flex;
   flex-direction: column;
@@ -47,9 +50,8 @@
   p {
     border-bottom: thin solid var(--table-border);
 
-    /* The three number columns (units, cost, price) get about half of the width. */
     & > .num {
-      width: min(calc(15%), 20rem);
+      width: var(--journal-num-column-width);
       border-left: 1px solid var(--table-border);
 
       &.change {
@@ -101,6 +103,8 @@
 
 @media (width <= 767px) {
   .journal {
+    --journal-num-column-width: min(calc((100% - 11rem) / 3), 10rem);
+
     /* show a colored top border for all entries */
     > li {
       border-top: 1px solid var(--entry-background);
@@ -114,10 +118,6 @@
       flex: inherit;
       order: 1; /* push to second row */
       width: 100%;
-    }
-
-    p > .num {
-      width: min(calc((100% - 11rem) / 3), 10rem);
     }
   }
 }
