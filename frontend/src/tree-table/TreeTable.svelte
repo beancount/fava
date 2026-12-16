@@ -1,6 +1,7 @@
 <script lang="ts">
   import { writable } from "svelte/store";
 
+  import type { AccountBudget } from "../api/validators.ts";
   import type { AccountTreeNode } from "../charts/hierarchy.ts";
   import { _ } from "../i18n.ts";
   import { invert_account } from "../stores/accounts.ts";
@@ -15,16 +16,18 @@
     tree: AccountTreeNode;
     /** The end date (for closed accounts). */
     end: Date | null;
+    /** Budgets for the current reporting period, when available. */
+    budgets?: Record<string, AccountBudget> | null;
   }
 
-  let { tree, end }: Props = $props();
+  let { tree, end, budgets = null }: Props = $props();
   let account = $derived(tree.account);
 
   const not_shown = writable(new Set<string>());
   setTreeTableNotShownContext(not_shown);
 
   $effect(() => {
-    $not_shown = $get_not_shown(tree, end);
+    $not_shown = $get_not_shown(tree, end, budgets);
   });
 </script>
 
@@ -39,7 +42,11 @@
     </p>
   </li>
   {#each account === "" ? tree.children : [tree] as node (node.account)}
-    <TreeTableNode {node} invert={$invert_account(node.account) ? -1 : 1} />
+    <TreeTableNode
+      {node}
+      {budgets}
+      invert={$invert_account(node.account) ? -1 : 1}
+    />
   {/each}
 </ol>
 

@@ -30,6 +30,7 @@ import {
   context_validator,
   error_validator,
   importable_files_validator,
+  income_statement_validator,
   ledgerDataValidator,
   options_validator,
   type SourceFile,
@@ -300,7 +301,7 @@ export const get_imports = define_paramless_endpoint(
 );
 export const get_income_statement = define_endpoint(
   "income_statement",
-  tree_report_validator,
+  income_statement_validator,
   filters_conversion_interval,
 );
 export const get_journal_page = define_endpoint(
