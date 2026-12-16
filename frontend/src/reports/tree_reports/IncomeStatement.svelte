@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ChartSwitcher from "../../charts/ChartSwitcher.svelte";
   import type { AccountBudget } from "../../api/validators.ts";
+  import ChartSwitcher from "../../charts/ChartSwitcher.svelte";
   import TreeTable from "../../tree-table/TreeTable.svelte";
   import type { TreeReportProps } from "./index.ts";
 

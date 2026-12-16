@@ -15,8 +15,8 @@ budgets and related information.
 Budget intervals include `daily`, `weekly`, `monthly`, `quarterly`, and
 `yearly`. With a fiscal year end configured, `fiscal_year` is available, and
 `fiscal_quarter` is available for fiscal years with defined quarters. A budget
-is valid until another directive replaces it for that account and currency.
-Fava prorates each budget by day and sums it over the report's date range.
+is valid until another directive replaces it for that account and currency. Fava
+prorates each budget by day and sums it over the report's date range.
 
 This makes the budgets very flexible, allowing for a monthly budget, being taken
 over by a weekly budget, and so on.
@@ -27,9 +27,9 @@ Statement report. The Income Statement tables show account budgets for the
 selected time filter, or for the activity dates in the report without a time
 filter. The budget follows the account balance shown in the row, including child
 budgets when the row shows a rolled-up balance. A variance compares amounts in
-the same currency. Positive variance means spending below budget or income
-above budget.
+the same currency. Positive variance means spending below budget or income above
+budget.
 
-In an account report, the `Changes` chart visualizes the data. The `Changes`
-and `Balances` tables show budgets for each interval and cumulative budgets,
+In an account report, the `Changes` chart visualizes the data. The `Changes` and
+`Balances` tables show budgets for each interval and cumulative budgets,
 respectively.
