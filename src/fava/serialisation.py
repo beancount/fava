@@ -138,7 +138,9 @@ def _(o: abc.Balance) -> Balance:
         meta=_serialise_meta(o.meta),
         account=o.account,
         amount=_Amount.from_amount(o.amount),
-        diff_amount=_Amount.from_amount(o.diff_amount),
+        diff_amount=_Amount.from_amount(o.diff_amount)
+        if hasattr(o, "diff_amount")
+        else None,
         tolerance=o.tolerance,
     )
 

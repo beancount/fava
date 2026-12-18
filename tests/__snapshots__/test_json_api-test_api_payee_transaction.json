@@ -5,8 +5,7 @@
   "links": [],
   "meta": [
     ["filename", "TEST_DATA_DIR/long-example.beancount"],
-    ["lineno", 729],
-    ["__tolerances__", { "USD": "0.005" }]
+    ["lineno", 729]
   ],
   "narration": "",
   "payee": "EDISON POWER",
