@@ -164,10 +164,17 @@ export const source_validator = object<SourceFile>({
   source: string,
 });
 
-export const tree_report_validator = object({
+const tree_report_fields = {
   charts: charts_validator,
   trees: array(account_hierarchy_validator),
   date_range: optional(date_range),
+};
+
+export const tree_report_validator = object(tree_report_fields);
+
+export const income_statement_validator = object({
+  ...tree_report_fields,
+  budgets: optional(record(account_budget)),
 });
 
 /** An entry in the account journal, with the change and balance of the account. */
