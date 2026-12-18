@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import sys
 import time
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
@@ -49,6 +50,18 @@ def test_watcher_for_path(tmp_path: Path) -> None:
     assert isinstance(
         choose_watcher_for_path(ledger, force_polling=True), Watcher
     )
+
+
+@pytest.mark.parametrize(
+    "platform", ["freebsd14", "openbsd7", "netbsd10", "dragonfly6"]
+)
+def test_watcher_for_path_on_bsd(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, platform: str
+) -> None:
+    ledger = tmp_path / "ledger.beancount"
+    ledger.touch()
+    monkeypatch.setattr(sys, "platform", platform)
+    assert isinstance(choose_watcher_for_path(ledger), Watcher)
 
 
 def test_watcher_for_path_with_symlinked_parent(tmp_path: Path) -> None:
