@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _, format } from "../../i18n.ts";
   import type { SourceNode } from "../../lib/sources.ts";
   import Sources from "./Sources.svelte";
   import { expanded_directories, toggle_directory } from "./stores.ts";
@@ -52,11 +53,22 @@ Ctrl-/Cmd-/Meta-Click to expand/collapse all directories."
   {:else}
     <p>
       {#if is_directory}
-        <button type="button" class="unset toggle" onclick={action}>
+        <button
+          type="button"
+          class="unset toggle"
+          aria-label={format(_("Toggle %(name)s"), { name: node.name })}
+          aria-expanded={is_expanded}
+          onclick={action}
+        >
           {is_expanded ? "▾" : "▸"}
         </button>
       {/if}
-      <button type="button" class="unset leaf" onclick={action}>
+      <button
+        type="button"
+        class="unset leaf"
+        aria-expanded={is_directory ? is_expanded : undefined}
+        onclick={action}
+      >
         {node.name}
       </button>
     </p>

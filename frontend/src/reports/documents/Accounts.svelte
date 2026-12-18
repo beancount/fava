@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _, format } from "../../i18n.ts";
   import { leaf } from "../../lib/account.ts";
   import type { TreeNode } from "../../lib/tree.ts";
   import { toggle_account, toggled_accounts } from "../../stores/accounts.ts";
@@ -62,6 +63,8 @@
       <button
         type="button"
         class="unset toggle"
+        aria-label={format(_("Toggle %(name)s"), { name: account })}
+        aria-expanded={!is_toggled}
         onclick={(event) => {
           toggle_account(account, event);
           event.stopPropagation();

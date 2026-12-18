@@ -51,7 +51,7 @@
   }
 
   span::after {
-    content: "▾";
+    content: "▾" / "";
   }
 
   ul {

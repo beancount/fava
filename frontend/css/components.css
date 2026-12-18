@@ -22,7 +22,7 @@ details summary {
   display: flex;
   gap: 0.5em;
   align-items: center;
-  padding: 0.25em 0.5em 0.25em 30px;
+  padding: 0.25em 0.5em 0.25em 2em;
   cursor: pointer;
   background-color: var(--summary-background);
 }
@@ -30,13 +30,10 @@ details summary {
 details summary::before {
   position: absolute;
   top: 50%;
-  left: 10px;
-  margin-right: 0.5em;
-  content: "";
-  border-top: 9px solid var(--treetable-expander);
-  border-right: 6px solid transparent;
-  border-left: 6px solid transparent;
-  transform: translateY(-50%) rotate(270deg);
+  left: 0.75em;
+  color: var(--treetable-expander);
+  content: "▸" / "";
+  transform: translateY(-50%);
 }
 
 details summary::-webkit-details-marker {
@@ -48,7 +45,7 @@ details.error summary {
 }
 
 details[open] summary::before {
-  transform: translateY(-50%) rotate(0deg);
+  content: "▾" / "";
 }
 
 details summary pre {

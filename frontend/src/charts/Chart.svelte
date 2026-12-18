@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
 
+  import { _ } from "../i18n.ts";
   import { get_report_url } from "../reports/report-url.ts";
   import { router } from "../router.ts";
   import {
@@ -73,11 +74,13 @@
   <button
     type="button"
     class="show-charts"
+    aria-label={_("Toggle charts")}
+    aria-expanded={$show_charts}
     onclick={() => {
       router.set_search_param("charts", $show_charts ? "false" : "");
     }}
   >
-    {$show_charts ? "▼" : "◀"}
+    {$show_charts ? "▾" : "◂"}
   </button>
 </div>
 <div

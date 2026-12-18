@@ -2,6 +2,10 @@
 msgid "File change detected. Click to reload."
 msgstr ""
 
+#: frontend/src/charts/Chart.svelte:77
+msgid "Toggle charts"
+msgstr ""
+
 #: frontend/src/charts/ChartLegend.svelte:56
 msgid "All"
 msgstr ""
@@ -288,6 +292,13 @@ msgstr ""
 #: frontend/src/reports/commodities/index.ts:32
 #: frontend/src/sidebar/AsideContents.svelte:49
 msgid "Commodities"
+msgstr ""
+
+#: frontend/src/reports/documents/Accounts.svelte:66
+#: frontend/src/reports/editor/Sources.svelte:59
+#: frontend/src/tree-table/AccountCell.svelte:29
+#, python-format
+msgid "Toggle %(name)s"
 msgstr ""
 
 #: frontend/src/reports/documents/Documents.svelte:75

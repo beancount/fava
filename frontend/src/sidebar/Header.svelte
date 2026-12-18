@@ -15,7 +15,7 @@
 <header>
   <HeaderIcon />
   <h1>
-    {$ledger_title}{#if has_dropdown}&nbsp;▾{/if}<PageTitle />
+    <span class:dropdown={has_dropdown}>{$ledger_title}</span><PageTitle />
     {#if has_dropdown}
       <div class="beancount-files">
         <ul>
@@ -78,6 +78,10 @@
     display: block;
     padding: 8px 12px 8px 28px;
     cursor: pointer;
+  }
+
+  .dropdown::after {
+    content: "\00a0▾" / "";
   }
 
   h1:hover .beancount-files {
