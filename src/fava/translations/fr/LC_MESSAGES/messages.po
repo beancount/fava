@@ -12,46 +12,65 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 2026.12.dev0\n"
 
-#: frontend/src/app.ts:80
+#: frontend/src/app.ts:79
 msgid "File change detected. Click to reload."
 msgstr "Changement de fichier détecté. Cliquez pour recharger."
 
-#: frontend/src/charts/ChartSwitcher.svelte:35
+#: frontend/src/charts/Chart.svelte:77
+#, fuzzy
+#| msgid "Toggle metadata"
+msgid "Toggle charts"
+msgstr "Basculer les métadonnées"
+
+#: frontend/src/charts/ChartLegend.svelte:56
+msgid "All"
+msgstr ""
+
+#: frontend/src/charts/ChartSwitcher.svelte:42
 msgid "Previous"
 msgstr "Précédent"
 
-#: frontend/src/charts/ChartSwitcher.svelte:42
+#: frontend/src/charts/ChartSwitcher.svelte:49
 msgid "Next"
 msgstr "Suivant"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:19
+#: frontend/src/charts/ConversionAndInterval.svelte:15
 msgid "At Cost"
 msgstr "Au coût d'achat"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:21
+#: frontend/src/charts/ConversionAndInterval.svelte:17
 msgid "At Market Value"
 msgstr "Valeur de marché"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:23
+#: frontend/src/charts/ConversionAndInterval.svelte:19
 #: frontend/src/reports/journal/JournalHeaders.svelte:53
 msgid "Units"
 msgstr "Unités"
 
-#: frontend/src/charts/ConversionAndInterval.svelte:25
+#: frontend/src/charts/ConversionAndInterval.svelte:21
 #, python-format
 msgid "Converted to %(currency)s"
 msgstr "Converti en %(currency)s"
 
+#: frontend/src/charts/ConversionAndInterval.svelte:30
+msgid "Conversion"
+msgstr ""
+
 #: frontend/src/charts/HierarchyContainer.svelte:34
 msgid "Chart is empty."
 msgstr "Le graphique est vide."
+
+#: frontend/src/components/IntervalSelect.svelte:18
+msgid "Interval"
+msgstr ""
 
 #: frontend/src/editor/DeleteButton.svelte:12
 msgid "Deleting…"
 msgstr "Suppression…"
 
 #: frontend/src/editor/DeleteButton.svelte:12
-#: frontend/src/reports/import/FileList.svelte:71
+#: frontend/src/reports/import/FileList.svelte:72
+#: frontend/src/reports/import/FileList.svelte:73
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -95,12 +114,14 @@ msgid "Account"
 msgstr "Compte"
 
 #: frontend/src/entry-forms/AddMetadataButton.svelte:19
-#: frontend/src/entry-forms/EntryMetadata.svelte:53
-#: frontend/src/entry-forms/EntryMetadata.svelte:54
+#: frontend/src/entry-forms/AddMetadataButton.svelte:20
+#: frontend/src/entry-forms/EntryMetadata.svelte:86
+#: frontend/src/entry-forms/EntryMetadata.svelte:87
 msgid "Add metadata"
 msgstr "Ajouter une métadonnée"
 
 #: frontend/src/entry-forms/AmountInput.svelte:36
+#: frontend/src/entry-forms/EntryMetadata.svelte:20
 msgid "Amount"
 msgstr "Montant"
 
@@ -112,6 +133,7 @@ msgid "Balance"
 msgstr "Solde"
 
 #: frontend/src/entry-forms/Balance.svelte:44
+#: frontend/src/entry-forms/EntryMetadata.svelte:18
 msgid "Number"
 msgstr "Nombre"
 
@@ -121,15 +143,40 @@ msgstr "Nombre"
 msgid "Currency"
 msgstr "Devise"
 
-#: frontend/src/entry-forms/EntryMetadata.svelte:29
+#: frontend/src/entry-forms/EntryMetadata.svelte:16
+msgid "None"
+msgstr ""
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:17
+msgid "Boolean"
+msgstr ""
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:19
+#: frontend/src/reports/commodities/CommodityTable.svelte:18
+#: frontend/src/reports/documents/Table.svelte:26
+#: frontend/src/reports/events/EventTable.svelte:14
+#: frontend/src/reports/journal/JournalHeaders.svelte:29
+msgid "Date"
+msgstr "Date"
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:21
+msgid "String"
+msgstr ""
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:40
 #: frontend/src/reports/options/OptionsTable.svelte:14
 msgid "Key"
 msgstr "Clé"
 
-#: frontend/src/entry-forms/EntryMetadata.svelte:40
+#: frontend/src/entry-forms/EntryMetadata.svelte:51
 #: frontend/src/reports/options/OptionsTable.svelte:15
 msgid "Value"
 msgstr "Valeur"
+
+#: frontend/src/entry-forms/EntryMetadata.svelte:73
+#: frontend/src/reports/statistics/EntriesByType.svelte:14
+msgid "Type"
+msgstr "Type"
 
 #: frontend/src/entry-forms/Note.svelte:27
 #: frontend/src/modals/AddEntry.svelte:21
@@ -151,7 +198,7 @@ msgid "Narration"
 msgstr "Description"
 
 #: frontend/src/entry-forms/Transaction.svelte:126
-#: frontend/src/reports/journal/JournalFilters.svelte:44
+#: frontend/src/reports/journal/JournalFilters.svelte:45
 msgid "Postings"
 msgstr "Affectations"
 
@@ -226,7 +273,8 @@ msgid "Location"
 msgstr "Lieu"
 
 #: frontend/src/modals/Export.svelte:13
-#: frontend/src/sidebar/AsideContents.svelte:78
+#: frontend/src/sidebar/AsideContents.svelte:82
+#: frontend/src/sidebar/AsideContents.svelte:83
 msgid "Export"
 msgstr "Exporter"
 
@@ -235,36 +283,29 @@ msgid "Download currently filtered entries as a Beancount file"
 msgstr "Télécharger ces entrées filtrées comme fichier Beancount"
 
 #: frontend/src/reports/errors/Errors.svelte:24
-#: frontend/src/reports/route.ts:110
+#: frontend/src/reports/route.ts:127
 msgid "Error"
 msgstr "Erreur"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:52
+#: frontend/src/reports/accounts/AccountReport.svelte:51
 msgid "Journal of all entries for this Account and Sub-Accounts"
 msgstr "Journal de toutes les entrées pour ce compte et sous-comptes"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:54
-#: frontend/src/reports/accounts/AccountReport.svelte:57
+#: frontend/src/reports/accounts/AccountReport.svelte:53
+#: frontend/src/reports/accounts/AccountReport.svelte:56
 msgid "Account Journal"
 msgstr "Journal du compte"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:63
-#: frontend/src/reports/accounts/AccountReport.svelte:66
-#: src/fava/json_api.py:802
+#: frontend/src/reports/accounts/AccountReport.svelte:62
+#: frontend/src/reports/accounts/AccountReport.svelte:65
+#: src/fava/json_api.py:781
 msgid "Changes"
 msgstr "Opérations"
 
-#: frontend/src/reports/accounts/AccountReport.svelte:72
-#: frontend/src/reports/accounts/AccountReport.svelte:75
+#: frontend/src/reports/accounts/AccountReport.svelte:71
+#: frontend/src/reports/accounts/AccountReport.svelte:74
 msgid "Balances"
 msgstr "Soldes"
-
-#: frontend/src/reports/commodities/CommodityTable.svelte:18
-#: frontend/src/reports/documents/Table.svelte:26
-#: frontend/src/reports/events/EventTable.svelte:14
-#: frontend/src/reports/journal/JournalHeaders.svelte:29
-msgid "Date"
-msgstr "Date"
 
 #: frontend/src/reports/commodities/CommodityTable.svelte:19
 #: frontend/src/reports/journal/JournalHeaders.svelte:66
@@ -277,12 +318,21 @@ msgstr "Prix"
 msgid "Commodities"
 msgstr "Valeurs"
 
+#: frontend/src/reports/documents/Accounts.svelte:66
+#: frontend/src/reports/editor/Sources.svelte:59
+#: frontend/src/reports/journal/JournalGroupHeading.svelte:32
+#: frontend/src/tree-table/AccountCell.svelte:29
+#, fuzzy, python-format
+#| msgid "Toggle %(type)s entries"
+msgid "Toggle %(name)s"
+msgstr "Basculer %(type)s entrées"
+
 #: frontend/src/reports/documents/Documents.svelte:75
 msgid "Move or rename document"
 msgstr "Déplacer ou renommer le document"
 
 #: frontend/src/reports/documents/Documents.svelte:80
-#: frontend/src/reports/import/FileList.svelte:114
+#: frontend/src/reports/import/FileList.svelte:116
 msgid "Move"
 msgstr "Déplacer"
 
@@ -295,38 +345,38 @@ msgstr "Nom"
 msgid "Documents"
 msgstr "Documents"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:42
+#: frontend/src/reports/editor/EditorMenu.svelte:40
 #: frontend/src/reports/errors/Errors.svelte:22
 msgid "File"
 msgstr "Fichier"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:52
+#: frontend/src/reports/editor/EditorMenu.svelte:50
 msgid "Edit"
 msgstr "Éditer"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:56
+#: frontend/src/reports/editor/EditorMenu.svelte:54
 msgid "Align Amounts"
 msgstr "Aligner les montants"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:62
+#: frontend/src/reports/editor/EditorMenu.svelte:60
 msgid "Toggle Comment (selection)"
 msgstr "Commentaires (sélection)"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:68
+#: frontend/src/reports/editor/EditorMenu.svelte:66
 msgid "Open all folds"
 msgstr "Tout développer"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:74
+#: frontend/src/reports/editor/EditorMenu.svelte:72
 msgid "Close all folds"
 msgstr "Tout réduire"
 
-#: frontend/src/reports/editor/EditorMenu.svelte:81
+#: frontend/src/reports/editor/EditorMenu.svelte:79
 #: frontend/src/reports/options/index.ts:15
-#: frontend/src/sidebar/AsideContents.svelte:80
+#: frontend/src/sidebar/AsideContents.svelte:88
 msgid "Options"
 msgstr "Options"
 
-#: frontend/src/reports/editor/index.ts:31
+#: frontend/src/reports/editor/index.ts:27
 #: frontend/src/sidebar/AsideContents.svelte:60
 msgid "Editor"
 msgstr "Éditeur"
@@ -346,7 +396,7 @@ msgid "No errors."
 msgstr "Aucune erreur."
 
 #: frontend/src/reports/errors/index.ts:6
-#: frontend/src/sidebar/AsideContents.svelte:73
+#: frontend/src/sidebar/AsideContents.svelte:74
 msgid "Errors"
 msgstr "Erreurs"
 
@@ -374,7 +424,7 @@ msgid "Help pages"
 msgstr "Pages d’aide"
 
 #: frontend/src/reports/help/index.ts:35
-#: frontend/src/sidebar/AsideContents.svelte:81
+#: frontend/src/sidebar/AsideContents.svelte:89
 msgid "Help"
 msgstr "Aide"
 
@@ -401,14 +451,14 @@ msgstr "Devise pour les coûts"
 
 #: frontend/src/reports/holdings/Holdings.svelte:56
 #: frontend/src/reports/query/index.ts:16
-#: frontend/src/reports/statistics/Statistics.svelte:24
+#: frontend/src/reports/statistics/Statistics.svelte:25
 #: frontend/src/sidebar/AsideContents.svelte:34
 msgid "Query"
 msgstr "Requête"
 
 #: frontend/src/reports/import/Extract.svelte:80
 #: frontend/src/reports/import/index.ts:70
-#: frontend/src/sidebar/AsideContents.svelte:77
+#: frontend/src/sidebar/AsideContents.svelte:78
 msgid "Import"
 msgstr "Importer"
 
@@ -446,27 +496,27 @@ msgstr "Source"
 msgid "Delete this file?"
 msgstr "Supprimer ce fichier ?"
 
-#: frontend/src/reports/import/FileList.svelte:127
+#: frontend/src/reports/import/FileList.svelte:128
 msgid "Continue"
 msgstr "Continuer"
 
-#: frontend/src/reports/import/FileList.svelte:127
+#: frontend/src/reports/import/FileList.svelte:128
 msgid "Extract"
 msgstr "Extraire"
 
-#: frontend/src/reports/import/FileList.svelte:136
+#: frontend/src/reports/import/FileList.svelte:137
 msgid "Clear"
 msgstr "Effacer"
 
-#: frontend/src/reports/import/Import.svelte:172
+#: frontend/src/reports/import/Import.svelte:187
 msgid "No files were found for import."
 msgstr "Aucun fichier à importer n'a été trouvé."
 
-#: frontend/src/reports/import/Import.svelte:175
+#: frontend/src/reports/import/Import.svelte:190
 msgid "Importable Files"
 msgstr "Fichiers Importables"
 
-#: frontend/src/reports/import/Import.svelte:187
+#: frontend/src/reports/import/Import.svelte:202
 msgid "Non-importable Files"
 msgstr "Fichiers non-importables"
 
@@ -483,46 +533,58 @@ msgstr "Doublons"
 msgid "To import"
 msgstr "A importer"
 
-#: frontend/src/reports/journal/JournalFilters.svelte:8
+#: frontend/src/reports/journal/JournalFilters.svelte:9
 #, python-format
 msgid "Toggle %(type)s entries"
 msgstr "Basculer %(type)s entrées"
 
-#: frontend/src/reports/journal/JournalFilters.svelte:25
+#: frontend/src/reports/journal/JournalFilters.svelte:26
 msgid "Cleared transactions"
 msgstr "Transactions autorisées"
 
-#: frontend/src/reports/journal/JournalFilters.svelte:26
+#: frontend/src/reports/journal/JournalFilters.svelte:27
 msgid "Pending transactions"
 msgstr "Transactions en cours"
 
-#: frontend/src/reports/journal/JournalFilters.svelte:27
+#: frontend/src/reports/journal/JournalFilters.svelte:28
 msgid "Other transactions"
 msgstr "Autres transactions"
 
-#: frontend/src/reports/journal/JournalFilters.svelte:34
+#: frontend/src/reports/journal/JournalFilters.svelte:35
 msgid "Documents with a #discovered tag"
 msgstr "Documents avec une étiquette #discovered"
 
-#: frontend/src/reports/journal/JournalFilters.svelte:38
+#: frontend/src/reports/journal/JournalFilters.svelte:39
 msgid "Documents with a #linked tag"
 msgstr "Documents avec une étiquette #linked"
 
-#: frontend/src/reports/journal/JournalFilters.svelte:42
+#: frontend/src/reports/journal/JournalFilters.svelte:43
 msgid "Budget entries"
 msgstr "Entrées du budget"
 
-#: frontend/src/reports/journal/JournalFilters.svelte:43
+#: frontend/src/reports/journal/JournalFilters.svelte:44
 msgid "Metadata"
 msgstr "Métadonnées"
 
-#: frontend/src/reports/journal/JournalFilters.svelte:43
+#: frontend/src/reports/journal/JournalFilters.svelte:44
 msgid "Toggle metadata"
 msgstr "Basculer les métadonnées"
 
-#: frontend/src/reports/journal/JournalFilters.svelte:44
+#: frontend/src/reports/journal/JournalFilters.svelte:45
 msgid "Toggle postings"
 msgstr "Basculer les opérations"
+
+#: frontend/src/reports/journal/JournalFilters.svelte:46
+#, fuzzy
+#| msgid "Group by"
+msgid "Group"
+msgstr "Regroupé par"
+
+#: frontend/src/reports/journal/JournalFilters.svelte:46
+#, fuzzy
+#| msgid "Group by"
+msgid "Group by interval"
+msgstr "Regroupé par"
 
 #: frontend/src/reports/journal/JournalHeaders.svelte:40
 msgid "F"
@@ -537,10 +599,14 @@ msgstr "coût d'achat"
 msgid "Change"
 msgstr "Opération"
 
-#: frontend/src/reports/journal/index.ts:59
+#: frontend/src/reports/journal/index.ts:42
 #: frontend/src/sidebar/AsideContents.svelte:33
 msgid "Journal"
 msgstr "Grand Journal"
+
+#: frontend/src/reports/journal/entries/PadEntry.svelte:19
+msgid "from"
+msgstr ""
 
 #: frontend/src/reports/options/Options.svelte:13
 msgid "Color scheme"
@@ -572,10 +638,6 @@ msgstr "Envoyer"
 msgid "Download as"
 msgstr "Télécharger en tant que"
 
-#: frontend/src/reports/statistics/EntriesByType.svelte:14
-msgid "Type"
-msgstr "Type"
-
 #: frontend/src/reports/statistics/EntriesByType.svelte:15
 msgid "# Entries"
 msgstr "# Entrées"
@@ -584,15 +646,15 @@ msgstr "# Entrées"
 msgid "Total"
 msgstr "Total"
 
-#: frontend/src/reports/statistics/Statistics.svelte:22
+#: frontend/src/reports/statistics/Statistics.svelte:23
 msgid "Postings per Account"
 msgstr "Opérations par compte"
 
-#: frontend/src/reports/statistics/Statistics.svelte:32
+#: frontend/src/reports/statistics/Statistics.svelte:33
 msgid "Update Activity"
 msgstr "Activité"
 
-#: frontend/src/reports/statistics/Statistics.svelte:35
+#: frontend/src/reports/statistics/Statistics.svelte:38
 msgid ""
 "Click to copy balance directives for accounts (except green ones) to the "
 "clipboard."
@@ -600,11 +662,11 @@ msgstr ""
 "Cliquez pour copier les directives balance des comptes (sauf pour ceux en "
 "verts) dans le presse-papiers."
 
-#: frontend/src/reports/statistics/Statistics.svelte:40
+#: frontend/src/reports/statistics/Statistics.svelte:45
 msgid "Copy balance directives"
 msgstr "Copier les directives balance"
 
-#: frontend/src/reports/statistics/Statistics.svelte:47
+#: frontend/src/reports/statistics/Statistics.svelte:52
 msgid "Entries per Type"
 msgstr "Entrées par type"
 
@@ -637,10 +699,12 @@ msgid "Go to account"
 msgstr "Aller au compte"
 
 #: frontend/src/sidebar/AsideContents.svelte:64
+#: frontend/src/sidebar/AsideContents.svelte:65
 msgid "Add Journal Entry"
 msgstr "Ajouter une entrée au journal"
 
-#: frontend/src/sidebar/AsideContents.svelte:85
+#: frontend/src/sidebar/AsideContents.svelte:93
+#: frontend/src/sidebar/AsideContents.svelte:94
 msgid "Show keyboard shortcuts"
 msgstr "Montrer les raccourcis clavier"
 
@@ -652,8 +716,8 @@ msgstr "Période"
 msgid "Filter by tag, payee, …"
 msgstr "Filtrer par étiquette, bénéficiaire, …"
 
-#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:697
-#: src/fava/json_api.py:718
+#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:698
+#: src/fava/json_api.py:719
 msgid "Net Profit"
 msgstr "Bénéfice net"
 
@@ -713,7 +777,7 @@ msgstr "Développer tous les comptes"
 msgid "Expand all"
 msgstr "Développer tout"
 
-#: frontend/src/tree-table/TreeTable.svelte:41
+#: frontend/src/tree-table/TreeTable.svelte:38
 msgid "Other"
 msgstr "Autre"
 
@@ -725,10 +789,10 @@ msgstr "Solde du compte"
 msgid "Net Worth"
 msgstr "Valeur nette"
 
-#: src/fava/json_api.py:704
+#: src/fava/json_api.py:705
 msgid "Income"
 msgstr "Revenus"
 
-#: src/fava/json_api.py:711
+#: src/fava/json_api.py:712
 msgid "Expenses"
 msgstr "Dépenses"
