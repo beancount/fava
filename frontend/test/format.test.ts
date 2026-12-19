@@ -35,6 +35,10 @@ test("locale number formatting", () => {
   equal(de_large(1000), "1.000,00000000000000000000");
   const de_negative = locale_formatter("de_DE", -100);
   equal(de_negative(1000), "1.000");
+
+  // do not show sign for negative zero
+  equal(de(-1e-16), "0,00");
+  equal(de(-5), "-5,00");
 });
 
 test("formatter context", () => {

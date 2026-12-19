@@ -24,6 +24,7 @@ export function locale_formatter(
   const fmt = new Intl.NumberFormat(locale.replace("_", "-"), {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
+    signDisplay: "negative",
   });
   return fmt.format.bind(fmt);
 }
