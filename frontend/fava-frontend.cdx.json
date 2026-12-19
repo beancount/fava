@@ -90,10 +90,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40codemirror/view@6.44.2",
+      "bom-ref": "pkg:npm/%40codemirror/view@6.44.3",
       "name": "@codemirror/view",
-      "version": "6.44.2",
-      "purl": "pkg:npm/%40codemirror/view@6.44.2",
+      "version": "6.44.3",
+      "purl": "pkg:npm/%40codemirror/view@6.44.3",
       "licenses": [
         {
           "expression": "MIT"
@@ -102,34 +102,34 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40fontsource/fira-mono@5.3.0",
+      "bom-ref": "pkg:npm/%40fontsource/fira-mono@5.3.1",
       "name": "@fontsource/fira-mono",
-      "version": "5.3.0",
-      "purl": "pkg:npm/%40fontsource/fira-mono@5.3.0",
-      "licenses": [
-        {
-          "expression": "OFL-1.1"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40fontsource/fira-sans@5.3.0",
-      "name": "@fontsource/fira-sans",
-      "version": "5.3.0",
-      "purl": "pkg:npm/%40fontsource/fira-sans@5.3.0",
-      "licenses": [
-        {
-          "expression": "OFL-1.1"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40fontsource/source-code-pro@5.3.1",
-      "name": "@fontsource/source-code-pro",
       "version": "5.3.1",
-      "purl": "pkg:npm/%40fontsource/source-code-pro@5.3.1",
+      "purl": "pkg:npm/%40fontsource/fira-mono@5.3.1",
+      "licenses": [
+        {
+          "expression": "OFL-1.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40fontsource/fira-sans@5.3.1",
+      "name": "@fontsource/fira-sans",
+      "version": "5.3.1",
+      "purl": "pkg:npm/%40fontsource/fira-sans@5.3.1",
+      "licenses": [
+        {
+          "expression": "OFL-1.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40fontsource/source-code-pro@5.3.2",
+      "name": "@fontsource/source-code-pro",
+      "version": "5.3.2",
+      "purl": "pkg:npm/%40fontsource/source-code-pro@5.3.2",
       "licenses": [
         {
           "expression": "OFL-1.1"
