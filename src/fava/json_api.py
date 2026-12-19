@@ -68,6 +68,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from fava.core.query import QueryResultTable
     from fava.core.query import QueryResultText
     from fava.core.tree import SerialisedTreeNode
+    from fava.core.tree import TreeNode
     from fava.internal_api import ChartData
     from fava.util.date import DateRange
 
@@ -684,8 +685,46 @@ class TreeReport(Struct, frozen=True):
     trees: Sequence[SerialisedTreeNode]
 
 
+class AccountBudget(Struct, frozen=True):
+    """Budgets for an account."""
+
+    budget: Mapping[str, Decimal]
+    budget_children: Mapping[str, Decimal]
+
+
+class IncomeStatementReport(TreeReport, frozen=True, omit_defaults=True):
+    """The income statement and optional budgets for its reporting period."""
+
+    budgets: Mapping[str, AccountBudget] | None = None
+
+
+def _income_statement_budgets(
+    trees: Sequence[TreeNode],
+) -> Mapping[str, AccountBudget] | None:
+    budget_module = g.ledger.budgets
+    period = g.filtered.reporting_range
+    if period is None or not budget_module.has_budgets:
+        return None
+
+    budgets: dict[str, AccountBudget] = {}
+
+    def collect(node: TreeNode) -> Mapping[str, Decimal]:
+        own = budget_module.calculate(node.name, period.begin, period.end)
+        total = dict(own)
+        for child in node.children:
+            for currency, amount in collect(child).items():
+                total[currency] = total.get(currency, 0) + amount
+        if total:
+            budgets[node.name] = AccountBudget(own, total)
+        return total
+
+    for tree in trees:
+        collect(tree)
+    return budgets or None
+
+
 @api_endpoint
-def get_income_statement() -> TreeReport:
+def get_income_statement() -> IncomeStatementReport:
     """Get the data for the income statement."""
     g.ledger.changed()
     options = g.ledger.options
@@ -720,10 +759,11 @@ def get_income_statement() -> TreeReport:
         root_tree.get(options["name_expenses"]),
     ]
 
-    return TreeReport(
+    return IncomeStatementReport(
         g.filtered.date_range,
         charts,
         trees=[tree.serialise_with_context() for tree in trees],
+        budgets=_income_statement_budgets((trees[0], trees[2])),
     )
 
 
@@ -760,13 +800,6 @@ def get_trial_balance() -> TreeReport:
         charts=[],
         trees=[tree.serialise_with_context() for tree in trees],
     )
-
-
-class AccountBudget(Struct, frozen=True):
-    """Budgets for an account."""
-
-    budget: Mapping[str, Decimal]
-    budget_children: Mapping[str, Decimal]
 
 
 @api_endpoint

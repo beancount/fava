@@ -8,13 +8,15 @@
     num: number;
     /** The currency that both numbers are in. */
     currency: string;
+    /** Show the difference beside its value. */
+    inline?: boolean;
   }
 
-  let { diff, num, currency }: Props = $props();
+  let { diff, num, currency, inline = false }: Props = $props();
   let positive = $derived(diff > 0);
 </script>
 
-<br />
+{#if !inline}<br />{/if}
 <span class:positive title={$ctx.amount(num, currency)}>
   ({positive ? "+" : "-"}{$ctx.num(Math.abs(diff), currency)})
 </span>

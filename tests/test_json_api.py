@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 import pytest
 from msgspec.json import Decoder
 
+from fava.application import create_app
 from fava.beans.funcs import hash_entry
 from fava.context import g
 from fava.core.file import _sha256_str
@@ -1024,6 +1025,65 @@ def test_api_account_report_empty(
     data = assert_api_success(response)
     assert isinstance(data, dict)
     assert data == {"budgets": {}, "dates": [], "interval_balances": []}
+
+
+def test_income_statement_reports_prorated_account_budgets(
+    tmp_path: Path,
+) -> None:
+    ledger = tmp_path / "budget-example.beancount"
+    ledger.write_text(
+        """option "title" "Budget Example"
+option "operating_currency" "USD"
+2024-01-01 open Assets:Cash USD
+2024-01-01 open Expenses:Home:Food USD
+2024-01-01 open Expenses:Home:Books EUR
+2024-01-01 custom "budget" Expenses:Home:Food "monthly" 310 USD
+2024-01-01 custom "budget" Expenses:Home:Books "monthly" 62 EUR
+2024-01-03 * "Groceries"
+  Expenses:Home:Food  45 USD
+  Assets:Cash        -45 USD
+2024-01-20 * "Groceries"
+  Expenses:Home:Food  75 USD
+  Assets:Cash        -75 USD
+""",
+        encoding="utf-8",
+    )
+    client = create_app([ledger], load=True).test_client()
+    url = "/budget-example/api/income_statement"
+    for params, food, books in (
+        ({"time": "2024-01"}, "310", "62"),
+        ({"time": "2024-01-01 - 2024-01-15"}, "150", "30"),
+        ({}, "180", "36"),
+    ):
+        data = assert_api_success(client.get(url, query_string=params))
+        assert isinstance(data, dict)
+        assert data["budgets"]["Expenses:Home:Food"] == {
+            "budget": {"USD": food},
+            "budget_children": {"USD": food},
+        }
+        assert data["budgets"]["Expenses:Home:Books"]["budget"] == {
+            "EUR": books
+        }
+        assert data["budgets"]["Expenses:Home"] == {
+            "budget": {},
+            "budget_children": {"USD": food, "EUR": books},
+        }
+
+    past_range = assert_api_success(
+        client.get(url, query_string={"time": "2023-12"})
+    )
+    no_activity = assert_api_success(
+        client.get(url, query_string={"filter": "payee:missing"})
+    )
+    balance_sheet = assert_api_success(
+        client.get("/budget-example/api/balance_sheet")
+    )
+    assert isinstance(past_range, dict)
+    assert "budgets" not in past_range
+    assert isinstance(no_activity, dict)
+    assert "budgets" not in no_activity
+    assert isinstance(balance_sheet, dict)
+    assert "budgets" not in balance_sheet
 
 
 def test_api_filter_error(

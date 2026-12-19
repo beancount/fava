@@ -12,19 +12,24 @@ Beancount file:
 If budgets are specified, Fava's reports and charts will display remaining
 budgets and related information.
 
-The budget directives can be specified `daily`, `weekly`, `monthly`, `quarterly`
-and `yearly`. The specified budget is valid until another budget directive for
-the account is specified. The budget is broken down to a daily budget, and
-summed up for a range of dates as needed.
+Budget intervals include `daily`, `weekly`, `monthly`, `quarterly`, and
+`yearly`. With a fiscal year end configured, `fiscal_year` is available, and
+`fiscal_quarter` is available for fiscal years with defined quarters. A budget
+is valid until another directive replaces it for that account and currency. Fava
+prorates each budget by day and sums it over the report's date range.
 
 This makes the budgets very flexible, allowing for a monthly budget, being taken
 over by a weekly budget, and so on.
 
 Fava displays budgets in both charts and reports. You can find a visualization
 of the global budget in the `Net Profit` and `Expenses` charts for the Income
-Statement report.
+Statement report. The Income Statement tables show account budgets for the
+selected time filter, or for the activity dates in the report without a time
+filter. The budget follows the account balance shown in the row, including child
+budgets when the row shows a rolled-up balance. A variance compares amounts in
+the same currency. Positive variance means spending below budget or income above
+budget.
 
-The Income Statement report is a good starting point for getting access to the
-full budget information in Fava. The `Changes` charts visualize the data. The
-`Changes (monthly)` and `Balances (monthly)` reports show, respectively, the
-monthly and cumulative (over the selected period) budgets.
+In an account report, the `Changes` chart visualizes the data. The `Changes` and
+`Balances` tables show budgets for each interval and cumulative budgets,
+respectively.

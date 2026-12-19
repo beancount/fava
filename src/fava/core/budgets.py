@@ -61,6 +61,11 @@ class BudgetModule(FavaModule):
             self.ledger.fava_options.fiscal_year_end,
         )
 
+    @property
+    def has_budgets(self) -> bool:
+        """Whether the ledger defines a valid budget."""
+        return bool(self._budget_entries)
+
     def calculate(
         self,
         account: str,
