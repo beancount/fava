@@ -16,9 +16,15 @@ test("theme overrides, persistence and automatic fallback", async (t) => {
   const previous = root.dataset.theme;
   localStorage.setItem("fava-ui-theme", '"unknown"');
   const scheme = localStorage.getItem("fava-theme");
+  const icon = document.createElement("link");
+  icon.rel = "shortcut icon";
+  icon.href = "/favicon.ico";
+  document.head.append(icon);
+  const original = icon.href;
   const stop = init_theme();
   t.after(() => {
     stop();
+    icon.remove();
     ledger_data.set(data);
     localStorage.removeItem("fava-ui-theme");
     if (previous === undefined) {
@@ -31,7 +37,9 @@ test("theme overrides, persistence and automatic fallback", async (t) => {
   equal(root.dataset.theme, "default");
   ledger_data.set({ ...data, theme: "pacioli" });
   equal(root.dataset.theme, "pacioli");
+  equal(icon.href.startsWith("data:image/svg+xml,"), true);
   theme.set("default");
+  equal(icon.href, original);
   equal(root.dataset.theme, "default");
   theme.set("automatic");
   equal(root.dataset.theme, "pacioli");
