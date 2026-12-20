@@ -72,6 +72,7 @@ FY = TokenKind(r"fy\d{4}", lambda s: int(s[2:]))
 YEAR = TokenKind(r"\d{4}", int)
 VARIABLE: KeywordTokenKind[Variable] = KeywordTokenKind(Variable)
 QUARTER = TokenKind(r"q[1-4]", lambda s: int(s[1:]))
+HALF = TokenKind(r"h[12]", lambda s: int(s[1:]))
 WEEK = TokenKind(r"w\d{2}", lambda s: int(s[1:]))
 NUMBER = TokenKind(r"\d{1,3}", int)
 PLUS = LiteralTokenKind("+")
@@ -81,22 +82,28 @@ CLOSE = LiteralTokenKind(")")
 
 #: The lexer for date expressions.
 _LEXER = Lexer(
-    (FY, YEAR, VARIABLE, QUARTER, WEEK, NUMBER, PLUS, DASH, OPEN, CLOSE),
+    (FY, YEAR, VARIABLE, QUARTER, HALF, WEEK, NUMBER, PLUS, DASH, OPEN, CLOSE),
     flags=re.IGNORECASE,
 )
 
 
 class Period:
-    """A period given by its first day and the interval that it spans."""
+    """A period given by its first day and a number of intervals."""
 
-    def __init__(self, begin: dt.date, interval: Interval) -> None:
+    def __init__(
+        self, begin: dt.date, interval: Interval, *, count: int = 1
+    ) -> None:
         self.begin = begin
         self.interval = interval
+        self._count = count
 
     @property
     def date_range(self) -> DateRange:
         """The range of dates that this period spans."""
-        return DateRange(self.begin, self.interval.get_next(self.begin))
+        end = self.begin
+        for _ in range(self._count):
+            end = self.interval.get_next(end)
+        return DateRange(self.begin, end)
 
     def refine(self, token: Token) -> Period:
         """Narrow this period down, e.g. a year to one of its months."""
@@ -104,7 +111,7 @@ class Period:
 
 
 class YearPeriod(Period):
-    """A calendar year, which can be refined to a month, quarter or week."""
+    """A calendar year, refinable to a half, quarter, month, or week."""
 
     def __init__(self, year: int) -> None:
         super().__init__(dt.date(year, 1, 1), Year)
@@ -117,6 +124,9 @@ class YearPeriod(Period):
         if token.kind is QUARTER:
             month = (QUARTER.value(token) - 1) * 3 + 1
             return Period(dt.date(year, month, 1), Quarter)
+        if token.kind is HALF:
+            month = (HALF.value(token) - 1) * 6 + 1
+            return Period(dt.date(year, month, 1), Quarter, count=2)
         if token.kind is WEEK:
             begin = dt.date.fromisocalendar(year, WEEK.value(token), 1)
             return Period(begin, Week)
@@ -193,7 +203,7 @@ class _DateExpressionParser(ParserBase):
         period     := atom {'-' refinement}
         atom       := YEAR | FY | variable | '(' variable ')'
         variable   := VARIABLE [('+' | '-') NUMBER]
-        refinement := NUMBER | QUARTER | WEEK
+        refinement := NUMBER | QUARTER | HALF | WEEK
     """
 
     def __init__(self, string: str, fye: FiscalYearEnd) -> None:
@@ -259,7 +269,7 @@ def parse_date(string: str, fye: FiscalYearEnd = END_OF_YEAR) -> DateRange:
     Example of supported formats:
 
     - 2010-03-15, 2010-03, 2010
-    - 2010-W01, 2010-Q3
+    - 2010-W01, 2010-Q3, 2010-H2
     - FY2012, FY2012-Q2
 
     Instead of a year, month, etc., one of the variables 'year', 'quarter',

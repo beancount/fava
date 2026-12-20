@@ -11,6 +11,10 @@ quarters, months, weeks, and days (for example `2015`, `2012-Q1`, `2010-10`,
 range of dates like `2010 - 2012-10` which will display all entries between the
 start of 2010 and the end of October 2012.
 
+Use `2024-H1` for January through June and `2024-H2` for July through December.
+These expressions refer to calendar half-years, regardless of the configured
+fiscal-year end.
+
 To refer to dates relative to the current day, you can use the variables `year`,
 `quarter`, `month`, `week`, `day`, `fiscal_year`, and `fiscal_quarter`. Each of
 them denotes the corresponding period around today. For example you can write
