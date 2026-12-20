@@ -1,8 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Fava\n"
-"PO-Revision-Date: 2026-12-19 07:07+0000\n"
-"Last-Translator: Anonymous <anonymous@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-20 16:44+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/fava/fava/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
@@ -16,14 +17,12 @@ msgid "File change detected. Click to reload."
 msgstr "Filändring upptäckt. Klicka för att ladda om."
 
 #: frontend/src/charts/Chart.svelte:77
-#, fuzzy
-#| msgid "Line chart"
 msgid "Toggle charts"
-msgstr "Linjediagram"
+msgstr "Visa eller dölj diagram"
 
 #: frontend/src/charts/ChartLegend.svelte:56
 msgid "All"
-msgstr ""
+msgstr "Alla"
 
 #: frontend/src/charts/ChartSwitcher.svelte:42
 msgid "Previous"
@@ -49,23 +48,23 @@ msgstr "Enheter"
 #: frontend/src/charts/ConversionAndInterval.svelte:21
 #, python-format
 msgid "Converted to %(currency)s"
-msgstr ""
+msgstr "Omräknat till %(currency)s"
 
 #: frontend/src/charts/ConversionAndInterval.svelte:30
 msgid "Conversion"
-msgstr ""
+msgstr "Omräkning"
 
 #: frontend/src/charts/HierarchyContainer.svelte:34
 msgid "Chart is empty."
-msgstr ""
+msgstr "Diagrammet är tomt."
 
 #: frontend/src/components/IntervalSelect.svelte:18
 msgid "Interval"
-msgstr ""
+msgstr "Intervall"
 
 #: frontend/src/editor/DeleteButton.svelte:12
 msgid "Deleting…"
-msgstr ""
+msgstr "Raderar…"
 
 #: frontend/src/editor/DeleteButton.svelte:12
 #: frontend/src/reports/import/FileList.svelte:72
@@ -74,8 +73,6 @@ msgid "Delete"
 msgstr "Radera"
 
 #: frontend/src/editor/SaveButton.svelte:14
-#, fuzzy
-#| msgid "Saving..."
 msgid "Saving…"
 msgstr "Sparar…"
 
@@ -89,11 +86,11 @@ msgstr "Spara"
 
 #: frontend/src/editor/SliceEditor.svelte:143
 msgid "Duplicate"
-msgstr ""
+msgstr "Dubblett"
 
 #: frontend/src/editor/SliceEditor.svelte:149
 msgid "reload"
-msgstr ""
+msgstr "läs in igen"
 
 #: frontend/src/editor/SliceEditor.svelte:157
 #: frontend/src/modals/AddEntry.svelte:47
@@ -146,11 +143,11 @@ msgstr "Valuta"
 
 #: frontend/src/entry-forms/EntryMetadata.svelte:16
 msgid "None"
-msgstr ""
+msgstr "Ingen"
 
 #: frontend/src/entry-forms/EntryMetadata.svelte:17
 msgid "Boolean"
-msgstr ""
+msgstr "Booleskt värde"
 
 #: frontend/src/entry-forms/EntryMetadata.svelte:19
 #: frontend/src/reports/commodities/CommodityTable.svelte:18
@@ -162,7 +159,7 @@ msgstr "Datum"
 
 #: frontend/src/entry-forms/EntryMetadata.svelte:21
 msgid "String"
-msgstr ""
+msgstr "Sträng"
 
 #: frontend/src/entry-forms/EntryMetadata.svelte:40
 #: frontend/src/reports/options/OptionsTable.svelte:14
@@ -209,7 +206,7 @@ msgstr "Årligt"
 
 #: frontend/src/lib/interval.ts:32
 msgid "Per Fiscal Year"
-msgstr ""
+msgstr "Per räkenskapsår"
 
 #: frontend/src/lib/interval.ts:33
 msgid "Quarterly"
@@ -217,7 +214,7 @@ msgstr "Kvartalsvis"
 
 #: frontend/src/lib/interval.ts:34
 msgid "Per Fiscal Quarter"
-msgstr ""
+msgstr "Per räkenskapskvartal"
 
 #: frontend/src/lib/interval.ts:35
 msgid "Monthly"
@@ -237,7 +234,7 @@ msgstr "Transaktion"
 
 #: frontend/src/modals/AddEntry.svelte:66
 msgid "continue"
-msgstr ""
+msgstr "fortsätt"
 
 #: frontend/src/modals/Context.svelte:37 frontend/src/modals/Context.svelte:41
 #: frontend/src/modals/EntryContextBalances.svelte:25
@@ -249,16 +246,12 @@ msgid "Upload file(s)"
 msgstr "Ladda upp fil(er)"
 
 #: frontend/src/modals/DocumentUpload.svelte:169
-#, fuzzy
-#| msgid "File"
 msgid "Files"
-msgstr "Fil"
+msgstr "Filer"
 
 #: frontend/src/modals/DocumentUpload.svelte:184
-#, fuzzy
-#| msgid "Documents"
 msgid "Documents folder"
-msgstr "Dokument"
+msgstr "Dokumentmapp"
 
 #: frontend/src/modals/DocumentUpload.svelte:195
 #: frontend/src/reports/import/ImportFileUpload.svelte:36
@@ -295,6 +288,7 @@ msgstr "Fel"
 #: frontend/src/reports/accounts/AccountReport.svelte:51
 msgid "Journal of all entries for this Account and Sub-Accounts"
 msgstr ""
+"Verifikationsjournal för alla poster på det här kontot och dess underkonton"
 
 #: frontend/src/reports/accounts/AccountReport.svelte:53
 #: frontend/src/reports/accounts/AccountReport.svelte:56
@@ -329,7 +323,7 @@ msgstr "Handelsvaror"
 #: frontend/src/tree-table/AccountCell.svelte:29
 #, python-format
 msgid "Toggle %(name)s"
-msgstr ""
+msgstr "Visa eller dölj %(name)s"
 
 #: frontend/src/reports/documents/Documents.svelte:75
 msgid "Move or rename document"
@@ -338,7 +332,7 @@ msgstr "Flytta eller byta dokument"
 #: frontend/src/reports/documents/Documents.svelte:80
 #: frontend/src/reports/import/FileList.svelte:116
 msgid "Move"
-msgstr ""
+msgstr "Flytta"
 
 #: frontend/src/reports/documents/Table.svelte:27
 msgid "Name"
@@ -420,10 +414,8 @@ msgid "Event: %(type)s"
 msgstr "Händelse: %(type)s"
 
 #: frontend/src/reports/events/Events.svelte:37
-#, fuzzy
-#| msgid "Events"
 msgid "No events."
-msgstr "Händelser"
+msgstr "Inga händelser."
 
 #: frontend/src/reports/help/Help.svelte:11
 msgid "Help pages"
@@ -470,33 +462,29 @@ msgstr "Importera"
 
 #: frontend/src/reports/import/Extract.svelte:83
 msgid "Group by"
-msgstr ""
+msgstr "Gruppera efter"
 
 #: frontend/src/reports/import/Extract.svelte:85
-#, fuzzy
-#| msgid "Statistics"
 msgid "Status"
-msgstr "Statistik"
+msgstr "Status"
 
 #: frontend/src/reports/import/Extract.svelte:86
 #: frontend/src/reports/import/group.ts:17
-#, fuzzy
-#| msgid "Account"
 msgid "Accounts"
-msgstr "Konto"
+msgstr "Konton"
 
 #: frontend/src/reports/import/Extract.svelte:98
 msgid "Regroup"
-msgstr ""
+msgstr "Gruppera om"
 
 #: frontend/src/reports/import/Extract.svelte:112
 #, python-format
 msgid "%(count)s (%(to_import)s to import)"
-msgstr ""
+msgstr "%(count)s (%(to_import)s att importera)"
 
 #: frontend/src/reports/import/ExtractEntry.svelte:29
 msgid "ignore duplicate"
-msgstr ""
+msgstr "ignorera dubblett"
 
 #: frontend/src/reports/import/ExtractEntry.svelte:40
 msgid "Source"
@@ -524,31 +512,29 @@ msgstr "Inga filer för import kunde hittas."
 
 #: frontend/src/reports/import/Import.svelte:190
 msgid "Importable Files"
-msgstr ""
+msgstr "Importerbara filer"
 
 #: frontend/src/reports/import/Import.svelte:202
 msgid "Non-importable Files"
-msgstr ""
+msgstr "Filer som inte kan importeras"
 
 #: frontend/src/reports/import/ImportFileUpload.svelte:34
 msgid "Upload files for import"
-msgstr ""
+msgstr "Ladda upp filer för import"
 
 #: frontend/src/reports/import/group.ts:10
 msgid "Duplicates"
-msgstr ""
+msgstr "Dubbletter"
 
 #: frontend/src/reports/import/group.ts:10
 #: frontend/src/reports/import/group.ts:38
-#, fuzzy
-#| msgid "Import"
 msgid "To import"
-msgstr "Importera"
+msgstr "Att importera"
 
 #: frontend/src/reports/journal/JournalFilters.svelte:9
 #, python-format
 msgid "Toggle %(type)s entries"
-msgstr ""
+msgstr "Visa eller dölj poster av typen %(type)s"
 
 #: frontend/src/reports/journal/JournalFilters.svelte:26
 msgid "Cleared transactions"
@@ -580,19 +566,19 @@ msgstr "Metadata"
 
 #: frontend/src/reports/journal/JournalFilters.svelte:44
 msgid "Toggle metadata"
-msgstr ""
+msgstr "Visa eller dölj metadata"
 
 #: frontend/src/reports/journal/JournalFilters.svelte:45
 msgid "Toggle postings"
-msgstr ""
+msgstr "Visa eller dölj konteringar"
 
 #: frontend/src/reports/journal/JournalFilters.svelte:46
 msgid "Group"
-msgstr ""
+msgstr "Grupp"
 
 #: frontend/src/reports/journal/JournalFilters.svelte:46
 msgid "Group by interval"
-msgstr ""
+msgstr "Gruppera efter intervall"
 
 #: frontend/src/reports/journal/JournalHeaders.svelte:40
 msgid "F"
@@ -614,11 +600,11 @@ msgstr "Huvudbok"
 
 #: frontend/src/reports/journal/entries/PadEntry.svelte:19
 msgid "from"
-msgstr ""
+msgstr "från"
 
 #: frontend/src/reports/options/Options.svelte:13
 msgid "Color scheme"
-msgstr ""
+msgstr "Färgschema"
 
 #: frontend/src/reports/options/Options.svelte:20
 msgid "Fava options"
@@ -633,11 +619,8 @@ msgid "Beancount options"
 msgstr "Beancount-inställningar"
 
 #: frontend/src/reports/query/QueryEditor.svelte:21
-#, fuzzy
-#| msgid "...enter a BQL query. 'help' to list available commands."
 msgid "…enter a BQL query. 'help' to list available commands."
-msgstr ""
-"… eine BQL-Abfrage eingeben. »help«, um verfügbare Befehle aufzulisten."
+msgstr "…ange en BQL-fråga. Skriv ”help” för att visa tillgängliga kommandon."
 
 #: frontend/src/reports/query/QueryEditor.svelte:40
 msgid "Submit"
@@ -710,22 +693,20 @@ msgstr "Gå till konto"
 #: frontend/src/sidebar/AsideContents.svelte:64
 #: frontend/src/sidebar/AsideContents.svelte:65
 msgid "Add Journal Entry"
-msgstr ""
+msgstr "Lägg till verifikation"
 
 #: frontend/src/sidebar/AsideContents.svelte:93
 #: frontend/src/sidebar/AsideContents.svelte:94
 msgid "Show keyboard shortcuts"
-msgstr ""
+msgstr "Visa kortkommandon"
 
 #: frontend/src/sidebar/FilterForm.svelte:41
 msgid "Time"
 msgstr "Tid"
 
 #: frontend/src/sidebar/FilterForm.svelte:63
-#, fuzzy
-#| msgid "Filter by tag, payee, ..."
 msgid "Filter by tag, payee, …"
-msgstr "Filtrera efter etikett, mottagare, …"
+msgstr "Filtrera efter tagg, betalningsmottagare, …"
 
 #: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:698
 #: src/fava/json_api.py:719
@@ -742,7 +723,7 @@ msgstr "Sunburst"
 
 #: frontend/src/stores/chart.ts:28
 msgid "Icicle"
-msgstr ""
+msgstr "Istappdiagram"
 
 #: frontend/src/stores/chart.ts:41
 msgid "Line chart"
@@ -754,23 +735,23 @@ msgstr "Områdesdiagram"
 
 #: frontend/src/stores/chart.ts:55
 msgid "Stacked Bars"
-msgstr ""
+msgstr "Staplade staplar"
 
 #: frontend/src/stores/chart.ts:56
 msgid "Single Bars"
-msgstr ""
+msgstr "Enskilda staplar"
 
 #: frontend/src/stores/color_scheme.ts:15
 msgid "System"
-msgstr ""
+msgstr "System"
 
 #: frontend/src/stores/color_scheme.ts:16
 msgid "Dark"
-msgstr ""
+msgstr "Mörkt"
 
 #: frontend/src/stores/color_scheme.ts:17
 msgid "Light"
-msgstr ""
+msgstr "Ljust"
 
 #: frontend/src/tree-table/AccountCellHeader.svelte:23
 msgid ""
@@ -790,15 +771,15 @@ msgstr "Expandera alla"
 
 #: frontend/src/tree-table/TreeTable.svelte:38
 msgid "Other"
-msgstr ""
+msgstr "Annat"
 
 #: src/fava/internal_api.py:176
 msgid "Account Balance"
-msgstr ""
+msgstr "Kontosaldo"
 
 #: src/fava/internal_api.py:228
 msgid "Net Worth"
-msgstr ""
+msgstr "Nettoförmögenhet"
 
 #: src/fava/json_api.py:705
 msgid "Income"
