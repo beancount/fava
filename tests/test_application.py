@@ -478,3 +478,14 @@ def test_url_for_injects_filters(app: Flask) -> None:
         url = url_for("help_page", page_slug="options")
         assert "time=2015" in url
         assert "account=Assets" in url
+
+
+@pytest.mark.parametrize(
+    ("override", "expected"), [(None, "venetian"), ("default", "default")]
+)
+def test_theme(tmp_path: Path, override: str | None, expected: str) -> None:
+    ledger = tmp_path / "theme.beancount"
+    ledger.write_text('2026-01-01 custom "fava-option" "theme" "venetian"\n')
+    client = create_app([ledger], theme=override).test_client()
+    page = client.get("/", follow_redirects=True)
+    assert f'<html data-theme="{expected}">' in page.text

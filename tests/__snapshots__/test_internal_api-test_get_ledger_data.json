@@ -796,6 +796,7 @@
     "show_closed_accounts": false,
     "show_metadata_indicators": true,
     "sidebar_show_queries": 5,
+    "theme": "default",
     "upcoming_events": 7,
     "uptodate_indicator_grey_lookback_days": 60,
     "use_external_editor": false
@@ -885,6 +886,8 @@
     "trip-new-york-2016",
     "trip-san-francisco-2015"
   ],
+  "theme": "default",
+  "themes": ["default", "venetian"],
   "upcoming_events_count": 0,
   "user_queries": [
     {

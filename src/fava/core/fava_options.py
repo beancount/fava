@@ -32,6 +32,9 @@ if TYPE_CHECKING:  # pragma: no cover
     from fava.util.date import FiscalYearEnd
 
 
+THEMES = ("default", "venetian")
+
+
 class OptionError(BeancountError):
     """An error for one the Fava options."""
 
@@ -89,6 +92,13 @@ class InvalidFiscalYearEndOptionError(ValueError):  # noqa: D101
         super().__init__(f"Invalid 'fiscal_year_end' option: '{value}'.")
 
 
+class UnknownThemeError(ValueError):  # noqa: D101
+    def __init__(self, value: str) -> None:
+        super().__init__(
+            f"Unknown theme '{value}'. Choose from {', '.join(THEMES)}."
+        )
+
+
 @dataclass
 class FavaOptions:
     """Options for Fava that can be set in the Beancount file."""
@@ -113,6 +123,7 @@ class FavaOptions:
     show_accounts_with_zero_transactions: bool = True
     show_closed_accounts: bool = False
     show_metadata_indicators: bool = True
+    theme: str = "default"
     sidebar_show_queries: int = 5
     upcoming_events: int = 7
     uptodate_indicator_grey_lookback_days: int = 60
@@ -218,6 +229,10 @@ def parse_option_custom_entry(  # noqa: PLR0912
         options.set_language(value)
     elif key == "locale":
         options.set_locale(value)
+    elif key == "theme":
+        if value not in THEMES:
+            raise UnknownThemeError(value)
+        options.theme = value
     elif key in STR_OPTS:
         setattr(options, key, value)
     elif key in BOOL_OPTS:

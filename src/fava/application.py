@@ -489,6 +489,7 @@ def create_app(
     *,
     load: bool = False,
     incognito: bool = False,
+    theme: str | None = None,
     read_only: bool = False,
     poll_watcher: bool = False,
 ) -> Flask:
@@ -497,6 +498,7 @@ def create_app(
     Arguments:
         files: The list of Beancount files (paths).
         load: Whether to load the Beancount files directly.
+        theme: Override the ledger theme.
         incognito: Whether to run in incognito mode.
         read_only: Whether to run in read-only mode.
         poll_watcher: Whether to use old poll watcher
@@ -513,6 +515,7 @@ def create_app(
     fava_app.config["HAVE_EXCEL"] = HAVE_EXCEL
     fava_app.config["BEANCOUNT_FILES"] = [str(f) for f in files]
     fava_app.config["INCOGNITO"] = incognito
+    fava_app.config["THEME"] = theme
     fava_app.config["LEDGERS"] = _LedgerSlugLoader(
         fava_app, load=load, poll_watcher=poll_watcher
     )

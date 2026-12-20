@@ -59,6 +59,7 @@
     "show-closed-accounts": "False",
     "show-metadata-indicators": "True",
     "sidebar-show-queries": "5",
+    "theme": "'default'",
     "upcoming-events": "7",
     "uptodate-indicator-grey-lookback-days": "60",
     "use-external-editor": "False"
