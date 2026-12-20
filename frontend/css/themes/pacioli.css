@@ -1,0 +1,119 @@
+:root[data-theme="pacioli"] {
+  --font-family:
+    "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
+    serif;
+
+  --background: #f6efdf;
+  --background-darker: #eee4cd;
+  --background-darkest: #e4d7ba;
+  --background-button: #dccda9;
+  --border-lighter: #e6dbc1;
+  --border: #dccfb0;
+  --border-darker: #c9b88f;
+
+  --text-color: #2c2219;
+  --text-color-lighter: #54453a;
+  --text-color-lightest: #6b5a47;
+  --text-color-chart: #2c2219;
+  --heading-color: #2c2219;
+  --link-color: #26427c;
+  --link-hover-color: #8c2f20;
+
+  --button-color: #fbf6ea;
+  --button-background: #8c2f20;
+  --button-muted-color: #54453a;
+  --button-muted-background: var(--background-button);
+
+  --sidebar-color: #54453a;
+  --sidebar-hover-color: #8c2f20;
+  --sidebar-background: #eee4cd;
+  --sidebar-border: #d3c39c;
+
+  --header-color: #fbf3e0;
+  --header-background: #7d291c;
+  --header-placeholder-color: #f0dac6;
+  --header-placeholder-background: #97402f;
+
+  --table-header-text: #54453a;
+  --table-header-background: #e4d7ba;
+  --table-border: #dccfb0;
+  --table-background-even: #f2e9d4;
+  --treetable-expander: #a67c2d;
+
+  --chart-axis: #75644f;
+  --chart-line-at-zero: #54453a;
+
+  --editor-activeline: #e4d7ba80;
+  --editor-account: #26427c;
+  --editor-comment: #54453a;
+  --editor-currencies: #6d3b78;
+  --editor-date: #2a6262;
+  --editor-number: #3f5a2c;
+  --editor-string: #8c2f20;
+  --bql-values: #3f5a2c;
+  --placeholder-background: var(--background);
+  --placeholder-color: var(--text-color-lighter);
+  --link-color-lighter: var(--link-color);
+  --warning: #cfa74f;
+  --error: #a61b12;
+  --green: #4f6b3c;
+  --dark-gray: var(--text-color);
+  --diff-green: #3f5a2c;
+  --diff-red: #8c2f20;
+  --chart-palette:
+    #26427c, #8c2f20, #c08a2e, #5f7350, #8a6f9c, #6b5a4a,
+    #2f6b6b, #ad6747, #918349, #526381, #865057, #738669, #936f42, #556964,
+    #705584;
+  font-variant-numeric: lining-nums tabular-nums;
+  color-scheme: light;
+
+  header {
+    border-bottom: 3px solid #b8923f;
+  }
+
+  article:not(:has(> form.fixed-fullsize-container)) {
+    scrollbar-gutter: stable;
+  }
+
+  .num,
+  .tooltip,
+  svg text {
+    font-family: var(--font-family);
+  }
+
+  .journal {
+    --journal-postings: #efe5cf;
+    --journal-hover-highlight: #e4d7ba99;
+    --journal-tag: #2f6b6b;
+    --journal-link: #8a5a14;
+    --journal-metadata: #6b5a47;
+    --journal-metadata-indicator: #54453a;
+    --journal-posting-indicator: #cdb98a;
+
+    .balance {
+      --entry-background: #dfe3c6;
+    }
+    .open {
+      --entry-background: #e9dfc6;
+    }
+    .close {
+      --entry-background: #cfc2a3;
+    }
+    .note,
+    .query,
+    .document {
+      --entry-background: #cfd8e3;
+    }
+    .custom,
+    .budget {
+      --entry-background: #efd9a0;
+    }
+    .other,
+    .pad {
+      --entry-background: #e4d7ba;
+    }
+    .pending {
+      --entry-background: #e9a697;
+    }
+  }
+}

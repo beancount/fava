@@ -11,6 +11,7 @@
     chart_toggled_currencies_set,
   } from "../stores/chart.ts";
   import { ctx, short } from "../stores/format.ts";
+  import { chart_palette } from "../stores/theme.ts";
   import Axis from "./Axis.svelte";
   import Brush from "./Brush.svelte";
   import type { BarChart } from "./bar.ts";
@@ -82,7 +83,9 @@
     sort(union(chart.accounts, get_internal_accounts(chart.accounts))),
   );
   let account_color_scale = $derived(
-    scaleOrdinal(hcl_color_range(color_accounts.length)).domain(color_accounts),
+    scaleOrdinal(
+      $chart_palette ?? hcl_color_range(color_accounts.length),
+    ).domain(color_accounts),
   );
 
   // Axes

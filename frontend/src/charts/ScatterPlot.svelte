@@ -107,7 +107,7 @@
     <Axis y axis={y_axis} />
     <g filter={desaturate_future_filter}>
       {#each dots_by_type as [type, dots] (type)}
-        <path d={dots_shape(dots)} fill={scatterplot_scale(type)} />
+        <path d={dots_shape(dots)} fill={$scatterplot_scale(type)} />
       {/each}
     </g>
   </Brush>

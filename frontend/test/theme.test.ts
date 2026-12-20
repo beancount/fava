@@ -1,0 +1,41 @@
+import { equal } from "node:assert/strict";
+import { test } from "node:test";
+
+import { get } from "svelte/store";
+
+import { ledger_data } from "../src/stores/index.ts";
+import { init_theme, theme } from "../src/stores/theme.ts";
+import { initialise_ledger_data } from "./helpers.ts";
+
+test("theme overrides, persistence and automatic fallback", async (t) => {
+  await initialise_ledger_data();
+  const data = get(ledger_data);
+  const root = document.documentElement;
+  const previous = root.dataset.theme;
+  localStorage.setItem("fava-ui-theme", '"unknown"');
+  const scheme = localStorage.getItem("fava-theme");
+  const stop = init_theme();
+  t.after(() => {
+    stop();
+    ledger_data.set(data);
+    localStorage.removeItem("fava-ui-theme");
+    if (previous === undefined) {
+      delete root.dataset.theme;
+    } else {
+      root.dataset.theme = previous;
+    }
+  });
+  equal(get(theme), "automatic");
+  equal(root.dataset.theme, "default");
+  ledger_data.set({ ...data, theme: "pacioli" });
+  equal(root.dataset.theme, "pacioli");
+  theme.set("default");
+  equal(root.dataset.theme, "default");
+  theme.set("automatic");
+  equal(root.dataset.theme, "pacioli");
+  theme.set("pacioli");
+  ledger_data.set(data);
+  equal(root.dataset.theme, "pacioli");
+  equal(localStorage.getItem("fava-ui-theme"), '"pacioli"');
+  equal(localStorage.getItem("fava-theme"), scheme);
+});

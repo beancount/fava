@@ -5,6 +5,7 @@ import { derived } from "svelte/store";
 import { current_url } from "../reports/report-url.ts";
 import { accounts, currencies_sorted } from "../stores/index.ts";
 import { operating_currency } from "../stores/options.ts";
+import { chart_palette } from "../stores/theme.ts";
 
 /**
  * Get an URL to set the time filter to the given value.
@@ -96,20 +97,24 @@ export const colors15 = hcl_color_range(15, 30, 80);
  * The scales for treemap and sunburst charts will be initialised with all
  * accounts on page init and currencies with all commodities.
  */
-export const scatterplot_scale = scaleOrdinal(colors10);
-
-export const treemap_scale = derived(accounts, ($accounts) =>
-  scaleOrdinal(colors15).domain($accounts),
+export const scatterplot_scale = derived(chart_palette, (palette) =>
+  scaleOrdinal(palette ?? colors10),
 );
 
-export const sunburst_scale = derived(accounts, ($accounts) =>
-  scaleOrdinal(colors10).domain($accounts),
+export const treemap_scale = derived(
+  [accounts, chart_palette],
+  ([$accounts, palette]) => scaleOrdinal(palette ?? colors15).domain($accounts),
+);
+
+export const sunburst_scale = derived(
+  [accounts, chart_palette],
+  ([$accounts, palette]) => scaleOrdinal(palette ?? colors10).domain($accounts),
 );
 
 export const currencies_scale = derived(
-  [operating_currency, currencies_sorted],
-  ([$operating_currency, $currencies_sorted]) =>
-    scaleOrdinal(colors10).domain([
+  [operating_currency, currencies_sorted, chart_palette],
+  ([$operating_currency, $currencies_sorted, palette]) =>
+    scaleOrdinal(palette ?? colors10).domain([
       ...$operating_currency,
       ...$currencies_sorted,
     ]),
