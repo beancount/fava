@@ -5,6 +5,7 @@ from __future__ import annotations
 import abc
 import atexit
 import logging
+import sys
 import threading
 from os import walk
 from pathlib import Path
@@ -224,6 +225,12 @@ def choose_watcher_for_path(
 ) -> WatcherBase:
     """Return a watcher suitable for a ledger at the given path."""
     if force_polling:
+        return Watcher()
+    if sys.platform.startswith(("freebsd", "openbsd", "netbsd", "dragonfly")):
+        log.warning(
+            "Falling back to polling watcher on %s (watchfiles unreliable).",
+            sys.platform,
+        )
         return Watcher()
     absolute_path = path.absolute()
     contains_symlink = any(
