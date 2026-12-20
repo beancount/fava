@@ -1,0 +1,102 @@
+:root[data-theme="terminal"] {
+  --font-family: var(--font-family-monospaced);
+  --background: #09110e;
+  --background-darker: #0e1c16;
+  --background-darkest: #162b21;
+  --background-button: #203b2e;
+  --border-lighter: #20382d;
+  --border: #2b503b;
+  --border-darker: #407654;
+  --text-color: #def9dd;
+  --text-color-lighter: #b9dec1;
+  --text-color-lightest: #99c7a8;
+  --link-color: #76fba0;
+  --link-hover-color: #ffd68a;
+  --header-background: #11291e;
+  --button-background: #82e6a0;
+  --header-placeholder-background: #123022;
+  --header-placeholder-color: #88ecab;
+  --editor-selection: #234c35;
+  --editor-string: #ffb386;
+  --editor-date: #86e5cf;
+  --editor-currencies: #d4ee91;
+  --chart-palette:
+    #76fba0, #ffd68a, #61d2c9, #badd65, #ff9076, #81bcfa, #e6a7d5, #a3e5ad,
+    #ffb353, #79a996, #bca7fd, #6ae8ba;
+  --link-color-lighter: var(--link-color);
+  --text-color-chart: var(--background);
+  --button-color: var(--background);
+  --header-color: var(--link-color);
+  --sidebar-hover-color: var(--link-hover-color);
+  --chart-axis: var(--text-color-lightest);
+  --chart-line-at-zero: var(--text-color);
+  --treetable-expander: var(--link-color);
+  --placeholder-background: var(--background);
+  --placeholder-color: var(--text-color-lightest);
+  --editor-activeline: var(--background-darkest);
+  --editor-comment: var(--text-color-lightest);
+  --editor-number: var(--text-color);
+  --editor-class: var(--link-hover-color);
+  --bql-values: var(--editor-date);
+  --error: #ff91a3;
+  --warning: #ffd477;
+  --green: #72efb8;
+  --dark-gray: var(--background);
+  --notification-color: var(--background);
+  --diff-red: var(--error);
+  --diff-green: var(--green);
+  color-scheme: dark;
+
+  header {
+    border-bottom: 2px solid var(--link-color);
+  }
+  header h1::before {
+    content: "> " / "";
+  }
+  button,
+  .button,
+  input {
+    border-radius: 0;
+  }
+  article:not(:has(> form.fixed-fullsize-container)) {
+    scrollbar-gutter: stable;
+  }
+
+  details.error summary {
+    color: var(--background);
+  }
+
+  .journal {
+    --journal-postings: var(--background-darker);
+    --journal-hover-highlight: var(--background-darkest);
+    --journal-tag: var(--link-hover-color);
+    --journal-link: var(--editor-date);
+    --journal-metadata: var(--text-color-lightest);
+    --journal-metadata-indicator: var(--background);
+    --journal-posting-indicator: var(--border-darker);
+    .postings {
+      opacity: 1;
+    }
+    .balance {
+      --entry-background: #203c2a;
+    }
+    .note,
+    .query,
+    .document {
+      --entry-background: #163336;
+    }
+    .custom,
+    .budget {
+      --entry-background: #3a3016;
+    }
+    .open,
+    .close,
+    .other,
+    .pad {
+      --entry-background: var(--background-darkest);
+    }
+    .pending {
+      --entry-background: #622630;
+    }
+  }
+}

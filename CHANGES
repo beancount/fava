@@ -4,7 +4,8 @@ Changelog
 Unreleased
 ----------
 
-Fava now includes a light Pacioli theme. Select it with `--theme pacioli`,
+Fava now includes Pacioli, Terminal and Shenzhen 2037 themes. Choose one
+with `--theme pacioli`, `--theme terminal`, `--theme shenzhen-2037`,
 `FAVA_THEME`, the `theme` ledger option or the Options page. Automatic clears
 the browser override. See the theme help for how to register a new scoped
 stylesheet and chart palette.

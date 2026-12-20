@@ -75,7 +75,7 @@
   }
 
   .error.bubble {
-    color: white;
+    color: var(--notification-color);
     background-color: var(--error);
   }
 </style>

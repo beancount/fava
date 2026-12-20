@@ -18,7 +18,7 @@ export const theme = local_storage_synced_store<string>(
       name,
       name === "default"
         ? _("Default")
-        : name.charAt(0).toUpperCase() + name.slice(1),
+        : name.charAt(0).toUpperCase() + name.slice(1).replaceAll("-", " "),
     ]),
   ],
 );

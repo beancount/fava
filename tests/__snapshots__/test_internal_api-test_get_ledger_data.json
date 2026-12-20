@@ -887,7 +887,7 @@
     "trip-san-francisco-2015"
   ],
   "theme": "default",
-  "themes": ["default", "pacioli"],
+  "themes": ["default", "pacioli", "terminal", "shenzhen-2037"],
   "upcoming_events_count": 0,
   "user_queries": [
     {

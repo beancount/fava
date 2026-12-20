@@ -20,6 +20,8 @@ import "../css/notifications.css";
 import "../css/tree-table.css";
 import "../css/tree-table-new.css";
 import "../css/themes/pacioli.css";
+import "../css/themes/terminal.css";
+import "../css/themes/shenzhen-2037.css";
 
 import { get as store_get } from "svelte/store";
 

@@ -1,4 +1,4 @@
-#: frontend/src/app.ts:81
+#: frontend/src/app.ts:83
 msgid "File change detected. Click to reload."
 msgstr ""
 
