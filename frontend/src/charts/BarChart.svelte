@@ -17,6 +17,7 @@
   import type { BarChart } from "./bar.ts";
   import { get_chart_tooltip } from "./context.ts";
   import {
+    account_color,
     currencies_scale,
     filter_ticks,
     hcl_color_range,
@@ -83,9 +84,11 @@
     sort(union(chart.accounts, get_internal_accounts(chart.accounts))),
   );
   let account_color_scale = $derived(
-    scaleOrdinal(
-      $chart_palette ?? hcl_color_range(color_accounts.length),
-    ).domain(color_accounts),
+    $chart_palette
+      ? (account: string) => account_color(account, $chart_palette)
+      : scaleOrdinal(hcl_color_range(color_accounts.length)).domain(
+          color_accounts,
+        ),
   );
 
   // Axes

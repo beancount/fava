@@ -4,8 +4,9 @@
   import { url_for_account } from "../helpers.ts";
   import { leaf } from "../lib/account.ts";
   import { ctx } from "../stores/format.ts";
+  import { chart_palette } from "../stores/theme.ts";
   import { get_chart_tooltip } from "./context.ts";
-  import { sunburst_scale } from "./helpers.ts";
+  import { sunburst_scale, tile_text_color } from "./helpers.ts";
   import {
     type AccountHierarchyDatum,
     type AccountHierarchyNode,
@@ -40,6 +41,7 @@
 >
   {#each nodes as d (d.data.account)}
     {const account = $derived(d.data.account)}
+    {const tile = $derived($sunburst_scale(account))}
     <g
       {@attach tooltip.following(() => [
         balance_with_percentage($ctx, d, currency),
@@ -59,7 +61,7 @@
       >
         <rect
           fill-rule="evenodd"
-          fill={$sunburst_scale(account)}
+          fill={tile}
           width={width * (d.y1 - d.y0)}
           height={height * (d.x1 - d.x0)}
           role="img"
@@ -67,6 +69,7 @@
           y={height * d.x0}
         />
         <text
+          style:fill={$chart_palette ? tile_text_color(tile) : undefined}
           dy=".5em"
           text-anchor="middle"
           x={(width * (d.y1 + d.y0)) / 2}

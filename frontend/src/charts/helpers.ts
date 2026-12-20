@@ -1,4 +1,4 @@
-import { hcl } from "d3-color";
+import { hcl, rgb } from "d3-color";
 import { scaleOrdinal } from "d3-scale";
 import { derived } from "svelte/store";
 
@@ -86,6 +86,32 @@ export function hcl_color_range(
     return hcl(hue, chroma, luminance);
   });
   return colors.map((c) => c.toString());
+}
+
+/** Choose the stronger WCAG contrast against an opaque tile. */
+export function tile_text_color(fill: string): string {
+  const { r, g, b } = rgb(fill);
+  function linear(channel: number): number {
+    const c = channel / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  }
+  const luminance =
+    0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+  const white = 1.05 / (luminance + 0.05);
+  const black = (luminance + 0.05) / 0.05;
+  return white > black ? "white" : "black";
+}
+
+/** Map the full account name to a stable palette index using DJB2. */
+export function account_color(
+  account: string,
+  palette: readonly string[],
+): string {
+  let hash = 5381;
+  for (const char of account) {
+    hash = (hash * 33 + char.charCodeAt(0)) >>> 0;
+  }
+  return palette[hash % palette.length] ?? "currentColor";
 }
 
 export const colors10 = hcl_color_range(10);

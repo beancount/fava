@@ -92,15 +92,6 @@
     font-family: var(--font-family);
   }
 
-  /* Keep labels legible over both light and dark treemap and icicle tiles. */
-  svg rect + a text,
-  svg a rect + text {
-    stroke: var(--background);
-    stroke-width: 3px;
-    stroke-linejoin: round;
-    paint-order: stroke;
-  }
-
   .journal {
     --journal-postings: #efe5cf;
     --journal-hover-highlight: #e4d7ba99;
