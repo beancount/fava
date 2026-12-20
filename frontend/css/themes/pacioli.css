@@ -69,6 +69,17 @@
 
   header {
     border-bottom: 3px solid #b8923f;
+
+    .header-icon:not(.loading) {
+      width: 30px;
+      height: 30px;
+      background:
+        var(--header-logo, url("./beans.png")) center / contain no-repeat;
+
+      path {
+        display: none;
+      }
+    }
   }
 
   article:not(:has(> form.fixed-fullsize-container)) {

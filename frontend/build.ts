@@ -122,6 +122,7 @@ async function run_build(dev: boolean) {
     resolveExtensions: [], // enforce explicit extensions
     loader: {
       ".wasm": "file",
+      ".png": "dataurl",
       ".woff": "empty",
       ".woff2": "file",
     },
