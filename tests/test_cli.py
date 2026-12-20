@@ -116,6 +116,6 @@ def test_theme_cli(monkeypatch: pytest.MonkeyPatch) -> None:
     result = runner.invoke(main, ["--theme", "unknown"])
     assert result.exit_code == 2
     assert "default" in result.output
-    assert "venetian" in result.output
-    with main.make_context("fava", ["--theme", "venetian"]) as ctx:
-        assert ctx.params["theme"] == "venetian"
+    assert "pacioli" in result.output
+    with main.make_context("fava", ["--theme", "pacioli"]) as ctx:
+        assert ctx.params["theme"] == "pacioli"

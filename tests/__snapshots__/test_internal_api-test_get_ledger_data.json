@@ -887,7 +887,7 @@
     "trip-san-francisco-2015"
   ],
   "theme": "default",
-  "themes": ["default", "venetian"],
+  "themes": ["default", "pacioli"],
   "upcoming_events_count": 0,
   "user_queries": [
     {

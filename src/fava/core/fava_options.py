@@ -32,7 +32,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from fava.util.date import FiscalYearEnd
 
 
-THEMES = ("default", "venetian")
+THEMES = ("default", "pacioli")
 
 
 class OptionError(BeancountError):

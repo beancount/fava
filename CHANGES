@@ -4,7 +4,7 @@ Changelog
 Unreleased
 ----------
 
-Fava now includes a light Venetian theme. Select it with `--theme venetian`,
+Fava now includes a light Pacioli theme. Select it with `--theme pacioli`,
 `FAVA_THEME`, the `theme` ledger option or the Options page. Automatic clears
 the browser override. See the theme help for how to register a new scoped
 stylesheet and chart palette.

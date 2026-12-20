@@ -254,18 +254,18 @@ operating currencies and those currencies that match ISO 4217 currency codes.
 
 ## theme
 
-Choose `default` for Fava's usual appearance or `venetian` for a light theme
-with a parchment background and serif figures.
+Choose `default` for Fava's usual appearance or `pacioli` for a light theme with
+a parchment background and serif figures.
 
 ```beancount
-2026-01-01 custom "fava-option" "theme" "venetian"
+2026-01-01 custom "fava-option" "theme" "pacioli"
 ```
 
-Run `fava --theme venetian ledger.beancount` or set `FAVA_THEME=venetian` to
+Run `fava --theme pacioli ledger.beancount` or set `FAVA_THEME=pacioli` to
 override the ledger. A theme chosen on the Options page takes priority for all
 ledgers in this browser on the same site. Choose **Automatic** to use the
-command line setting, then the ledger setting, then `default`. Venetian
-preserves your saved color scheme for when you switch back.
+command line setting, then the ledger setting, then `default`. Pacioli preserves
+your saved color scheme for when you switch back.
 
 To add a built-in theme, register its name in `THEMES` in
 `src/fava/core/fava_options.py`. Create `frontend/css/themes/NAME.css`, scope
