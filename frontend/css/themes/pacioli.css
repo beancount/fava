@@ -38,7 +38,7 @@
   --table-header-background: #e4d7ba;
   --table-border: #dccfb0;
   --table-background-even: #f2e9d4;
-  --treetable-expander: #a67c2d;
+  --treetable-expander: #795315;
 
   --chart-axis: #75644f;
   --chart-line-at-zero: #54453a;
@@ -81,6 +81,14 @@
     font-family: var(--font-family);
   }
 
+  /* Keep labels legible over both light and dark treemap tiles. */
+  svg rect + a text {
+    stroke: var(--background);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+
   .journal {
     --journal-postings: #efe5cf;
     --journal-hover-highlight: #e4d7ba99;
@@ -89,6 +97,10 @@
     --journal-metadata: #6b5a47;
     --journal-metadata-indicator: #54453a;
     --journal-posting-indicator: #cdb98a;
+
+    .postings {
+      opacity: 1;
+    }
 
     .balance {
       --entry-background: #dfe3c6;
