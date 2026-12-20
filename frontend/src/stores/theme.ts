@@ -30,7 +30,7 @@ function bean_icon(style: CSSStyleDeclaration): string {
   const bean = style.getPropertyValue("--button-background").trim();
   const seam = style.getPropertyValue("--button-color").trim();
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-    <path fill="${bean}" stroke="${seam}" stroke-width="1.5" d="M2 19C3 9 12 1 21 2C32 3 33 17 23 19C18 20 18 21 16 26C12 34 0 30 2 19Z"/>
+    <path fill="${bean}" d="M2 19C3 9 12 1 21 2C32 3 33 17 23 19C18 20 18 21 16 26C12 34 0 30 2 19Z"/>
     <path fill="none" stroke="${seam}" stroke-linecap="round" stroke-width="3" d="M11 20Q13 13 21 12"/>
   </svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;

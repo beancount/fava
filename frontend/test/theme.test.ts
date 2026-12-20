@@ -82,7 +82,7 @@ test("switching back to default restores the favicon and both chart palettes", (
   const accounts = get(treemap_scale).range();
 
   theme.set("pacioli");
-  match(decodeURIComponent(icon.href), /fill="#8c2f20"/);
+  match(decodeURIComponent(icon.href), /<path fill="#8c2f20" d=/);
   deepEqual(get(currencies_scale).range(), ["#26427c", "#8c2f20"]);
   deepEqual(get(treemap_scale).range(), ["#26427c", "#8c2f20"]);
 
