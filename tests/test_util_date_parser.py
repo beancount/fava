@@ -183,6 +183,10 @@ def test_parse_date_fiscal_quarter_without_quarters(string: str) -> None:
         ("2014-12-29", "2015-01-05", "2015-W01"),
         ("2024-12-30", "2025-01-06", "2025-W01"),
         ("2015-04-01", "2015-07-01", "2015-Q2"),
+        ("2024-01-01", "2024-07-01", "2024-H1"),
+        ("2024-07-01", "2025-01-01", "2024-h2"),
+        ("2024-07-01", "2025-07-01", "2024-H2 - 2025-H1"),
+        ("9999-07-01", "9999-12-31", "9999-H2"),
         ("2014-10-01", "2015-01-01", "FY2015-Q2"),
         ("2014-01-01", "2016-01-01", "2014-2015"),
         ("2011-10-01", "2016-01-01", "2011-10 - 2015"),
@@ -197,6 +201,14 @@ def test_parse_date(expect_start: str, expect_end: str, text: str) -> None:
     assert parse_date(text, FiscalYearEnds.AU_NZ) == expected
     if "FY" not in text:
         assert parse_date(text) == expected
+
+
+@pytest.mark.parametrize("text", ["2024-H3", "FY2024-H1", "2024-H1-01"])
+def test_parse_date_invalid_half_year(text: str) -> None:
+    with pytest.raises(
+        ValueError, match=r"Unexpected .* in parsed expression"
+    ):
+        parse_date(text)
 
 
 @pytest.mark.parametrize(
