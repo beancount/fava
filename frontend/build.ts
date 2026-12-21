@@ -123,6 +123,7 @@ async function run_build(dev: boolean) {
     loader: {
       ".wasm": "file",
       ".png": "dataurl",
+      ".svg": "dataurl",
       ".woff": "empty",
       ".woff2": "file",
     },

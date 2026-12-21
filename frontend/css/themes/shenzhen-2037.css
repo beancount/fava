@@ -1,4 +1,34 @@
+/*
+ * Alibaba PuHuiTi 3.0, subset to Latin and served only for this theme. The
+ * full font is used when it is installed locally. See fonts/README.md.
+ */
+@font-face {
+  font-family: "Alibaba PuHuiTi 3.0";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local("Alibaba PuHuiTi 3 55 Regular"),
+    local("AlibabaPuHuiTi_3_55_Regular"),
+    url("./fonts/alibaba-puhuiti-3-55-regular-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 3.0";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src:
+    local("Alibaba PuHuiTi 3 65 Medium"),
+    local("AlibabaPuHuiTi_3_65_Medium"),
+    url("./fonts/alibaba-puhuiti-3-65-medium-latin.woff2") format("woff2");
+}
+
 :root[data-theme="shenzhen-2037"] {
+  --font-family:
+    "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", "Noto Sans SC",
+    sans-serif;
+
   --background: #0c0c20;
   --background-darker: #15142f;
   --background-darkest: #211f43;
@@ -54,6 +84,17 @@
 
   header h1 {
     text-shadow: 0 0 12px #49f6ff66;
+  }
+
+  header .header-icon:not(.loading) {
+    width: 30px;
+    height: 30px;
+    background:
+      var(--header-logo, url("./neon-beans.svg")) center / contain no-repeat;
+
+    path {
+      display: none;
+    }
   }
   article:not(:has(> form.fixed-fullsize-container)) {
     scrollbar-gutter: stable;
