@@ -171,14 +171,10 @@ class ChartModule(FavaModule):
                 )
                 for account, acct_value in account_inventories.items()
             }
-            budgets = (
-                self.ledger.budgets.calculate_children(
-                    accounts,
-                    date_range.begin,
-                    date_range.end,
-                )
-                if isinstance(accounts, str)
-                else {}
+            budgets = self.ledger.budgets.calculate_children(
+                accounts,
+                date_range.begin,
+                date_range.end,
             )
 
             if invert:

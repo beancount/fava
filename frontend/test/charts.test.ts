@@ -19,6 +19,34 @@ import { ScatterPlot } from "../src/charts/scatterplot.ts";
 import { FiscalYearEnd } from "../src/lib/interval.ts";
 import { load_json_snapshot } from "./helpers.ts";
 
+test("net profit budgets reach bar chart data across periods", async () => {
+  const data = await load_json_snapshot(
+    "test_core_charts-test_interval_totals_net_profit_periods.json",
+  );
+  const parsed = ParsedBarChart.validator({
+    label: "Net Profit",
+    key: "net_profit",
+    interval: "month",
+    data,
+  }).unwrap();
+  // Missing budgets stay absent; an explicitly balanced budget keeps its currency.
+  deepEqual(
+    parsed.data.map((d) => d.budgets),
+    [{}, { USD: 60.2 }, { USD: -57.35 }, { USD: 0 }],
+  );
+  const chart = parsed.with_context({ currencies: ["USD"], fiscal_year_end });
+  const { bar_groups } = chart.filter(new Set(), new Set());
+  deepEqual(
+    bar_groups.map((d) => d.values),
+    [
+      [{ currency: "USD", value: 70, budget: 0 }],
+      [{ currency: "USD", value: 70, budget: 60.2 }],
+      [{ currency: "USD", value: 70, budget: -57.35 }],
+      [{ currency: "USD", value: 0, budget: 0 }],
+    ],
+  );
+});
+
 test("chart helpers (filter ticks)", () => {
   deepEqual(filter_ticks(["1", "2", "3"], 2), ["1", "3"]);
   deepEqual(filter_ticks(["1", "2", "3"], 4), ["1", "2", "3"]);
