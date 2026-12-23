@@ -3,15 +3,15 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03 21:29+0200\n"
-"PO-Revision-Date: 2026-12-05 21:51+0000\n"
+"PO-Revision-Date: 2026-12-23 07:54+0000\n"
 "Last-Translator: mobalk <mobalk@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Hungarian <https://hosted.weblate.org/projects/fava/fava/hu/"
-">\n"
+"Language-Team: Hungarian <https://hosted.weblate.org/projects/fava/fava/hu/>"
+"\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: frontend/src/app.ts:79
@@ -19,14 +19,12 @@ msgid "File change detected. Click to reload."
 msgstr "A fájl megváltozott. Kattints az újratöltéshez."
 
 #: frontend/src/charts/Chart.svelte:77
-#, fuzzy
-#| msgid "Toggle metadata"
 msgid "Toggle charts"
-msgstr "Metaadatok be/ki"
+msgstr "Grafikon be/ki"
 
 #: frontend/src/charts/ChartLegend.svelte:56
 msgid "All"
-msgstr ""
+msgstr "Mind"
 
 #: frontend/src/charts/ChartSwitcher.svelte:42
 msgid "Previous"
@@ -56,7 +54,7 @@ msgstr "Átváltva: %(currency)s"
 
 #: frontend/src/charts/ConversionAndInterval.svelte:30
 msgid "Conversion"
-msgstr ""
+msgstr "Átváltás"
 
 #: frontend/src/charts/HierarchyContainer.svelte:34
 msgid "Chart is empty."
@@ -64,7 +62,7 @@ msgstr "A diagram üres."
 
 #: frontend/src/components/IntervalSelect.svelte:18
 msgid "Interval"
-msgstr ""
+msgstr "Időszak"
 
 #: frontend/src/editor/DeleteButton.svelte:12
 msgid "Deleting…"
@@ -147,11 +145,11 @@ msgstr "Pénznem"
 
 #: frontend/src/entry-forms/EntryMetadata.svelte:16
 msgid "None"
-msgstr ""
+msgstr "Egyik sem"
 
 #: frontend/src/entry-forms/EntryMetadata.svelte:17
 msgid "Boolean"
-msgstr ""
+msgstr "Logikai"
 
 #: frontend/src/entry-forms/EntryMetadata.svelte:19
 #: frontend/src/reports/commodities/CommodityTable.svelte:18
@@ -163,7 +161,7 @@ msgstr "Dátum"
 
 #: frontend/src/entry-forms/EntryMetadata.svelte:21
 msgid "String"
-msgstr ""
+msgstr "Szöveg"
 
 #: frontend/src/entry-forms/EntryMetadata.svelte:40
 #: frontend/src/reports/options/OptionsTable.svelte:14
@@ -324,10 +322,9 @@ msgstr "Árfolyamok"
 #: frontend/src/reports/editor/Sources.svelte:59
 #: frontend/src/reports/journal/JournalGroupHeading.svelte:32
 #: frontend/src/tree-table/AccountCell.svelte:29
-#, fuzzy, python-format
-#| msgid "Toggle %(type)s entries"
+#, python-format
 msgid "Toggle %(name)s"
-msgstr "%(type)s bejegyzések be/ki"
+msgstr "%(name)s bejegyzések be/ki"
 
 #: frontend/src/reports/documents/Documents.svelte:75
 msgid "Move or rename document"
@@ -577,16 +574,12 @@ msgid "Toggle postings"
 msgstr "Tételek be/ki"
 
 #: frontend/src/reports/journal/JournalFilters.svelte:46
-#, fuzzy
-#| msgid "Group by"
 msgid "Group"
-msgstr "Csoportosítás"
+msgstr "Csoport"
 
 #: frontend/src/reports/journal/JournalFilters.svelte:46
-#, fuzzy
-#| msgid "Group by"
 msgid "Group by interval"
-msgstr "Csoportosítás"
+msgstr "Időszak szerinti csoportosítás"
 
 #: frontend/src/reports/journal/JournalHeaders.svelte:40
 msgid "F"
@@ -608,7 +601,7 @@ msgstr "Napló"
 
 #: frontend/src/reports/journal/entries/PadEntry.svelte:19
 msgid "from"
-msgstr ""
+msgstr "innen"
 
 #: frontend/src/reports/options/Options.svelte:13
 msgid "Color scheme"
@@ -711,7 +704,7 @@ msgstr "Billentyűparancsok megjelenítése"
 
 #: frontend/src/sidebar/FilterForm.svelte:41
 msgid "Time"
-msgstr "Időszak"
+msgstr "Év"
 
 #: frontend/src/sidebar/FilterForm.svelte:63
 msgid "Filter by tag, payee, …"
