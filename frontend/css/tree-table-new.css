@@ -46,3 +46,60 @@
     border-top: 1px solid var(--table-border);
   }
 }
+
+.interval-tree {
+  overflow-x: auto;
+}
+
+/* Scroll inside the table, with the dates and accounts sticking to its edges. */
+@media screen and (width > 767px) {
+  .flex-table.tree.interval-tree {
+    max-height: 80vh;
+    overflow: auto;
+    isolation: isolate;
+
+    .head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    p {
+      width: max-content;
+      min-width: 100%;
+
+      & > span:first-child {
+        position: sticky;
+        left: var(--account-indent, 0);
+        z-index: 1;
+        contain: inline-size;
+        overflow-wrap: anywhere;
+
+        /* Cover the numbers scrolling below the indentation. */
+        &::before {
+          position: absolute;
+          inset: -1px 100% -1px auto;
+          width: var(--account-indent, 0);
+          margin-right: 1px;
+          content: "";
+          background-color: var(--background);
+        }
+      }
+    }
+
+    li {
+      &:not(.head) > p > span:first-child:not(.dragover) {
+        background-color: var(--background);
+      }
+
+      &:has(> ol) > p > span:first-child::after {
+        left: -1px;
+      }
+    }
+
+    /* The parent draws a border here. */
+    ol > li:first-child > p > span:first-child::before {
+      top: 0;
+    }
+  }
+}
