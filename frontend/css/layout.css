@@ -20,6 +20,7 @@ For those reports, the .fixed-fullsize-container be used.
 
 :root {
   --aside-width: 160px;
+  --article-padding: 1.5em;
 }
 
 body {
@@ -48,7 +49,7 @@ header {
 article {
   position: relative;
   grid-area: main;
-  padding: 1.5em;
+  padding: var(--article-padding);
   overflow-x: auto;
 }
 

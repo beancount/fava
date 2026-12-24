@@ -46,3 +46,50 @@
     border-top: 1px solid var(--table-border);
   }
 }
+
+.interval-tree {
+  overflow-x: auto;
+}
+
+/* Stick dates and accounts to the edges of the <article>. */
+@media screen and (width > 767px) {
+  .flex-table.tree.interval-tree {
+    width: max-content;
+    min-width: 100%;
+    overflow-x: visible;
+    isolation: isolate;
+
+    .head {
+      position: sticky;
+      top: calc(-1 * var(--article-padding));
+      z-index: 2;
+    }
+
+    p > span:first-child {
+      position: sticky;
+      left: calc(var(--account-indent, 0em) - var(--article-padding));
+      z-index: 1;
+      contain: inline-size; /* wrap long account names */
+    }
+
+    li:not(.head) > p > span:first-child:not(.dragover) {
+      background-color: var(--background);
+
+      /* Cover the numbers scrolling below the indentation. */
+      box-shadow:
+        calc(-1 * var(--account-indent, 0em)) 0 var(--background),
+        calc(-1 * var(--account-indent, 0em)) 2px var(--background);
+    }
+
+    /* The parent draws a border here. */
+    ol > li:first-child > p > span:first-child:not(.dragover) {
+      box-shadow:
+        calc(-1 * var(--account-indent, 0em)) 1px var(--background),
+        calc(-1 * var(--account-indent, 0em)) 2px var(--background);
+    }
+
+    li:has(> ol) > p > span:first-child::after {
+      left: -1px;
+    }
+  }
+}
