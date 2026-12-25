@@ -8,6 +8,8 @@ from pathlib import Path
 
 import click
 
+from fava.core.fava_options import THEMES
+
 
 class AddressInUse(click.ClickException):  # noqa: D101
     def __init__(self, port: int) -> None:  # pragma: no cover
@@ -96,6 +98,7 @@ def _trusted_hosts(
         " localhost."
     ),
 )
+@click.option("--theme", type=click.Choice(THEMES), help="Set the theme.")
 @click.option("--prefix", type=str, help="Set an URL prefix.")
 @click.option(
     "--incognito",
@@ -130,6 +133,7 @@ def main(  # noqa: PLR0913
     trusted_host: tuple[str, ...] = (),
     prefix: str | None = None,
     incognito: bool = False,
+    theme: str | None = None,
     read_only: bool = False,
     debug: bool = False,
     profile: bool = False,
@@ -156,6 +160,7 @@ def main(  # noqa: PLR0913
     app = create_app(
         all_filenames,
         incognito=incognito,
+        theme=theme,
         read_only=read_only,
         poll_watcher=poll_watcher,
     )

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <filter
+      id="glow"
+      filterUnits="userSpaceOnUse"
+      x="-16"
+      y="-16"
+      width="128"
+      height="128"
+    >
+      <feGaussianBlur stdDeviation="2.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <g id="bean" stroke-linejoin="round" stroke-linecap="round">
+      <path
+        d="M2 19C3 9 12 1 21 2C32 3 33 17 23 19C18 20 18 21 16 26C12 34 0 30 2 19Z"
+        fill="#0c0c20"
+        fill-opacity="0.9"
+        stroke-width="2.4"
+      />
+      <path d="M11 20Q13 13 21 12" fill="none" stroke-width="2" />
+    </g>
+  </defs>
+  <g filter="url(#glow)">
+    <use
+      href="#bean"
+      stroke="#49f6ff"
+      transform="translate(52 21) rotate(28) scale(1.15) translate(-17 -17)"
+    />
+    <use
+      href="#bean"
+      stroke="#ff62c7"
+      transform="translate(26 51) rotate(19) scale(1.15) translate(-17 -17)"
+    />
+    <use
+      href="#bean"
+      stroke="#b591ff"
+      transform="translate(67 68) rotate(-35) scale(1.15) translate(-17 -17)"
+    />
+  </g>
+</svg>

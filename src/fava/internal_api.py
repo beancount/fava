@@ -15,6 +15,7 @@ from flask_babel import gettext
 from msgspec import Struct
 
 from fava.context import g
+from fava.core.fava_options import THEMES
 from fava.serialisation import serialise
 from fava.util.excel import HAVE_EXCEL
 
@@ -60,6 +61,8 @@ class LedgerData(Struct, frozen=True):
     currency_names: dict[str, str]
     errors: Sequence[SerialisedError]
     fava_options: FavaOptions
+    theme: str
+    themes: tuple[str, ...]
     incognito: bool
     have_excel: bool
     links: Sequence[str]
@@ -109,6 +112,8 @@ def get_ledger_data() -> LedgerData:
         ledger.commodities.names,
         get_errors(),
         ledger.fava_options,
+        current_app.config["THEME"] or ledger.fava_options.theme,
+        THEMES,
         current_app.config["INCOGNITO"],
         HAVE_EXCEL,
         ledger.attributes.links,

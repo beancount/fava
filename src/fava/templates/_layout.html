@@ -1,10 +1,20 @@
 {% set partial = request.args.get('partial') %}
 {% if not partial %}
 <!doctype html>
-<html>
+{% set data = get_ledger_data() %}
+<html data-theme="{{ data.theme }}">
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="{{ static_url('favicon.ico') }}">
+    <script>
+      // Apply the browser override before first paint, even on slow connections.
+      try {
+        const saved = JSON.parse(localStorage.getItem("fava-ui-theme"));
+        if ({{ data.themes|tojson }}.includes(saved)) {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {} // Storage may be unavailable or contain invalid JSON.
+    </script>
     <link rel="stylesheet" href="{{ static_url('app.css') }}">
     <title>{{ page_title or "" }} - {{ ledger.options.title }}</title>
     <script type="module" src="{{ static_url('app.js') }}"></script>
@@ -18,7 +28,7 @@
       {% if partial %}<script type="application/json" id="ledger-mtime">{{ ledger.mtime|tojson }}</script>{% endif %}
       {%- if not partial %}
     </article>
-    <script type="application/json" id="ledger-data">{{ get_ledger_data()|tojson }}</script>
+    <script type="application/json" id="ledger-data">{{ data|tojson }}</script>
     <script type="application/json" id="ledger-mtime">{{ ledger.mtime|tojson }}</script>
     <script type="application/json" id="translations">{{ translations()|tojson }}</script>
   </body>

@@ -1,0 +1,140 @@
+/*
+ * Alibaba PuHuiTi 3.0, subset to Latin and served only for this theme. The
+ * full font is used when it is installed locally. See fonts/README.md.
+ */
+@font-face {
+  font-family: "Alibaba PuHuiTi 3.0";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local("Alibaba PuHuiTi 3 55 Regular"),
+    local("AlibabaPuHuiTi_3_55_Regular"),
+    url("./fonts/alibaba-puhuiti-3-55-regular-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 3.0";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src:
+    local("Alibaba PuHuiTi 3 65 Medium"),
+    local("AlibabaPuHuiTi_3_65_Medium"),
+    url("./fonts/alibaba-puhuiti-3-65-medium-latin.woff2") format("woff2");
+}
+
+:root[data-theme="shenzhen-2037"] {
+  --font-family:
+    "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", "Noto Sans SC",
+    sans-serif;
+
+  --background: #0c0c20;
+  --background-darker: #15142f;
+  --background-darkest: #211f43;
+  --background-button: #30265a;
+  --border-lighter: #292551;
+  --border: #40346d;
+  --border-darker: #685198;
+  --text-color: #f8f4ff;
+  --text-color-lighter: #e0d9ff;
+  --text-color-lightest: #bdb6ea;
+  --link-color: #54f5ff;
+  --link-hover-color: #ff8bd3;
+  --header-background: #21113c;
+  --button-background: #ff83da;
+  --header-placeholder-background: #341849;
+  --header-placeholder-color: #f8cfff;
+  --editor-selection: #513574;
+  --editor-string: #ffa1d9;
+  --editor-date: #77f9df;
+  --editor-currencies: #e1b4ff;
+  --chart-palette:
+    #49f6ff, #ff62c7, #b591ff, #61ffb5, #ffe15a, #ff8368, #709aff, #f6a4ff,
+    #33ccc9, #ffb174, #99ebff, #d2ff86;
+  --link-color-lighter: var(--link-color);
+  --text-color-chart: var(--background);
+  --button-color: var(--background);
+  --header-color: var(--link-color);
+  --sidebar-hover-color: var(--link-hover-color);
+  --chart-axis: var(--text-color-lightest);
+  --chart-line-at-zero: var(--text-color);
+  --treetable-expander: var(--link-color);
+  --placeholder-background: var(--background);
+  --placeholder-color: var(--text-color-lightest);
+  --editor-activeline: var(--background-darkest);
+  --editor-comment: var(--text-color-lightest);
+  --editor-number: var(--text-color);
+  --editor-class: var(--link-hover-color);
+  --bql-values: var(--editor-date);
+  --error: #ff91a3;
+  --warning: #ffd477;
+  --green: #72efb8;
+  --dark-gray: var(--background);
+  --notification-color: var(--background);
+  --diff-red: var(--error);
+  --diff-green: var(--green);
+  color-scheme: dark;
+
+  header {
+    background-image: linear-gradient(110deg, #17234b, #371348 75%);
+    border-bottom: 2px solid var(--link-color);
+    border-image: linear-gradient(90deg, #49f6ff, #b591ff, #ff62c7) 1;
+  }
+
+  header h1 {
+    text-shadow: 0 0 12px #49f6ff66;
+  }
+
+  header .header-icon:not(.loading) {
+    width: 30px;
+    height: 30px;
+    background:
+      var(--header-logo, url("./neon-beans.svg")) center / contain no-repeat;
+
+    path {
+      display: none;
+    }
+  }
+  article:not(:has(> form.fixed-fullsize-container)) {
+    scrollbar-gutter: stable;
+  }
+
+  details.error summary {
+    color: var(--background);
+  }
+
+  .journal {
+    --journal-postings: var(--background-darker);
+    --journal-hover-highlight: var(--background-darkest);
+    --journal-tag: var(--link-hover-color);
+    --journal-link: var(--editor-date);
+    --journal-metadata: var(--text-color-lightest);
+    --journal-metadata-indicator: var(--background);
+    --journal-posting-indicator: var(--border-darker);
+    .postings {
+      opacity: 1;
+    }
+    .balance {
+      --entry-background: #123c41;
+    }
+    .note,
+    .query,
+    .document {
+      --entry-background: #202955;
+    }
+    .custom,
+    .budget {
+      --entry-background: #422450;
+    }
+    .open,
+    .close,
+    .other,
+    .pad {
+      --entry-background: var(--background-darkest);
+    }
+    .pending {
+      --entry-background: #752249;
+    }
+  }
+}

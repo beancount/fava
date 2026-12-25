@@ -251,3 +251,27 @@ Default: Not set
 When set, the currency conversion select dropdown in all charts will show the
 list of currencies specified in this option. By default, Fava lists all
 operating currencies and those currencies that match ISO 4217 currency codes.
+
+## theme
+
+Choose `default` for Fava's usual appearance or `pacioli` for a light theme with
+a parchment background and serif figures. For a dark theme, choose `terminal`
+for a green monospaced display or `shenzhen-2037` for neon accents.
+
+```beancount
+2026-01-01 custom "fava-option" "theme" "pacioli"
+```
+
+Run `fava --theme pacioli ledger.beancount` or set `FAVA_THEME=pacioli` to
+override the ledger. A theme chosen on the Options page takes priority for all
+ledgers in this browser on the same site. Choose **Automatic** to use the
+command line setting, then the ledger setting, then `default`. The built-in
+themes preserve your saved color scheme for when you switch back.
+
+To add a built-in theme, register its name in `THEMES` in
+`src/fava/core/fava_options.py`. Create `frontend/css/themes/NAME.css`, scope
+all rules to `:root[data-theme="NAME"]` and import it after the other styles in
+`frontend/src/app.ts`. Override the variables in `frontend/css/style.css`,
+including journal variables on the nested `.journal` selector. Optionally set
+`--chart-palette` to a comma-separated list of hex colors. Run `make` to
+rebuild.

@@ -4,8 +4,9 @@
   import { url_for_account } from "../helpers.ts";
   import { leaf } from "../lib/account.ts";
   import { ctx } from "../stores/format.ts";
+  import { chart_palette } from "../stores/theme.ts";
   import { get_chart_tooltip } from "./context.ts";
-  import { treemap_scale } from "./helpers.ts";
+  import { tile_text_color, treemap_scale } from "./helpers.ts";
   import {
     type AccountHierarchyDatum,
     type AccountHierarchyNode,
@@ -43,6 +44,7 @@
 <svg viewBox={`0 0 ${width.toString()} ${height.toString()}`}>
   {#each leaves as d (d.data.account)}
     {const account = $derived(d.data.account)}
+    {const tile = $derived(fill(d))}
     <g
       transform={`translate(${d.x0.toString()},${d.y0.toString()})`}
       {@attach tooltip.following(() => [
@@ -50,9 +52,10 @@
         domHelpers.em(account),
       ])}
     >
-      <rect fill={fill(d)} width={d.x1 - d.x0} height={d.y1 - d.y0} />
+      <rect fill={tile} width={d.x1 - d.x0} height={d.y1 - d.y0} />
       <a href={$url_for_account(account)}>
         <text
+          style:fill={$chart_palette ? tile_text_color(tile) : undefined}
           dy=".5em"
           x={(d.x1 - d.x0) / 2}
           y={(d.y1 - d.y0) / 2}

@@ -22,6 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
 def test_fava_options_errors(load_doc_custom_entries: list[Custom]) -> None:
     """
+    2016-06-14 custom "fava-option" "theme" "missing"
     2016-06-14 custom "fava-option"
     2016-06-14 custom "fava-option" 10
     2016-06-14 custom "fava-option" 10 10
@@ -29,7 +30,8 @@ def test_fava_options_errors(load_doc_custom_entries: list[Custom]) -> None:
     2016-06-14 custom "fava-option" "fiscal-year-end" "not a date"
     """
     options, errors = parse_options(load_doc_custom_entries)
-    assert len(errors) == 5
+    assert len(errors) == 6
+    assert options.theme == "default"
 
     with pytest.raises(NotARegularExpressionError):
         options.set_insert_entry("((", dt.date.min, "<string>", 0)

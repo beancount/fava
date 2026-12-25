@@ -1,4 +1,4 @@
-#: frontend/src/app.ts:79
+#: frontend/src/app.ts:83
 msgid "File change detected. Click to reload."
 msgstr ""
 
@@ -588,18 +588,22 @@ msgid "from"
 msgstr ""
 
 #: frontend/src/reports/options/Options.svelte:13
+msgid "Theme"
+msgstr ""
+
+#: frontend/src/reports/options/Options.svelte:19
 msgid "Color scheme"
 msgstr ""
 
-#: frontend/src/reports/options/Options.svelte:20
+#: frontend/src/reports/options/Options.svelte:26
 msgid "Fava options"
 msgstr ""
 
-#: frontend/src/reports/options/Options.svelte:21
+#: frontend/src/reports/options/Options.svelte:27
 msgid "help"
 msgstr ""
 
-#: frontend/src/reports/options/Options.svelte:25
+#: frontend/src/reports/options/Options.svelte:31
 msgid "Beancount options"
 msgstr ""
 
@@ -736,6 +740,14 @@ msgstr ""
 msgid "Light"
 msgstr ""
 
+#: frontend/src/stores/theme.ts:16
+msgid "Automatic"
+msgstr ""
+
+#: frontend/src/stores/theme.ts:20
+msgid "Default"
+msgstr ""
+
 #: frontend/src/tree-table/AccountCellHeader.svelte:23
 msgid ""
 "Hold Shift while clicking to expand all children.\n"
@@ -754,11 +766,11 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: src/fava/internal_api.py:176
+#: src/fava/internal_api.py:181
 msgid "Account Balance"
 msgstr ""
 
-#: src/fava/internal_api.py:228
+#: src/fava/internal_api.py:233
 msgid "Net Worth"
 msgstr ""
 

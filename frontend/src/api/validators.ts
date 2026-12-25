@@ -102,6 +102,8 @@ export const ledgerDataValidator = object({
   extensions,
   fava_options,
   have_excel: boolean,
+  theme: string,
+  themes: array(string),
   incognito: boolean,
   links: array(string),
   options,

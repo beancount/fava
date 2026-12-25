@@ -4,6 +4,12 @@ Changelog
 Unreleased
 ----------
 
+Fava now includes Pacioli, Terminal and Shenzhen 2037 themes. Choose one
+with `--theme pacioli`, `--theme terminal`, `--theme shenzhen-2037`,
+`FAVA_THEME`, the `theme` ledger option or the Options page. Automatic clears
+the browser override. See the theme help for how to register a new scoped
+stylesheet and chart palette.
+
 A Danish and a Hungarian translation were added. Aligning amounts in the editor
 now uses the parse tree, which handles arithmetic expressions correctly.
 Metadata values keep their type (string, number, amount, date, boolean) when

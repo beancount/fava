@@ -19,6 +19,9 @@ import "../css/journal-table.css";
 import "../css/notifications.css";
 import "../css/tree-table.css";
 import "../css/tree-table-new.css";
+import "../css/themes/pacioli.css";
+import "../css/themes/terminal.css";
+import "../css/themes/shenzhen-2037.css";
 
 import { get as store_get } from "svelte/store";
 
@@ -42,6 +45,7 @@ import {
 } from "./stores/fava_options.ts";
 import { errors, ledger_data } from "./stores/index.ts";
 import { ledger_mtime, read_mtime } from "./stores/mtime.ts";
+import { init_theme } from "./stores/theme.ts";
 import { SvelteCustomElement } from "./svelte-custom-elements.ts";
 import { TreeTableCustomElement } from "./tree-table/tree-table-custom-element.ts";
 
@@ -125,6 +129,7 @@ function init(): void {
   });
 
   init_color_scheme();
+  init_theme();
 
   invert_gains_losses_colors.subscribe(($invert) => {
     document.documentElement.classList.toggle("invert-gains-losses", $invert);

@@ -1,10 +1,11 @@
-import { hcl } from "d3-color";
+import { hcl, rgb } from "d3-color";
 import { scaleOrdinal } from "d3-scale";
 import { derived } from "svelte/store";
 
 import { current_url } from "../reports/report-url.ts";
 import { accounts, currencies_sorted } from "../stores/index.ts";
 import { operating_currency } from "../stores/options.ts";
+import { chart_palette } from "../stores/theme.ts";
 
 /**
  * Get an URL to set the time filter to the given value.
@@ -87,6 +88,32 @@ export function hcl_color_range(
   return colors.map((c) => c.toString());
 }
 
+/** Choose the stronger WCAG contrast against an opaque tile. */
+export function tile_text_color(fill: string): string {
+  const { r, g, b } = rgb(fill);
+  function linear(channel: number): number {
+    const c = channel / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  }
+  const luminance =
+    0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+  const white = 1.05 / (luminance + 0.05);
+  const black = (luminance + 0.05) / 0.05;
+  return white > black ? "white" : "black";
+}
+
+/** Map the full account name to a stable palette index using DJB2. */
+export function account_color(
+  account: string,
+  palette: readonly string[],
+): string {
+  let hash = 5381;
+  for (const char of account) {
+    hash = (hash * 33 + char.charCodeAt(0)) >>> 0;
+  }
+  return palette[hash % palette.length] ?? "currentColor";
+}
+
 export const colors10 = hcl_color_range(10);
 export const colors15 = hcl_color_range(15, 30, 80);
 
@@ -96,20 +123,24 @@ export const colors15 = hcl_color_range(15, 30, 80);
  * The scales for treemap and sunburst charts will be initialised with all
  * accounts on page init and currencies with all commodities.
  */
-export const scatterplot_scale = scaleOrdinal(colors10);
-
-export const treemap_scale = derived(accounts, ($accounts) =>
-  scaleOrdinal(colors15).domain($accounts),
+export const scatterplot_scale = derived(chart_palette, (palette) =>
+  scaleOrdinal(palette ?? colors10),
 );
 
-export const sunburst_scale = derived(accounts, ($accounts) =>
-  scaleOrdinal(colors10).domain($accounts),
+export const treemap_scale = derived(
+  [accounts, chart_palette],
+  ([$accounts, palette]) => scaleOrdinal(palette ?? colors15).domain($accounts),
+);
+
+export const sunburst_scale = derived(
+  [accounts, chart_palette],
+  ([$accounts, palette]) => scaleOrdinal(palette ?? colors10).domain($accounts),
 );
 
 export const currencies_scale = derived(
-  [operating_currency, currencies_sorted],
-  ([$operating_currency, $currencies_sorted]) =>
-    scaleOrdinal(colors10).domain([
+  [operating_currency, currencies_sorted, chart_palette],
+  ([$operating_currency, $currencies_sorted, palette]) =>
+    scaleOrdinal(palette ?? colors10).domain([
       ...$operating_currency,
       ...$currencies_sorted,
     ]),

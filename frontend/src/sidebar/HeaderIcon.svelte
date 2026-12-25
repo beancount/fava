@@ -3,6 +3,7 @@
 </script>
 
 <svg
+  class="header-icon"
   class:loading={$is_loading}
   xmlns="http://www.w3.org/2000/svg"
   width="24"

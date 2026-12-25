@@ -12,9 +12,11 @@ from time import time
 from typing import TYPE_CHECKING
 
 import pytest
+from click.testing import CliRunner
 
 from fava.cli import _add_env_filenames
 from fava.cli import _trusted_hosts
+from fava.cli import main
 from fava.cli import NonAbsolutePathError
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -104,3 +106,18 @@ def test_cli(
             assert process2.stdout
             assert "in use" in "".join(process2.stdout.readlines())
             assert process2.returncode > 0
+
+
+def test_theme_cli(monkeypatch: pytest.MonkeyPatch) -> None:
+    runner = CliRunner()
+    monkeypatch.setenv("FAVA_THEME", "default")
+    with main.make_context("fava", []) as ctx:
+        assert ctx.params["theme"] == "default"
+    result = runner.invoke(main, ["--theme", "unknown"])
+    assert result.exit_code == 2
+    assert "default" in result.output
+    assert "pacioli" in result.output
+    assert "terminal" in result.output
+    assert "shenzhen-2037" in result.output
+    with main.make_context("fava", ["--theme", "pacioli"]) as ctx:
+        assert ctx.params["theme"] == "pacioli"

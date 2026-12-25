@@ -3,11 +3,13 @@ import { test } from "node:test";
 
 import { ParsedBarChart } from "../src/charts/bar.ts";
 import {
+  account_color,
   colors10,
   colors15,
   filter_ticks,
   include_zero,
   pad_extent,
+  tile_text_color,
 } from "../src/charts/helpers.ts";
 import {
   type AccountHierarchyInputDatum,
@@ -27,6 +29,22 @@ test("chart helpers (filter ticks)", () => {
 test("chart helpers (color scales)", () => {
   equal(colors10[0], "rgb(126, 174, 253)");
   equal(colors15[0], "rgb(173, 200, 254)");
+});
+
+test("tile labels use the higher contrast foreground", () => {
+  equal(tile_text_color("#26427c"), "white");
+  equal(tile_text_color("#8c2f20"), "white");
+  equal(tile_text_color("#c08a2e"), "black");
+  equal(tile_text_color("#757575"), "white");
+  equal(tile_text_color("#767676"), "black");
+});
+
+test("stacked account colours are independent of other accounts", () => {
+  const palette = ["red", "blue", "green"];
+  const color = account_color("Income:Frescoes", palette);
+  ok(palette.includes(color));
+  account_color("Expenses:Studio", palette);
+  equal(account_color("Income:Frescoes", palette), color);
 });
 
 test("chart helpers (include zero in extent)", () => {
