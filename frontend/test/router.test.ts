@@ -191,3 +191,53 @@ test("router - going back and forward aborts the pending load", async (t) => {
   equal(window.location.href, `${base}slow/`);
   match(article_text(), /Loading slow failed/);
 });
+
+test("router - Back after closing an entry returns to the prior report", async (t) => {
+  const balance = deferred_route("balance");
+  const account = deferred_route("account");
+  const url = `${base}account/?time=2025`;
+  window.history.pushState(null, "", `${base}balance/`);
+  const { router, init } = init_router(t, url, [balance.route, account.route]);
+  account.resolve();
+  await init;
+
+  const link = document.createElement("a");
+  link.href = "#context-example";
+  document.body.append(link);
+  t.after(() => {
+    link.remove();
+  });
+  link.click();
+  if (!window.location.hash) {
+    await popstate();
+  }
+  equal(router.current.hash, "#context-example");
+  await router.close_overlay();
+  equal(router.current.href, url);
+  equal(window.location.href, url);
+  equal(account.signals.length, 1);
+
+  const back = popstate();
+  window.history.back();
+  await back;
+  equal(router.current.href, `${base}balance/`);
+  balance.resolve();
+  await new Promise(setImmediate);
+});
+
+test("router - closing a direct entry link stays on the report", async (t) => {
+  const account = deferred_route("account");
+  const url = `${base}account/`;
+  const { router, init } = init_router(t, `${url}#context-example`, [
+    account.route,
+  ]);
+  account.resolve();
+  await init;
+
+  const length = window.history.length;
+  await router.close_overlay();
+  equal(router.current.href, url);
+  equal(window.location.href, url);
+  equal(window.history.length, length);
+  equal(account.signals.length, 1);
+});

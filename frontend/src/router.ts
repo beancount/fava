@@ -125,7 +125,7 @@ type InterruptHandler = (context: InterruptHandlerContext) => string | null;
  *   update the URL without loading.
  * - Hash link (e.g. `#add-transaction`): open the modal without loading.
  * - Closing a modal (`close_overlay`): go back if the previous entry is the URL
- *   without the hash, otherwise push it.
+ *   without the hash, otherwise replace the current entry.
  * - Back or forward: load across reports or filters, only update the URL between
  *   hash and view-only entries (modals open or close). Loads restore the scroll
  *   position of the <article>, which is also restored on a full page reload (both only
@@ -341,7 +341,7 @@ export class Router {
    * Doesn't intercept if
    *  - a button different from the main button is used,
    *  - a modifier key is pressed,
-   *  - the link starts with a hash '#',
+   *  - the link is a fragment link other than a modal,
    *  - the link has a `data-remote` or `download` attribute,
    *  - the link is opened in another browsing context (`target` other than `_self`),
    *    or
@@ -364,7 +364,10 @@ export class Router {
       event.metaKey ||
       event.shiftKey ||
       event.defaultPrevented ||
-      link.getAttribute("href")?.charAt(0) === "#" ||
+      (link.getAttribute("href")?.charAt(0) === "#" &&
+        !url.hash.startsWith("#context-") &&
+        url.hash !== "#add-transaction" &&
+        url.hash !== "#export") ||
       link.hasAttribute("data-remote") ||
       link.hasAttribute("download") ||
       !["", "_self"].includes(
@@ -494,7 +497,10 @@ export class Router {
     ) {
       this.#load_url(target).catch(log_error);
     } else {
-      window.history.pushState(null, "", target);
+      // Without the Navigation API we cannot inspect the preceding entry
+      // when closing a modal. Remember if we only added a fragment.
+      const added_hash = target.href === this.#current.href + target.hash;
+      window.history.pushState(added_hash ? "fava-overlay" : null, "", target);
       this.#set_current(target);
     }
   }
@@ -594,7 +600,25 @@ export class Router {
           return;
         }
       }
-      this.navigate(target);
+      if (navigation_api) {
+        await navigation_api
+          .navigate(target, { history: "replace" })
+          .committed?.catch(ignore_cancelled);
+      } else if (window.history.state === "fava-overlay") {
+        await new Promise<void>((resolve) => {
+          window.addEventListener(
+            "popstate",
+            () => {
+              resolve();
+            },
+            { once: true },
+          );
+          window.history.back();
+        });
+      } else {
+        window.history.replaceState(null, "", target);
+        this.#set_current(target);
+      }
     }
   };
 
