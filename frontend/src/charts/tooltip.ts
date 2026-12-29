@@ -1,5 +1,18 @@
 import type { Attachment } from "svelte/attachments";
 
+/** Get the top of the visible area, considering all ancestors that cut off content. */
+function get_clip_top(element: Element): number {
+  let top = 0;
+  let parent = element.parentElement;
+  while (parent) {
+    if (getComputedStyle(parent).overflowY !== "visible") {
+      top = Math.max(top, parent.getBoundingClientRect().top);
+    }
+    parent = parent.parentElement;
+  }
+  return top;
+}
+
 /** A tooltip, a light wrapper around a `<div>` that's added to the `<body>` */
 export class Tooltip {
   private div: HTMLDivElement;
@@ -18,11 +31,27 @@ export class Tooltip {
     this.div.replaceChildren(...nodes);
   }
 
-  /** Position the tooltip. */
+  /**
+   * Position the tooltip.
+   *
+   * It is moved to stay within the width of the chart and shown below the given
+   * position if there is not enough space above it.
+   */
   position(left: number, top: number): void {
     this.div.style.opacity = "1";
-    this.div.style.left = `${Math.round(left).toString()}px`;
-    this.div.style.top = `${Math.round(top).toString()}px`;
+    const { offsetHeight, offsetParent, offsetWidth, style } = this.div;
+    const half = offsetWidth / 2;
+    const max = (offsetParent?.clientWidth ?? 0) - half;
+    const x = Math.round(Math.max(half, Math.min(left, max)));
+    style.left = `${x.toString()}px`;
+    style.top = `${Math.round(top).toString()}px`;
+    style.setProperty("--arrow-offset", `${Math.round(left - x).toString()}px`);
+
+    const space_above =
+      top +
+      (offsetParent?.getBoundingClientRect().top ?? 0) -
+      get_clip_top(this.div);
+    this.div.classList.toggle("below", space_above < offsetHeight + 10);
   }
 
   /** Hide the tooltip. */
