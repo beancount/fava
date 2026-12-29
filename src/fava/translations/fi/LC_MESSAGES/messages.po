@@ -319,7 +319,7 @@ msgstr "Kurssi"
 msgid "Commodities"
 msgstr "Kauppatavarat"
 
-#: frontend/src/reports/documents/Accounts.svelte:66
+#: frontend/src/reports/documents/Accounts.svelte:64
 #: frontend/src/reports/editor/Sources.svelte:59
 #: frontend/src/reports/journal/JournalGroupHeading.svelte:32
 #: frontend/src/tree-table/AccountCell.svelte:29
@@ -431,7 +431,7 @@ msgstr "Ohje"
 
 #: frontend/src/reports/holdings/Holdings.svelte:18
 #: frontend/src/reports/holdings/Holdings.svelte:20
-#: frontend/src/reports/holdings/index.ts:92
+#: frontend/src/reports/holdings/index.ts:89
 #: frontend/src/sidebar/AsideContents.svelte:48
 msgid "Holdings"
 msgstr "Omistukset"
