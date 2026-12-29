@@ -120,6 +120,7 @@ test("handle data for balances chart", () => {
   const data: unknown = [
     { date: "2000-01-01", balance: { EUR: "10", USD: "10" } },
     { date: "2000-02-01", balance: { EUR: "10" } },
+    { date: "2000-03-01", balance: { EUR: "10" } },
   ];
   const parsed = ParsedLineChart.validator({ label: "name", data })
     .unwrap()
@@ -131,11 +132,15 @@ test("handle data for balances chart", () => {
       values: [
         { date: new Date("2000-01-01"), name: "EUR", value: 10 },
         { date: new Date("2000-02-01"), name: "EUR", value: 10 },
+        { date: new Date("2000-03-01"), name: "EUR", value: 10 },
       ],
     },
     {
       name: "USD",
-      values: [{ date: new Date("2000-01-01"), name: "USD", value: 10 }],
+      values: [
+        { date: new Date("2000-01-01"), name: "USD", value: 10 },
+        { date: new Date("2000-02-01"), name: "USD", value: 0 },
+      ],
     },
   ]);
 });

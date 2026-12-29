@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from decimal import Decimal
 from re import Pattern
 from typing import TYPE_CHECKING
 
@@ -32,15 +31,13 @@ if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Iterable
     from collections.abc import Mapping
     from datetime import date
+    from decimal import Decimal
 
     from fava.core import FilteredLedger
     from fava.core.conversion import Conversion
     from fava.core.inventory import SimpleCounterInventory
     from fava.core.tree import SerialisedTreeNode
     from fava.util.date import Interval
-
-
-ZERO = Decimal()
 
 
 def _enc_hook(o: object) -> object:
@@ -231,20 +228,10 @@ class ChartModule(FavaModule):
             if last_date is not None:
                 yield (last_date, running_balance)
 
-        # When the balance for a commodity just went to zero, it will be
-        # missing from the 'balance' so keep track of currencies that last had
-        # a balance.
-        last_currencies = None
         prices = self.ledger.prices
 
         for d, running_bal in _balances():
-            balance = conv.apply(running_bal, prices, d)
-            currencies = set(balance.keys())
-            if last_currencies:
-                for currency in last_currencies - currencies:
-                    balance[currency] = ZERO
-            last_currencies = currencies
-            yield DateAndBalance(d, balance)
+            yield DateAndBalance(d, conv.apply(running_bal, prices, d))
 
     @listify
     def net_worth(

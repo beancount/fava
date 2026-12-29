@@ -100,6 +100,7 @@ export class ParsedLineChart implements ParsedFavaChart {
 
   with_context(): LineChart {
     const groups = new Map<string, LineChartDatum[]>();
+    let last_balance: Record<string, number> = {};
     for (const { date: date_val, balance } of this.data) {
       Object.entries(balance).forEach(([currency, value]) => {
         const group = groups.get(currency);
@@ -110,6 +111,12 @@ export class ParsedLineChart implements ParsedFavaChart {
           groups.set(currency, [datum]);
         }
       });
+      for (const name of Object.keys(last_balance)) {
+        if (!(name in balance)) {
+          groups.get(name)?.push({ date: date_val, value: 0, name });
+        }
+      }
+      last_balance = balance;
     }
     const data = [...groups.entries()].map(([name, values]) => ({
       name,
