@@ -18,9 +18,11 @@ import { charts_validator } from "../src/charts/index.ts";
 import { LineChart, ParsedLineChart } from "../src/charts/line.ts";
 import { get_query_chart } from "../src/charts/query-charts.ts";
 import { ScatterPlot } from "../src/charts/scatterplot.ts";
+import { Tooltip } from "../src/charts/tooltip.ts";
 import { day } from "../src/format.ts";
 import { FiscalYearEnd } from "../src/lib/interval.ts";
 import { query_table_validator } from "../src/reports/query/query_table.ts";
+import { user_events } from "./dom.ts";
 import { load_json_snapshot } from "./helpers.ts";
 
 test("chart helpers (filter ticks)", () => {
@@ -498,4 +500,57 @@ test("query charts", () => {
   equal(get_chart("str", []), null);
   equal(get_chart("int", [[12, a]]), null);
   equal(get_chart("int", []), null);
+});
+
+test("chart tooltip (link in tooltip on tap)", () => {
+  const tooltip = new Tooltip();
+  const container = document.createElement("div");
+  document.body.append(container);
+  const remove = tooltip.init(container);
+  const node = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  node.innerHTML = '<a href="/account/"></a>';
+  document.body.append(node);
+  const detach = tooltip.following(() => ["details"])(node);
+
+  const div = container.querySelector("div");
+  const link = () => container.querySelector("a");
+  const press = (pointerType: string) => {
+    user_events.pointerdown(node, { pointerType });
+    return user_events.click(node);
+  };
+
+  ok(press("mouse"));
+  equal(link(), null);
+
+  user_events.pointermove(node, { pointerType: "touch" });
+  equal(div?.style.visibility, "hidden");
+
+  for (let i = 0; i < 2; i += 1) {
+    ok(!press("touch"));
+    equal(link()?.getAttribute("href"), "/account/");
+    equal(link()?.textContent, "details");
+    equal(div.style.visibility, "visible");
+  }
+
+  const tooltip_link = link();
+  ok(tooltip_link);
+  user_events.pointerdown(tooltip_link, { pointerType: "touch" });
+  equal(div.style.visibility, "visible");
+  for (const pointerType of ["mouse", "touch"]) {
+    press("touch");
+    equal(div.style.visibility, "visible");
+    user_events.pointerdown(document.body, { pointerType });
+    equal(div.style.visibility, "hidden");
+  }
+
+  // Removing the element hides the tooltip.
+  press("touch");
+  equal(div.style.visibility, "visible");
+  detach?.();
+  equal(div.style.visibility, "hidden");
+  ok(press("touch"));
+
+  remove?.();
+  node.remove();
+  container.remove();
 });

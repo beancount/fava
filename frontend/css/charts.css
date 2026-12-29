@@ -6,6 +6,7 @@ svg text {
 .tooltip {
   position: absolute;
   z-index: var(--z-index-floating-ui);
+  visibility: hidden;
   width: max-content;
   min-width: 5em;
   max-width: 100%;
@@ -17,7 +18,6 @@ svg text {
   background: var(--background);
   border: 1px solid var(--border);
   box-shadow: var(--box-shadow-button);
-  opacity: 0;
   transform: translate(-50%, calc(-10px - 100%));
 
   &::before {
@@ -47,5 +47,15 @@ svg text {
     margin-top: 2px;
     font-family: var(--font-family);
     color: var(--text-color-lightest);
+  }
+
+  a {
+    display: block;
+    color: inherit;
+    pointer-events: auto;
+
+    em:first-of-type {
+      color: var(--link-color);
+    }
   }
 }

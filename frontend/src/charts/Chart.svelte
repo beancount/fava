@@ -92,7 +92,7 @@
     // set it initially to render the chart right away.
     width = el.clientWidth;
   }}
-  {@attach tooltip.init.bind(tooltip)}
+  {@attach tooltip.init}
 >
   {#if width}
     {#if chart.type === "barchart"}
