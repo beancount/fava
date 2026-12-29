@@ -50,12 +50,7 @@ export const tagged_meta_value = tagged_union<{
 
 /** A value of a custom entry. */
 export type CustomValue =
-  | string
-  | boolean
-  | TaggedDecimal
-  | TaggedDate
-  | TaggedAmount
-  | TaggedAccount;
+  string | boolean | TaggedDecimal | TaggedDate | TaggedAmount | TaggedAccount;
 
 const tagged_custom_value = tagged_union<{
   Decimal: TaggedDecimal;
