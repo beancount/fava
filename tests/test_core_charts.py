@@ -53,10 +53,33 @@ def test_linechart_data(
     snapshot: SnapshotFunc,
 ) -> None:
     filtered = example_ledger.get_filtered()
+    filtered_multiple_commodities = example_ledger.get_filtered(
+        account="Assets:Testing:MultipleCommodities"
+    )
+    filtered_2014_0708 = example_ledger.get_filtered(time="2014-07 - 2014-08")
+    filtered_2014_08_20 = example_ledger.get_filtered(
+        time="2014-07-01 - 2014-08-20"
+    )
     for conversion in ["at_cost", "units", "at_value", "USD"]:
         data = example_ledger.charts.linechart(
-            filtered,
+            filtered_multiple_commodities,
             "Assets:Testing:MultipleCommodities",
+            conversion,
+        )
+        snapshot(data, json=True)
+
+    for conversion in ["at_cost", "units", "at_value", "USD"]:
+        data = example_ledger.charts.linechart(
+            filtered_2014_0708,
+            "Assets:US:Vanguard",
+            conversion,
+        )
+        snapshot(data, json=True)
+
+    for conversion in ["at_cost", "units", "at_value", "USD"]:
+        data = example_ledger.charts.linechart(
+            filtered_2014_08_20,
+            "Assets:US:Vanguard",
             conversion,
         )
         snapshot(data, json=True)
@@ -99,7 +122,7 @@ def test_hierarchy(example_ledger: FavaLedger) -> None:
     data = example_ledger.charts.hierarchy(filtered, "Assets", AT_COST)
     assert data.balance_children == {
         "IRAUSD": Decimal("7200.00"),
-        "USD": Decimal("94320.27840"),
+        "USD": Decimal("94320.28059"),
         "VACHR": Decimal(-82),
     }
     assert data.balance == {}

@@ -219,33 +219,33 @@
           "date": "2014-06-30"
         },
         {
-          "balance": { "USD": "30138.80180", "VACHR": "80" },
+          "balance": { "USD": "30138.59040", "VACHR": "80" },
           "date": "2014-07-31"
         },
         {
-          "balance": { "USD": "31979.06120", "VACHR": "90" },
+          "balance": { "USD": "31978.33799", "VACHR": "90" },
           "date": "2014-08-31"
         },
         {
-          "balance": { "USD": "33693.52948", "VACHR": "100" },
+          "balance": { "USD": "33692.61686", "VACHR": "100" },
           "date": "2014-09-30"
         },
         {
-          "balance": { "USD": "35157.71196", "VACHR": "110" },
+          "balance": { "USD": "35156.13842", "VACHR": "110" },
           "date": "2014-10-31"
         },
         {
-          "balance": { "USD": "36386.86060", "VACHR": "120" },
+          "balance": { "USD": "36385.08153", "VACHR": "120" },
           "date": "2014-11-30"
         },
         {
-          "balance": { "USD": "39300.34004", "VACHR": "130" },
+          "balance": { "USD": "39297.48899", "VACHR": "130" },
           "date": "2014-12-31"
         },
         {
           "balance": {
             "IRAUSD": "14400.00",
-            "USD": "46263.29207",
+            "USD": "46260.43296",
             "VACHR": "145"
           },
           "date": "2015-01-31"
@@ -253,7 +253,7 @@
         {
           "balance": {
             "IRAUSD": "12000.00",
-            "USD": "49874.65640",
+            "USD": "49872.03103",
             "VACHR": "35"
           },
           "date": "2015-02-28"
@@ -261,7 +261,7 @@
         {
           "balance": {
             "IRAUSD": "9600.00",
-            "USD": "53479.60351",
+            "USD": "53477.59876",
             "VACHR": "45"
           },
           "date": "2015-03-31"
@@ -269,7 +269,7 @@
         {
           "balance": {
             "IRAUSD": "7200.00",
-            "USD": "56108.11573",
+            "USD": "56104.95034",
             "VACHR": "55"
           },
           "date": "2015-04-30"
@@ -277,7 +277,7 @@
         {
           "balance": {
             "IRAUSD": "4800.00",
-            "USD": "60067.72336",
+            "USD": "60066.19415",
             "VACHR": "65"
           },
           "date": "2015-05-31"
@@ -285,39 +285,39 @@
         {
           "balance": {
             "IRAUSD": "2400.00",
-            "USD": "65866.61021",
+            "USD": "65866.70912",
             "VACHR": "75"
           },
           "date": "2015-06-30"
         },
         {
-          "balance": { "USD": "71774.99711", "VACHR": "-62" },
+          "balance": { "USD": "71774.96303", "VACHR": "-62" },
           "date": "2015-07-31"
         },
         {
-          "balance": { "USD": "72725.22818", "VACHR": "-52" },
+          "balance": { "USD": "72725.26261", "VACHR": "-52" },
           "date": "2015-08-31"
         },
         {
-          "balance": { "USD": "75637.90542", "VACHR": "-42" },
+          "balance": { "USD": "75636.98071", "VACHR": "-42" },
           "date": "2015-09-30"
         },
         {
-          "balance": { "USD": "77621.38595", "VACHR": "-32" },
+          "balance": { "USD": "77620.90857", "VACHR": "-32" },
           "date": "2015-10-31"
         },
         {
-          "balance": { "USD": "80820.87472", "VACHR": "-22" },
+          "balance": { "USD": "80821.15498", "VACHR": "-22" },
           "date": "2015-11-30"
         },
         {
-          "balance": { "USD": "86645.77025", "VACHR": "-7" },
+          "balance": { "USD": "86646.95323", "VACHR": "-7" },
           "date": "2015-12-31"
         },
         {
           "balance": {
             "IRAUSD": "15600.00",
-            "USD": "90123.19096",
+            "USD": "90124.19259",
             "VACHR": "3"
           },
           "date": "2016-01-31"
@@ -325,7 +325,7 @@
         {
           "balance": {
             "IRAUSD": "13200.00",
-            "USD": "93345.17619",
+            "USD": "93347.33443",
             "VACHR": "13"
           },
           "date": "2016-02-29"
@@ -333,7 +333,7 @@
         {
           "balance": {
             "IRAUSD": "10800.00",
-            "USD": "96834.01664",
+            "USD": "96836.77132",
             "VACHR": "23"
           },
           "date": "2016-03-31"
@@ -341,7 +341,7 @@
         {
           "balance": {
             "IRAUSD": "8400.00",
-            "USD": "99236.02312",
+            "USD": "99237.91135",
             "VACHR": "-87"
           },
           "date": "2016-04-30"
@@ -349,7 +349,7 @@
         {
           "balance": {
             "IRAUSD": "7200.00",
-            "USD": "102502.53144",
+            "USD": "102504.93148",
             "VACHR": "-82"
           },
           "date": "2016-05-31"
@@ -367,7 +367,7 @@
       "balance": {},
       "balance_children": {
         "IRAUSD": "7200.00",
-        "USD": "105438.18144",
+        "USD": "105440.58148",
         "VACHR": "-82"
       },
       "children": [
@@ -395,7 +395,7 @@
           "balance": {},
           "balance_children": {
             "IRAUSD": "7200.00",
-            "USD": "105263.18144",
+            "USD": "105265.58148",
             "VACHR": "-82"
           },
           "children": [
@@ -514,15 +514,33 @@
             {
               "account": "Assets:US:Vanguard",
               "balance": {},
-              "balance_children": { "USD": "79451.30144" },
+              "balance_children": { "USD": "79453.70148" },
               "children": [
                 {
                   "account": "Assets:US:Vanguard:Cash",
-                  "balance": { "USD": "0.02" },
-                  "balance_children": { "USD": "0.02" },
+                  "balance": { "USD": "-34.93" },
+                  "balance_children": { "USD": "-34.93" },
                   "children": [],
-                  "cost": { "USD": "0.02" },
-                  "cost_children": { "USD": "0.02" },
+                  "cost": { "USD": "-34.93" },
+                  "cost_children": { "USD": "-34.93" },
+                  "has_txns": true
+                },
+                {
+                  "account": "Assets:US:Vanguard:ITOT",
+                  "balance": { "USD": "18.72136" },
+                  "balance_children": { "USD": "18.72136" },
+                  "children": [],
+                  "cost": { "USD": "17.51946" },
+                  "cost_children": { "USD": "17.51946" },
+                  "has_txns": true
+                },
+                {
+                  "account": "Assets:US:Vanguard:ITOT2",
+                  "balance": { "USD": "18.62868" },
+                  "balance_children": { "USD": "18.62868" },
+                  "children": [],
+                  "cost": { "USD": "17.43273" },
+                  "cost_children": { "USD": "17.43273" },
                   "has_txns": true
                 },
                 {
@@ -545,14 +563,14 @@
                 }
               ],
               "cost": {},
-              "cost_children": { "USD": "69449.94840" },
+              "cost_children": { "USD": "69449.95059" },
               "has_txns": false
             }
           ],
           "cost": {},
           "cost_children": {
             "IRAUSD": "7200.00",
-            "USD": "94220.27840",
+            "USD": "94220.28059",
             "VACHR": "-82"
           },
           "has_txns": false
@@ -561,7 +579,7 @@
       "cost": {},
       "cost_children": {
         "IRAUSD": "7200.00",
-        "USD": "94320.27840",
+        "USD": "94320.28059",
         "VACHR": "-82"
       },
       "has_txns": false
@@ -619,27 +637,27 @@
       "balance": {},
       "balance_children": {
         "IRAUSD": "-7200.00",
-        "USD": "-102502.53144",
+        "USD": "-102504.93148",
         "VACHR": "82"
       },
       "children": [
         {
           "account": "Equity:Conversions",
           "balance": {},
-          "balance_children": { "USD": "0.05160" },
+          "balance_children": { "USD": "0.04941" },
           "children": [
             {
               "account": "Equity:Conversions:Current",
-              "balance": { "USD": "0.05160" },
-              "balance_children": { "USD": "0.05160" },
+              "balance": { "USD": "0.04941" },
+              "balance_children": { "USD": "0.04941" },
               "children": [],
-              "cost": { "USD": "0.05160" },
-              "cost_children": { "USD": "0.05160" },
+              "cost": { "USD": "0.04941" },
+              "cost_children": { "USD": "0.04941" },
               "has_txns": true
             }
           ],
           "cost": {},
-          "cost_children": { "USD": "0.05160" },
+          "cost_children": { "USD": "0.04941" },
           "has_txns": false
         },
         {
@@ -647,7 +665,7 @@
           "balance": {},
           "balance_children": {
             "IRAUSD": "-7200.00",
-            "USD": "-98949.40304",
+            "USD": "-98951.80089",
             "VACHR": "82"
           },
           "children": [
@@ -678,8 +696,8 @@
             },
             {
               "account": "Equity:Earnings:Unrealized",
-              "balance": { "USD": "-11117.90304" },
-              "balance_children": { "USD": "-11117.90304" },
+              "balance": { "USD": "-11120.30089" },
+              "balance_children": { "USD": "-11120.30089" },
               "children": [],
               "cost": {},
               "cost_children": {},
@@ -707,7 +725,7 @@
       "cost": {},
       "cost_children": {
         "IRAUSD": "-7200.00",
-        "USD": "-91384.62840",
+        "USD": "-91384.63059",
         "VACHR": "82"
       },
       "has_txns": false

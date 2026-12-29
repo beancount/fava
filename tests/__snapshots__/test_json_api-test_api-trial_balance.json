@@ -10,7 +10,7 @@
         {
           "account": "Assets",
           "balance": {},
-          "balance_children": { "USD": "39800.70199", "VACHR": "130" },
+          "balance_children": { "USD": "39800.70418", "VACHR": "130" },
           "children": [
             {
               "account": "Assets:Testing",
@@ -30,7 +30,7 @@
             {
               "account": "Assets:US",
               "balance": {},
-              "balance_children": { "USD": "39700.70199", "VACHR": "130" },
+              "balance_children": { "USD": "39700.70418", "VACHR": "130" },
               "children": [
                 {
                   "account": "Assets:US:BayBook",
@@ -123,12 +123,26 @@
                 {
                   "account": "Assets:US:Vanguard",
                   "balance": {},
-                  "balance_children": { "USD": "26249.99199" },
+                  "balance_children": { "USD": "26249.99418" },
                   "children": [
                     {
                       "account": "Assets:US:Vanguard:Cash",
-                      "balance": { "USD": "0.03" },
-                      "balance_children": { "USD": "0.03" },
+                      "balance": { "USD": "-34.92" },
+                      "balance_children": { "USD": "-34.92" },
+                      "children": [],
+                      "has_txns": true
+                    },
+                    {
+                      "account": "Assets:US:Vanguard:ITOT",
+                      "balance": { "USD": "17.51946" },
+                      "balance_children": { "USD": "17.51946" },
+                      "children": [],
+                      "has_txns": true
+                    },
+                    {
+                      "account": "Assets:US:Vanguard:ITOT2",
+                      "balance": { "USD": "17.43273" },
+                      "balance_children": { "USD": "17.43273" },
                       "children": [],
                       "has_txns": true
                     },
@@ -158,17 +172,17 @@
         {
           "account": "Equity",
           "balance": {},
-          "balance_children": { "USD": "-3553.17199" },
+          "balance_children": { "USD": "-3553.17418" },
           "children": [
             {
               "account": "Equity:Conversions",
               "balance": {},
-              "balance_children": { "USD": "0.00801" },
+              "balance_children": { "USD": "0.00582" },
               "children": [
                 {
                   "account": "Equity:Conversions:Current",
-                  "balance": { "USD": "0.00801" },
-                  "balance_children": { "USD": "0.00801" },
+                  "balance": { "USD": "0.00582" },
+                  "balance_children": { "USD": "0.00582" },
                   "children": [],
                   "has_txns": true
                 }

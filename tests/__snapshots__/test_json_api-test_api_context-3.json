@@ -9,7 +9,7 @@
     "entry_hash": "ENTRY_HASH",
     "meta": [
       ["filename", "TEST_DATA_DIR/long-example.beancount"],
-      ["lineno", 5057]
+      ["lineno", 5074]
     ],
     "t": "Open"
   }
