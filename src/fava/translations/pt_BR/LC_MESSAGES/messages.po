@@ -119,8 +119,8 @@ msgstr "Conta"
 
 #: frontend/src/entry-forms/AddMetadataButton.svelte:19
 #: frontend/src/entry-forms/AddMetadataButton.svelte:20
-#: frontend/src/entry-forms/EntryMetadata.svelte:86
 #: frontend/src/entry-forms/EntryMetadata.svelte:87
+#: frontend/src/entry-forms/EntryMetadata.svelte:88
 msgid "Add metadata"
 msgstr "Adicionar metadado"
 
@@ -167,17 +167,17 @@ msgstr "Data"
 msgid "String"
 msgstr ""
 
-#: frontend/src/entry-forms/EntryMetadata.svelte:40
+#: frontend/src/entry-forms/EntryMetadata.svelte:41
 #: frontend/src/reports/options/OptionsTable.svelte:14
 msgid "Key"
 msgstr "Chave"
 
-#: frontend/src/entry-forms/EntryMetadata.svelte:51
+#: frontend/src/entry-forms/EntryMetadata.svelte:52
 #: frontend/src/reports/options/OptionsTable.svelte:15
 msgid "Value"
 msgstr "Valor"
 
-#: frontend/src/entry-forms/EntryMetadata.svelte:73
+#: frontend/src/entry-forms/EntryMetadata.svelte:74
 #: frontend/src/reports/statistics/EntriesByType.svelte:14
 msgid "Type"
 msgstr "Tipo"
@@ -187,21 +187,21 @@ msgstr "Tipo"
 msgid "Note"
 msgstr "Nota"
 
-#: frontend/src/entry-forms/Transaction.svelte:83
-#: frontend/src/entry-forms/Transaction.svelte:85
+#: frontend/src/entry-forms/Transaction.svelte:84
+#: frontend/src/entry-forms/Transaction.svelte:86
 #: frontend/src/reports/import/Extract.svelte:87
 #: frontend/src/reports/import/group.ts:22
 #: frontend/src/reports/journal/JournalHeaders.svelte:51
 msgid "Payee"
 msgstr "Beneficiário"
 
-#: frontend/src/entry-forms/Transaction.svelte:96
-#: frontend/src/entry-forms/Transaction.svelte:98
+#: frontend/src/entry-forms/Transaction.svelte:97
+#: frontend/src/entry-forms/Transaction.svelte:99
 #: frontend/src/reports/journal/JournalHeaders.svelte:51
 msgid "Narration"
 msgstr "Descrição"
 
-#: frontend/src/entry-forms/Transaction.svelte:126
+#: frontend/src/entry-forms/Transaction.svelte:127
 #: frontend/src/reports/journal/JournalFilters.svelte:45
 msgid "Postings"
 msgstr "Lançamentos"
