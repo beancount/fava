@@ -8,6 +8,8 @@ from typing import dataclass_transform
 
 from beancount.core.data import Booking  # noqa: TC002 - needed for msgspec
 from msgspec import Struct
+from msgspec import UNSET
+from msgspec import UnsetType  # noqa: TC002 - needed for msgspec
 
 from fava.core.inventory import _Amount  # noqa: TC001 - needed for msgspec
 from fava.core.inventory import _Cost  # noqa: TC001 - needed for msgspec
@@ -133,3 +135,5 @@ class Transaction(EntryStruct):
     payee: str = ""
     tags: frozenset[str] = frozenset()
     links: frozenset[str] = frozenset()
+    # Display only, for transactions in the general journal.
+    size: _Amount | UnsetType = UNSET

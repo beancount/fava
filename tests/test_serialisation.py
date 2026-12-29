@@ -26,6 +26,7 @@ from fava.serialisation import _serialise_posting
 from fava.serialisation import deserialise
 from fava.serialisation import InvalidAmountError
 from fava.serialisation import serialise
+from fava.serialisation import serialise_journal_entry
 
 if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Sequence
@@ -49,6 +50,41 @@ def _entry(json_entry: object) -> Balance | Note | Transaction:
 def _posting(json_posting: object) -> Posting:
     """Decode a JSON posting the way the JSON API does, for testing."""
     return msgspec.convert(json_posting, type=Posting)
+
+
+@pytest.mark.parametrize(
+    ("units", "expected"),
+    [
+        (["-0.30 USD", "0.10 USD", "0.20 USD"], "0.30"),
+        (["1.00 USD", "-0.25 USD", "-0.75 USD"], "1.00"),
+        (["0 USD", "0 USD"], "0"),
+        (["-0.30 USD", "0.299999999999999999 USD"], None),
+        (["-2 USD", "2 EUR"], None),
+        (["1 USD", "-1 USD", "-2 PT", "2 PT"], None),
+        ([], None),
+    ],
+)
+def test_journal_transaction_size(
+    units: list[str], expected: str | None
+) -> None:
+    txn = create.transaction(
+        {},
+        dt.date(2022, 1, 1),
+        "*",
+        None,
+        "Split",
+        postings=[create.posting("Assets:Cash", value) for value in units],
+    )
+    entry = loads(dumps(serialise_journal_entry(txn, include_size=True)))
+    assert isinstance(entry, dict)
+    if expected is None:
+        assert "size" not in entry
+    else:
+        assert entry["size"] == {"number": expected, "currency": "USD"}
+
+    # Neither the account journal nor the entry editor needs this amount.
+    assert '"size"' not in dumps(serialise_journal_entry(txn))
+    assert '"size"' not in dumps(serialise(txn))
 
 
 def test_serialise_txn() -> None:

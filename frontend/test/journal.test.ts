@@ -135,6 +135,36 @@ test("journal: render entries", async (t) => {
   ok(journal.classList.contains("reversed"));
 });
 
+test("journal: show the transaction amount only when available", (t) => {
+  const raw = {
+    t: "Transaction",
+    date: "2022-01-01",
+    entry_hash: "split",
+    meta: [],
+    flag: "*",
+    tags: [],
+    links: [],
+    postings: [],
+  };
+  const split = Transaction.validator({
+    ...raw,
+    size: { number: "12.5", currency: "USD" },
+  }).unwrap();
+  const other = Transaction.validator({ ...raw, entry_hash: "other" }).unwrap();
+  journal_sort.set(["date", "asc"]);
+  mount_journal(t, ["transaction", "cleared"], {
+    rows: [{ entry: split }, { entry: other }],
+    fetched_order: "asc",
+  });
+  deepEqual(
+    entry_lis().map((li) =>
+      li.querySelector(":scope > p > .num")?.textContent.trim(),
+    ),
+    ["12.50 USD", undefined],
+  );
+  ok(!("size" in split.toJSON()));
+});
+
 test("journal: filter_url adds to the filter", () => {
   const initial_url = get(current_url.url);
   const url = (search: string) =>

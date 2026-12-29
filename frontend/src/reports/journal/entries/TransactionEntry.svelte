@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Transaction } from "../../../entries/index.ts";
+  import { ctx } from "../../../stores/format.ts";
   import { flag_to_type, type Inventory } from "../entry.ts";
   import { exact_match, filter_url } from "../filter.ts";
   import InventorySvelte from "../Inventory.svelte";
@@ -37,6 +38,10 @@
   {#snippet amounts()}
     {#if change}
       <InventorySvelte inventory={change} class="change num" />
+    {:else if entry.size}
+      <span class="num" title={entry.size.str($ctx, true)}>
+        {entry.size.str($ctx)}
+      </span>
     {/if}
   {/snippet}
   {#snippet postings(show_metadata: boolean)}

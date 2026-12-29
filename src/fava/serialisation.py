@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING
 from beancount.core import amount
 from beancount.core.account import TYPE as ACCOUNT_TYPE
 from beancount.parser.parser import parse_string
+from msgspec import UNSET
 from msgspec.structs import replace as replace_struct
 
 from fava._structs import Balance
@@ -52,6 +53,8 @@ from fava.helpers import FavaAPIError
 if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Callable
     from collections.abc import Iterable
+
+    from msgspec import UnsetType
 
     from fava._structs import CustomValue
     from fava._structs import MetaValue
@@ -299,14 +302,45 @@ def _serialise_transaction(
 serialise.register(abc.Transaction, _serialise_transaction)
 
 
-def serialise_journal_entry(entry: abc.Directive) -> object:
+def _transaction_size(postings: list[Posting]) -> _Amount | UnsetType:
+    """Sum one side of a balanced transaction in a single unit currency."""
+    currency = None
+    positive = negative = Decimal(0)
+    for posting in postings:
+        units = posting.units
+        # With a cost or price, balancing weights can differ from units.
+        if (
+            units is None
+            or posting.cost is not None
+            or posting.price is not None
+        ):
+            return UNSET
+        if currency is None:
+            currency = units.currency
+        elif currency != units.currency:
+            return UNSET
+        if units.number > 0:
+            positive += units.number
+        else:
+            negative -= units.number
+    if currency is None or positive != negative:
+        return UNSET
+    return _Amount(positive, currency)
+
+
+def serialise_journal_entry(
+    entry: abc.Directive, *, include_size: bool = False
+) -> object:
     """Serialise a booked entry for display in the journal.
 
     In addition to :func:`serialise`, this includes the units, cost and price
     of postings (which are only well-defined for booked entries).
     """
     if isinstance(entry, abc.Transaction):
-        return _serialise_transaction(entry, _serialise_journal_posting)
+        txn = _serialise_transaction(entry, _serialise_journal_posting)
+        if include_size:
+            return replace_struct(txn, size=_transaction_size(txn.postings))
+        return txn
     return serialise(entry)
 
 
