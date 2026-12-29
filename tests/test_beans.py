@@ -128,6 +128,21 @@ def test_replace() -> None:
         replace("", a="")  # type: ignore[type-var]  # ty:ignore[invalid-argument-type]
 
 
+def test_price_pairs_with_equal_counts(
+    load_doc_entries: Sequence[Directive],
+) -> None:
+    """
+    2024-01-01 price USD 0.8 CHF
+    2024-01-02 price CHF 1.2 USD
+    """
+    prices = FavaPriceMap(e for e in load_doc_entries if isinstance(e, Price))
+    assert prices.commodity_pairs([]) == [("CHF", "USD")]
+    assert prices.commodity_pairs(["CHF", "USD"]) == [
+        ("CHF", "USD"),
+        ("USD", "CHF"),
+    ]
+
+
 def test_fava_price_map(load_doc_entries: Sequence[Directive]) -> None:
     """
     option "operating_currency" "CHF"
