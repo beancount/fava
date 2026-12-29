@@ -1,6 +1,7 @@
 <!--
   @component
-  A single entry in the journal, rendered by the component for its type.
+  A single entry in the journal, rendered by the component for its type, or a
+  group heading.
 
   Commodity, Event, and Price entries are not part of journals (the backend
   does not send them).
@@ -15,13 +16,16 @@
   import PadEntry from "./entries/PadEntry.svelte";
   import QueryEntry from "./entries/QueryEntry.svelte";
   import TransactionEntry from "./entries/TransactionEntry.svelte";
-  import type { JournalRow } from "./entry.ts";
+  import type { JournalItem } from "./group.ts";
+  import JournalGroupHeading from "./JournalGroupHeading.svelte";
 
-  let { entry, change, balance }: JournalRow = $props();
+  let { entry, change, balance }: JournalItem = $props();
 </script>
 
 {#if entry.t === "Transaction"}
   <TransactionEntry {entry} {change} {balance} />
+{:else if entry.t === "group"}
+  <JournalGroupHeading {entry} {change} {balance} />
 {:else if entry.t === "Balance"}
   <BalanceEntry {entry} {balance} />
 {:else if entry.t === "Close"}

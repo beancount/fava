@@ -19,7 +19,7 @@
 </script>
 
 <span
-  class:open
+  class={{ open }}
   tabindex="0"
   role="menuitem"
   onblur={() => {
@@ -51,7 +51,7 @@
   }
 
   span::after {
-    content: "▾";
+    content: "▾" / "";
   }
 
   ul {

@@ -24,6 +24,8 @@
     description: (option: string) => string;
     /** Whether an option can be part of a multi-selection (separated by comma in value). */
     multiple_select?: (option: string) => boolean;
+    /** An accessible label for the combobox. */
+    label: string;
   }
 
   let {
@@ -31,6 +33,7 @@
     options,
     description,
     multiple_select,
+    label,
   }: Props = $props();
 
   /** Whether the list of options in the Combobox popup is hidden. */
@@ -160,6 +163,7 @@
   <button
     type="button"
     role="combobox"
+    aria-label={label}
     aria-expanded={!hidden}
     aria-controls={listbox_id}
     aria-activedescendant={active_id}
@@ -183,7 +187,7 @@
         id={`${listbox_id}-${i.toString()}`}
         role="option"
         aria-selected={values.includes(option)}
-        class:current={i === index}
+        class={{ current: i === index }}
         onmousedown={(ev) => {
           if (ev.button === 0) {
             actions.select(option);

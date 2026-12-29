@@ -43,7 +43,7 @@
 </script>
 
 <details bind:open>
-  <summary class:inactive onclick={inactive ? onselect : null}>
+  <summary class={{ inactive }} onclick={inactive ? onselect : null}>
     <ReadonlyQueryEditor
       value={query}
       error={result?.is_err}

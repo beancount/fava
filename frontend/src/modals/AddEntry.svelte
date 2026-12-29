@@ -48,7 +48,7 @@
       {#each entryTypes as [Cls, displayName] (displayName)}
         <button
           type="button"
-          class:muted={!(entry instanceof Cls)}
+          class={{ muted: !(entry instanceof Cls) }}
           onclick={() => {
             // When switching between entry types, keep the date.
             entry = Cls.empty(entry.date);

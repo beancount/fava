@@ -45,7 +45,7 @@
         balance_with_percentage($ctx, d, currency),
         domHelpers.em(account),
       ])}
-      class:current={current != null ? current.startsWith(account) : false}
+      class={{ current: current != null ? current.startsWith(account) : false }}
     >
       <a
         href={$url_for_account(account)}

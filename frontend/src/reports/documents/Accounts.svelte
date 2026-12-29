@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _, format } from "../../i18n.ts";
   import { leaf } from "../../lib/account.ts";
   import type { TreeNode } from "../../lib/tree.ts";
   import { toggle_account, toggled_accounts } from "../../stores/accounts.ts";
@@ -53,15 +54,15 @@
       drag = false;
     }}
     ondrop={drop}
-    class="droptarget"
     data-account-name={account}
-    class:selected
-    class:drag
+    class={["droptarget", selected && "selected", drag && "drag"]}
   >
     {#if hasChildren}
       <button
         type="button"
         class="unset toggle"
+        aria-label={format(_("Toggle %(name)s"), { name: account })}
+        aria-expanded={!is_toggled}
         onclick={(event) => {
           toggle_account(account, event);
           event.stopPropagation();

@@ -11,13 +11,7 @@ import { tagged_meta_value } from "./tagged.ts";
 
 /** A metadata value - see tagged.ts for the tagged types. */
 export type MetadataValue =
-  | string
-  | boolean
-  | number
-  | TaggedDecimal
-  | TaggedDate
-  | TaggedAmount
-  | null;
+  string | boolean | number | TaggedDecimal | TaggedDate | TaggedAmount | null;
 
 /** All metadata types, in the order in which they are auto-detected. */
 export const METADATA_TYPES = [

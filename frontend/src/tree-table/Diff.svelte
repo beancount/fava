@@ -17,7 +17,7 @@
 </script>
 
 {#if !inline}<br />{/if}
-<span class:positive title={$ctx.amount(num, currency)}>
+<span class={{ positive }} title={$ctx.amount(num, currency)}>
   ({positive ? "+" : "-"}{$ctx.num(Math.abs(diff), currency)})
 </span>
 

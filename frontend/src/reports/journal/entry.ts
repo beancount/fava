@@ -8,11 +8,17 @@ export type Inventory = Record<string, number>;
  * The change and balance are only set for account journals and their columns
  * are only shown if they are.
  */
-export interface JournalRow {
-  readonly entry: Entry;
-  readonly change?: Inventory;
-  readonly balance?: Inventory;
-}
+export type JournalRow<T = Entry> =
+  | {
+      readonly entry: T;
+      readonly change: Inventory;
+      readonly balance: Inventory;
+    }
+  | {
+      readonly entry: T;
+      readonly change?: never;
+      readonly balance?: never;
+    };
 
 /** The type of an entry flag (which is used as a CSS class for filtering). */
 export function flag_to_type(flag: string): "cleared" | "pending" | "other" {

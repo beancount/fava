@@ -90,10 +90,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40codemirror/view@6.44.2",
+      "bom-ref": "pkg:npm/%40codemirror/view@6.44.4",
       "name": "@codemirror/view",
-      "version": "6.44.2",
-      "purl": "pkg:npm/%40codemirror/view@6.44.2",
+      "version": "6.44.4",
+      "purl": "pkg:npm/%40codemirror/view@6.44.4",
       "licenses": [
         {
           "expression": "MIT"
@@ -102,34 +102,34 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40fontsource/fira-mono@5.3.0",
+      "bom-ref": "pkg:npm/%40fontsource/fira-mono@5.3.1",
       "name": "@fontsource/fira-mono",
-      "version": "5.3.0",
-      "purl": "pkg:npm/%40fontsource/fira-mono@5.3.0",
-      "licenses": [
-        {
-          "expression": "OFL-1.1"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40fontsource/fira-sans@5.3.0",
-      "name": "@fontsource/fira-sans",
-      "version": "5.3.0",
-      "purl": "pkg:npm/%40fontsource/fira-sans@5.3.0",
-      "licenses": [
-        {
-          "expression": "OFL-1.1"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40fontsource/source-code-pro@5.3.1",
-      "name": "@fontsource/source-code-pro",
       "version": "5.3.1",
-      "purl": "pkg:npm/%40fontsource/source-code-pro@5.3.1",
+      "purl": "pkg:npm/%40fontsource/fira-mono@5.3.1",
+      "licenses": [
+        {
+          "expression": "OFL-1.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40fontsource/fira-sans@5.3.1",
+      "name": "@fontsource/fira-sans",
+      "version": "5.3.1",
+      "purl": "pkg:npm/%40fontsource/fira-sans@5.3.1",
+      "licenses": [
+        {
+          "expression": "OFL-1.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40fontsource/source-code-pro@5.3.2",
+      "name": "@fontsource/source-code-pro",
+      "version": "5.3.2",
+      "purl": "pkg:npm/%40fontsource/source-code-pro@5.3.2",
       "licenses": [
         {
           "expression": "OFL-1.1"
@@ -166,18 +166,6 @@
       "name": "@marijn/find-cluster-break",
       "version": "1.0.4",
       "purl": "pkg:npm/%40marijn/find-cluster-break@1.0.4",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/clsx@2.1.1",
-      "name": "clsx",
-      "version": "2.1.1",
-      "purl": "pkg:npm/clsx@2.1.1",
       "licenses": [
         {
           "expression": "MIT"
@@ -378,10 +366,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/svelte@5.60.2",
+      "bom-ref": "pkg:npm/svelte@5.63.0",
       "name": "svelte",
-      "version": "5.60.2",
-      "purl": "pkg:npm/svelte@5.60.2",
+      "version": "5.63.0",
+      "purl": "pkg:npm/svelte@5.63.0",
       "licenses": [
         {
           "expression": "MIT"
@@ -402,10 +390,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/web-tree-sitter@0.27.2",
+      "bom-ref": "pkg:npm/web-tree-sitter@0.27.3",
       "name": "web-tree-sitter",
-      "version": "0.27.2",
-      "purl": "pkg:npm/web-tree-sitter@0.27.2",
+      "version": "0.27.3",
+      "purl": "pkg:npm/web-tree-sitter@0.27.3",
       "licenses": [
         {
           "expression": "MIT"

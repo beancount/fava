@@ -2,7 +2,7 @@ import { _ } from "../i18n.ts";
 import type { Validator } from "./validation.ts";
 import { constants, number, object } from "./validation.ts";
 
-const INTERVALS = [
+export const INTERVALS = [
   "year",
   "fiscal_year",
   "quarter",

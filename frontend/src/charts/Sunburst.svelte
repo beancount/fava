@@ -77,7 +77,9 @@
         onfocus={() => {
           current = d;
         }}
-        class:half={current && !current.data.account.startsWith(d.data.account)}
+        class={{
+          half: current && !current.data.account.startsWith(d.data.account),
+        }}
         fill-rule="evenodd"
         fill={$sunburst_scale(d.data.account)}
         d={arcShape(d)}

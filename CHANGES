@@ -12,7 +12,7 @@ can be changed with a dropdown (e.g. to store "10.00" as a string).
 
 The journal is now rendered in the frontend. The `_journal_table.html` template
 and the `basename`, `flag_to_type`, `hash_entry` and `meta_items` template
-filters were removed.
+filters were removed. Journal entries can now be grouped by interval.
 
 v1.31 (2026-11-10)
 ------------------

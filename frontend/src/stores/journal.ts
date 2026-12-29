@@ -40,6 +40,11 @@ export const journal_show_postings = derived(journal_show_set, ($show) =>
   $show.has("postings"),
 );
 
+/** Whether the journal is grouped by the interval of the page (if sorted by date). */
+export const journal_show_grouped = derived(journal_show_set, ($show) =>
+  $show.has("group"),
+);
+
 export type JournalSort = readonly [JournalSortColumn, "asc" | "desc"];
 const default_journal_sort = ["date", "desc"] as const;
 

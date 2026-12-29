@@ -31,7 +31,7 @@
   });
 </script>
 
-<ol class="flex-table tree" class:wider={$operating_currency.length > 1}>
+<ol class={["flex-table tree", $operating_currency.length > 1 && "wider"]}>
   <li class="head">
     <p>
       <AccountCellHeader {account} />

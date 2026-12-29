@@ -83,7 +83,7 @@
       {const num = $derived(shown_balance[currency])}
       {const cost_num = $derived(shown_cost?.[currency] ?? 0)}
       {const budget = $derived(shown_budget?.[currency])}
-      <span class="num" class:dimmed>
+      <span class={["num", dimmed && "dimmed"]}>
         {#if num}
           {$ctx.num(invert * num, currency)}
           {#if cost_num && num - cost_num}
@@ -96,7 +96,7 @@
         {/if}
       </span>
     {/each}
-    <span class="num other" class:dimmed>
+    <span class={["num other", dimmed && "dimmed"]}>
       {#each other_currencies as currency (currency)}
         {const num = $derived(shown_balance[currency])}
         {const cost_num = $derived(shown_cost?.[currency] ?? 0)}

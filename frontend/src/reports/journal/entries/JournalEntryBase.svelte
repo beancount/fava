@@ -73,7 +73,7 @@
 
 <style>
   :global {
-    .journal > li:not(.head):hover {
+    .journal > li:not(.head, .group):hover {
       background: var(--journal-hover-highlight);
     }
 
