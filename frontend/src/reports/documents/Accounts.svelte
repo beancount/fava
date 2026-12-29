@@ -54,10 +54,8 @@
       drag = false;
     }}
     ondrop={drop}
-    class="droptarget"
     data-account-name={account}
-    class:selected
-    class:drag
+    class={["droptarget", selected && "selected", drag && "drag"]}
   >
     {#if hasChildren}
       <button

@@ -47,7 +47,7 @@
       {const shown_budget = $derived(
         show_balance ? account_budget?.budget : account_budget?.budget_children,
       )}
-      <span class="num other" class:dimmed={!is_toggled && !has_balance}>
+      <span class={["num other", !is_toggled && !has_balance && "dimmed"]}>
         {#each Object.entries(shown_balance) as [currency, number] (currency)}
           {const budget = $derived(shown_budget?.[currency])}
           <span title={$currency_name(currency)}>

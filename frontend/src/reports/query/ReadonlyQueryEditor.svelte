@@ -13,7 +13,7 @@
   let editor = $derived(codemirror_bql.init_readonly_query_editor(value));
 </script>
 
-<pre class:error {@attach attach_editor(editor)}></pre>
+<pre class={{ error }} {@attach attach_editor(editor)}></pre>
 
 <style>
   .error {

@@ -77,7 +77,7 @@
       aria-pressed={active(type, supertype)}
       title={title ?? format(toggle_text, { type: button_text })}
       {@attach keyboard_shortcut(shortcut)}
-      class:inactive={!active(type, supertype)}
+      class={{ inactive: !active(type, supertype) }}
       onclick={() => {
         toggle_type(type);
       }}

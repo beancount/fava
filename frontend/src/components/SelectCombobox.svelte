@@ -187,7 +187,7 @@
         id={`${listbox_id}-${i.toString()}`}
         role="option"
         aria-selected={values.includes(option)}
-        class:current={i === index}
+        class={{ current: i === index }}
         onmousedown={(ev) => {
           if (ev.button === 0) {
             actions.select(option);

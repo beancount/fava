@@ -15,7 +15,7 @@
 <header>
   <HeaderIcon />
   <h1>
-    <span class:dropdown={has_dropdown}>{$ledger_title}</span><PageTitle />
+    <span class={{ dropdown: has_dropdown }}>{$ledger_title}</span><PageTitle />
     {#if has_dropdown}
       <div class="beancount-files">
         <ul>

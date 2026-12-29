@@ -38,7 +38,7 @@
   };
 </script>
 
-<li class:selected={is_selected} role="menuitem">
+<li class={{ selected: is_selected }} role="menuitem">
   {#if is_root}
     <button
       type="button"

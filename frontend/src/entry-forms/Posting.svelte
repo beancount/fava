@@ -59,8 +59,7 @@
 </script>
 
 <div
-  class="flex-row"
-  class:drag
+  class={["flex-row", drag && "drag"]}
   {draggable}
   {onmousemove}
   {ondragstart}

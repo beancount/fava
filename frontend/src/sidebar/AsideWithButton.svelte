@@ -17,11 +17,11 @@
 {#if active}
   <div class="overlay" onclick={toggle} aria-hidden="true"></div>
 {/if}
-<div class:active class="aside-buttons">
+<div class={["aside-buttons", active && "active"]}>
   <button type="button" onclick={toggle}>☰</button>
   <a class="button" href="#add-transaction">+</a>
 </div>
-<aside class:active>
+<aside class={{ active }}>
   <AsideContents />
 </aside>
 
