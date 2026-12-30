@@ -49,7 +49,7 @@
     <!-- eslint-disable-next-line svelte/require-each-key Documents might be duplicate -->
     {#each sorted_documents as doc}
       <tr
-        class:selected={selected === doc}
+        class={{ selected: selected === doc }}
         draggable={true}
         title={doc.filename}
         ondragstart={(ev) => {

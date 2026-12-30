@@ -52,7 +52,7 @@
 </script>
 
 {#each files as file (file.name)}
-  <div class="header" class:selected={selected === file.name}>
+  <div class={["header", selected === file.name && "selected"]}>
     <button
       type="button"
       class="unset"

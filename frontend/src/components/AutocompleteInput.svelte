@@ -43,6 +43,8 @@
     set_size?: boolean;
     /** A key binding to add for this input. */
     key?: KeySpec;
+    /** A regular expression that the value has to match. */
+    pattern?: string;
     /** A function that checks the entered value for validity. */
     check_validity?: (val: string) => string;
     /** Whether to mark the input as required. */
@@ -66,6 +68,7 @@
     automatic_selection = false,
     set_size = false,
     key,
+    pattern,
     check_validity,
     clear_button = false,
     required,
@@ -206,6 +209,7 @@
     }}
     {onkeydown}
     {placeholder}
+    {pattern}
     {required}
   />
   {#if clear_button && value}

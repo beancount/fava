@@ -13,7 +13,7 @@
   let { entry = $bindable(), duplicate = false }: Props = $props();
 </script>
 
-<div class="flex-column" class:duplicate>
+<div class={["flex-column", duplicate && "duplicate"]}>
   {#if entry instanceof Balance}
     <BalanceSvelte bind:entry />
   {:else if entry instanceof Note}

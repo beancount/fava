@@ -8,9 +8,11 @@ export const user_events = {
     flushSync();
   },
   /** Click the element. */
-  click(el: HTMLElement): void {
-    el.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  click(el: HTMLElement | SVGElement): boolean {
+    const event = new MouseEvent("click", { bubbles: true, cancelable: true });
+    const not_prevented = el.dispatchEvent(event);
     flushSync();
+    return not_prevented;
   },
   /** Trigger a dragenter event. */
   dragenter(el: HTMLElement): void {
@@ -48,6 +50,26 @@ export const user_events = {
   mousedown(el: HTMLElement, eventInitDict: MouseEventInit = {}): void {
     el.dispatchEvent(
       new MouseEvent("mousedown", { bubbles: true, ...eventInitDict }),
+    );
+    flushSync();
+  },
+  /** Trigger a pointerdown event. */
+  pointerdown(
+    el: HTMLElement | SVGElement,
+    eventInitDict: PointerEventInit = {},
+  ): void {
+    el.dispatchEvent(
+      new PointerEvent("pointerdown", { bubbles: true, ...eventInitDict }),
+    );
+    flushSync();
+  },
+  /** Trigger a pointermove event. */
+  pointermove(
+    el: HTMLElement | SVGElement,
+    eventInitDict: PointerEventInit = {},
+  ): void {
+    el.dispatchEvent(
+      new PointerEvent("pointermove", { bubbles: true, ...eventInitDict }),
     );
     flushSync();
   },

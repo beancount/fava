@@ -50,20 +50,21 @@
         domHelpers.em(account),
       ])}
     >
-      <rect fill={fill(d)} width={d.x1 - d.x0} height={d.y1 - d.y0} />
-      <a href={$url_for_account(account)}>
+      <a href={$url_for_account(account)} aria-label={account}>
+        <rect fill={fill(d)} width={d.x1 - d.x0} height={d.y1 - d.y0} />
         <text
-          dy=".5em"
+          dy=".33em"
           x={(d.x1 - d.x0) / 2}
           y={(d.y1 - d.y0) / 2}
           text-anchor="middle"
           {@attach (node: SVGTextElement) => {
-            // Hide account names that are too long.
-            const length = node.getComputedTextLength();
-            node.style.visibility =
-              d.x1 - d.x0 > length + 4 && d.y1 - d.y0 > 14
-                ? "visible"
-                : "hidden";
+            node.style.display = "";
+            if (
+              d.x1 - d.x0 <= node.getComputedTextLength() + 4 ||
+              d.y1 - d.y0 <= 17
+            ) {
+              node.style.display = "none";
+            }
           }}
         >
           {leaf(account)}

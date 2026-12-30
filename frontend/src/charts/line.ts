@@ -76,7 +76,10 @@ const balances_validator = object({
   data: array(object({ date, balance: record(decimal) })),
 });
 
-type ParsedLineChartData = { date: Date; balance: Record<string, number> }[];
+export type ParsedLineChartData = {
+  date: Date;
+  balance: Record<string, number>;
+}[];
 
 export class ParsedLineChart implements ParsedFavaChart {
   readonly label: string | null;
@@ -100,6 +103,7 @@ export class ParsedLineChart implements ParsedFavaChart {
 
   with_context(): LineChart {
     const groups = new Map<string, LineChartDatum[]>();
+    let last_balance: Record<string, number> = {};
     for (const { date: date_val, balance } of this.data) {
       Object.entries(balance).forEach(([currency, value]) => {
         const group = groups.get(currency);
@@ -110,6 +114,12 @@ export class ParsedLineChart implements ParsedFavaChart {
           groups.set(currency, [datum]);
         }
       });
+      for (const name of Object.keys(last_balance)) {
+        if (!(name in balance)) {
+          groups.get(name)?.push({ date: date_val, value: 0, name });
+        }
+      }
+      last_balance = balance;
     }
     const data = [...groups.entries()].map(([name, values]) => ({
       name,

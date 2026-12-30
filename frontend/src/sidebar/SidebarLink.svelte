@@ -27,10 +27,10 @@
 </script>
 
 <li>
-  <a class:selected {href} {@attach keyboard_shortcut(key)}>
+  <a class={{ selected }} {href} {@attach keyboard_shortcut(key)}>
     {name}
     {#if bubble && bubble[0] > 0}
-      <span class="bubble" class:error={bubble[1] === "error"}>
+      <span class={["bubble", bubble[1] === "error" && "error"]}>
         {bubble[0]}
       </span>
     {/if}

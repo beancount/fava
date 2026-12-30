@@ -55,7 +55,7 @@
   );
 </script>
 
-<ol class="flex-table tree">
+<ol class="flex-table tree interval-tree">
   <li class="head">
     <p>
       <AccountCellHeader {account} />
@@ -70,9 +70,3 @@
   </li>
   <IntervalTreeTableNode nodes={trees} {budgets} />
 </ol>
-
-<style>
-  ol {
-    overflow-x: auto;
-  }
-</style>

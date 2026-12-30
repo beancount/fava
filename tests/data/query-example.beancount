@@ -10,7 +10,11 @@ option "operating_currency" "USD"
 
 2010-12-12 query "custom_query" "balances"
 2010-12-12 query "custom query with space" "balances"
-
+2010-12-12 query "assets by quarter" "
+SELECT quarter(date) AS quarter, last(balance)
+WHERE account ~ '^Assets:US:BofA'
+GROUP BY quarter
+ORDER BY quarter DESC"
 
 
 * Commodities

@@ -59,7 +59,7 @@
     {#each charts as chart, index (chart_key(chart) ?? index)}
       <a
         href={chart === active_chart ? undefined : chart_href(chart, index)}
-        class:selected={chart === active_chart}
+        class={{ selected: chart === active_chart }}
         {@attach keyboard_shortcut(shortcut_previous(index))}
         {@attach keyboard_shortcut(shortcut_next(index))}
       >
