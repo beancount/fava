@@ -1,12 +1,15 @@
 from __future__ import annotations
 
+from datetime import timedelta
 from pathlib import Path
+from textwrap import dedent
 from typing import TYPE_CHECKING
 
 import pytest
 
 from fava.beans.funcs import hash_entry
 from fava.core import EntryNotFoundForHashError
+from fava.core import FavaLedger
 from fava.core import FilteredLedger
 from fava.util.date import local_today
 from fava.util.date import Month
@@ -15,7 +18,6 @@ if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Sequence
 
     from fava.beans.abc import Directive
-    from fava.core import FavaLedger
 
 
 def test_attributes(example_ledger: FavaLedger) -> None:
@@ -128,6 +130,51 @@ def test_account_balance_directive(example_ledger: FavaLedger) -> None:
         == bal
     )
     assert example_ledger.accounts.all_balance_directives() == bal
+
+
+def test_account_balance_directive_ignores_today_and_future(
+    tmp_path: Path,
+) -> None:
+    today = local_today()
+    later = today + timedelta(days=30)
+    ledger_path = tmp_path / "ledger.beancount"
+    ledger_path.write_text(
+        dedent(f"""
+        option "operating_currency" "USD"
+        2020-01-01 open Assets:Cash
+          fava-uptodate-indication: TRUE
+        2020-01-01 open Equity:Opening-Balances
+        2020-01-01 open Expenses:Food
+
+        2020-01-02 * "opening balance"
+          Assets:Cash               100.00 USD
+          Equity:Opening-Balances
+
+        {today} * "lunch"
+          Expenses:Food              10.00 USD
+          Assets:Cash
+
+        {later} * "scheduled"
+          Expenses:Food               5.00 USD
+          Assets:Cash
+        """),
+        encoding="utf-8",
+    )
+    ledger = FavaLedger(str(ledger_path))
+    assert not ledger.errors
+
+    # A balance directive applies at the start of its date, so neither the
+    # posting from today nor the future one is part of it.
+    bal = ledger.accounts["Assets:Cash"].balance_string
+    assert bal == (
+        f"{today} balance Assets:Cash                           100.00 USD\n"
+    )
+
+    # The suggested directive passes when added to the ledger.
+    with ledger_path.open("a", encoding="utf-8") as ledger_file:
+        ledger_file.write(bal)
+    ledger.load_file()
+    assert not ledger.errors
 
 
 def test_commodity_names(example_ledger: FavaLedger) -> None:
