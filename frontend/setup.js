@@ -47,3 +47,10 @@ globalThis.sessionStorage = window.sessionStorage;
 window.Element.prototype.scroll = () => {
   // noop
 };
+// jsdom does not implement modal dialogs.
+window.HTMLDialogElement.prototype.showModal = function () {
+  this.open = true;
+};
+window.HTMLDialogElement.prototype.close = function () {
+  this.open = false;
+};

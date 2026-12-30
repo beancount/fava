@@ -9,9 +9,10 @@
   interface Props {
     node: TreeNode<{ name: string; count: number }>;
     move: (m: { account: string; filename: string }) => void;
+    onselect?: (() => void) | undefined;
   }
 
-  let { node, move }: Props = $props();
+  let { node, move, onselect }: Props = $props();
   let account = $derived(node.name);
 
   let drag = $state(false);
@@ -77,6 +78,7 @@
       title={account}
       onclick={() => {
         $selected_account = selected ? "" : account;
+        onselect?.();
       }}
     >
       {leaf(account)}
@@ -90,7 +92,7 @@
   <ul>
     {#each node.children as child (child.name)}
       <li>
-        <Accounts node={child} {move} />
+        <Accounts node={child} {move} {onselect} />
       </li>
     {/each}
   </ul>
@@ -134,5 +136,16 @@
     position: absolute;
     margin: 0 0.25rem;
     color: var(--treetable-expander);
+  }
+
+  @media (width <= 767px) {
+    p {
+      align-items: center;
+      padding: 0.35em 0.5em 0.35em 0;
+    }
+
+    .leaf {
+      overflow-wrap: break-word;
+    }
   }
 </style>
