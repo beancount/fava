@@ -53,7 +53,6 @@ mostlyclean:
 .PHONY: lint
 lint: frontend/node_modules
 	uv run prek run -v -a
-	cd frontend; npm exec tsc
 	cd frontend; npm exec svelte-check
 
 # Run mypy for Python type-checking.
