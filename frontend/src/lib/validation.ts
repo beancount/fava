@@ -240,6 +240,21 @@ export function optional<T>(validator: Validator<T>): Validator<T | null> {
 }
 
 /**
+ * Validator for a Result, given as either `{ value }` or `{ error }`.
+ */
+export function result_validator<T, E>(
+  value: Validator<T>,
+  error: Validator<E>,
+): Validator<Result<T, E>> {
+  const ok_object = object({ value });
+  const err_object = object({ error });
+  return (json) =>
+    is_json_object(json) && "error" in json
+      ? err_object(json).map((res) => err(res.error))
+      : ok_object(json).map((res) => ok(res.value));
+}
+
+/**
  * Lazy validator to allow for recursive structures.
  */
 export function lazy<T>(func: () => Validator<T>): Validator<T> {

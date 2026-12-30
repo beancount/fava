@@ -22,6 +22,7 @@ from fava.util.date import InvalidDateRangeError
 from fava.util.date import local_today
 from fava.util.date import Month
 from fava.util.date import month_offset
+from fava.util.date import ONE_DAY
 from fava.util.date import Quarter
 from fava.util.date import Week
 from fava.util.date import Year
@@ -209,16 +210,22 @@ class _DateExpressionParser(ParserBase):
         super().__init__(tuple(_LEXER.tokenize(string)))
         self._fye = fye
 
-    def parse(self) -> DateRange:
-        """Parse the whole expression into a date range."""
-        date_range = self._period().date_range
-        if self._at_separator():
+    def parse(self) -> tuple[DateRange, Period | None]:
+        """Parse the whole expression.
+
+        Returns:
+            The date range and, unless the expression is a range, the period.
+        """
+        period = self._period()
+        date_range = period.date_range
+        is_range = self._at_separator()
+        if is_range:
             self.advance()
             end = self._period().date_range.end
             date_range = DateRange(date_range.begin, end)
         if remaining := self.peek():
             raise UnexpectedTokenError(remaining.text)
-        return date_range
+        return date_range, None if is_range else period
 
     def _at_separator(self) -> bool:
         """Whether the current token separates the two ends of a range."""
@@ -262,6 +269,17 @@ class _DateExpressionParser(ParserBase):
         return _period_for_variable(name, offset, self._fye)
 
 
+def _parse(string: str, fye: FiscalYearEnd) -> tuple[DateRange, Period | None]:
+    """Parse a date expression, see :func:`parse_date`."""
+    try:
+        return _DateExpressionParser(string, fye).parse()
+    except ValueError as error:
+        if isinstance(error, (ParseError, InvalidDateRangeError)):
+            raise
+        # Errors from a date creation or similar (e.g. invalid month)
+        raise NoSuchPeriodError from error
+
+
 def parse_date(string: str, fye: FiscalYearEnd = END_OF_YEAR) -> DateRange:
     """Parse a date.
 
@@ -295,10 +313,34 @@ def parse_date(string: str, fye: FiscalYearEnd = END_OF_YEAR) -> DateRange:
         ParseError: If parsing the string failed.
         InvalidDateRangeError: For an invalid date range, e.g. '2012 - 2010'
     """
-    try:
-        return _DateExpressionParser(string, fye).parse()
-    except ValueError as error:
-        if isinstance(error, (ParseError, InvalidDateRangeError)):
-            raise
-        # Errors from a date creation or similar (e.g. invalid month)
-        raise NoSuchPeriodError from error
+    date_range, _ = _parse(string, fye)
+    return date_range
+
+
+def adjacent_periods(
+    string: str, fye: FiscalYearEnd = END_OF_YEAR
+) -> tuple[str | None, str | None]:
+    """Get the periods before and after the one given by a date expression.
+
+    Args:
+        string: A date(range), in the format supported by :func:`parse_date`.
+        fye: The fiscal year end to consider.
+
+    Returns:
+        The previous and next period, formatted as date expressions. Both are
+        None for a range like '2012 - 2014' and either one is None if it would
+        be outside of the range that dates support.
+
+    Raises:
+        ParseError: If parsing the string failed.
+        InvalidDateRangeError: For an invalid date range, e.g. '2012 - 2010'
+    """
+    date_range, period = _parse(string, fye)
+    if period is None:
+        return None, None
+    begin, end = date_range.begin, date_range.end
+    fmt = period.interval.format
+    return (
+        fmt(begin - ONE_DAY) if begin > dt.date.min else None,
+        fmt(end) if end < dt.date.max else None,
+    )

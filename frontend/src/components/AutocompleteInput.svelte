@@ -114,6 +114,13 @@
     input?.blur();
   }
 
+  /** Show the validation message if the input is invalid and still focused. */
+  export function report_validity(): void {
+    if (input && input === document.activeElement) {
+      input.reportValidity();
+    }
+  }
+
   function select(suggestion: string) {
     value =
       input && value_selector ? value_selector(suggestion, input) : suggestion;

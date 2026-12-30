@@ -1087,6 +1087,48 @@ def test_api_filter_error(
 
 
 @pytest.mark.parametrize(
+    ("time", "expected"),
+    [
+        (
+            "2014-12",
+            {"value": {"previous": "2014-11", "next": "2015-01"}},
+        ),
+        (
+            "2014 - 2015",
+            {"value": {"previous": None, "next": None}},
+        ),
+        (
+            "2014-H1",
+            {"value": {"previous": "2013-H2", "next": "2014-H2"}},
+        ),
+        (
+            "2014-H2",
+            {"value": {"previous": "2014-H1", "next": "2015-H1"}},
+        ),
+        (
+            "2014-H1 - 2014-H2",
+            {"value": {"previous": None, "next": None}},
+        ),
+        (
+            "asdf",
+            {"error": "Unexpected 'a' in parsed expression."},
+        ),
+        (
+            "2015 - 2014",
+            {"error": "End date needs to be after begin date."},
+        ),
+    ],
+)
+def test_api_time_filter(
+    test_client: FlaskClient, time: str, expected: dict[str, object]
+) -> None:
+    response = test_client.get(
+        "/long-example/api/time_filter", query_string={"time": time}
+    )
+    assert_api_success(response, expected)
+
+
+@pytest.mark.parametrize(
     ("name", "url"),
     [
         ("commodities", "/long-example/api/commodities"),
