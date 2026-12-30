@@ -118,6 +118,34 @@ def test_budgets_doc_yearly(budgets_doc: BudgetDict) -> None:
     assert budget["EUR"] == Decimal("99999.87") / 365
 
 
+def test_budgets_doc_yearly_leap_year(budgets_doc: BudgetDict) -> None:
+    """
+    2024-01-01 custom "budget" Expenses:Books "yearly" 366 EUR"""
+
+    # 2024 has 366 days, so the budget is 1 EUR per day.
+    for start, end, num in [
+        (date(2024, 2, 1), date(2024, 3, 1), Decimal(29)),
+        (date(2024, 1, 1), date(2025, 1, 1), Decimal(366)),
+    ]:
+        budget = calculate_budget(budgets_doc, "Expenses:Books", start, end)
+        assert budget["EUR"] == num
+
+
+def test_budgets_latest_entry_applies(budgets_doc: BudgetDict) -> None:
+    """
+    2024-01-01 custom "budget" Expenses:Books "monthly" 310 EUR
+    2024-01-16 custom "budget" Expenses:Books "monthly" 620 EUR"""
+
+    # January has 31 days, so the budget is first 10 and then 20 EUR per day.
+    for start, end, num in [
+        (date(2024, 1, 15), date(2024, 1, 16), Decimal(10)),
+        (date(2024, 1, 16), date(2024, 1, 17), Decimal(20)),
+        (date(2024, 1, 1), date(2024, 2, 1), Decimal(15 * 10 + 16 * 20)),
+    ]:
+        budget = calculate_budget(budgets_doc, "Expenses:Books", start, end)
+        assert budget["EUR"] == num
+
+
 def test_budgets_children(budgets_doc: BudgetDict) -> None:
     """
     2017-01-01 custom "budget" Expenses:Books "daily" 10.00 USD
