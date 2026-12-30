@@ -12,6 +12,8 @@ from flask.json.provider import JSONProvider
 from markupsafe import Markup
 from msgspec import Struct
 
+from fava.beans.abc import Balance
+from fava.beans.abc import Close
 from fava.beans.abc import Transaction
 from fava.beans.account import account_tester
 from fava.beans.flags import FLAG_UNREALIZED
@@ -21,6 +23,7 @@ from fava.core.inventory import CounterInventory
 from fava.core.module_base import FavaModule
 from fava.util import listify
 from fava.util.date import FiscalYearEnd
+from fava.util.date import ONE_DAY
 
 try:
     from typing import override
@@ -215,8 +218,27 @@ class ChartModule(FavaModule):
             last_date = None
             running_balance = CounterInventory()
             is_child_account = account_tester(account_name, with_children=True)
+            open_accounts = set()
 
             for entry in filtered.entries:
+                if isinstance(entry, Balance) and is_child_account(
+                    entry.account
+                ):
+                    # For a balance directive, show the balance at the end of
+                    # the previous day.
+                    new_date = entry.date - ONE_DAY
+                    if last_date is not None and new_date > last_date:
+                        yield (last_date, running_balance)
+                    last_date = new_date
+                    open_accounts.add(entry.account)
+                elif isinstance(entry, Close) and is_child_account(
+                    entry.account
+                ):
+                    new_date = entry.date
+                    if last_date is not None and new_date > last_date:
+                        yield (last_date, running_balance)
+                    last_date = new_date
+                    open_accounts.discard(entry.account)
                 for posting in getattr(entry, "postings", []):
                     if is_child_account(posting.account):
                         new_date = entry.date
@@ -224,6 +246,15 @@ class ChartModule(FavaModule):
                             yield (last_date, running_balance)
                         running_balance.add_position(posting)
                         last_date = new_date
+                        open_accounts.add(posting.account)
+
+            # Add a data point for the end of the current time range
+            # if there are still open accounts.
+            if open_accounts and filtered.end_date is not None:
+                new_date = filtered.end_date
+                if last_date is not None and new_date > last_date:
+                    yield (last_date, running_balance)
+                last_date = new_date
 
             if last_date is not None:
                 yield (last_date, running_balance)

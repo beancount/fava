@@ -47,8 +47,8 @@ test("validate ledger data", () => {
     "RGAGX",
     "GLD",
     "VEA",
-    "VHT",
     "ITOT",
+    "VHT",
     "ABC",
     "XYZ",
   ];

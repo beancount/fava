@@ -19,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
 
 def test_attributes(example_ledger: FavaLedger) -> None:
-    assert len(example_ledger.attributes.accounts) == 61
+    assert len(example_ledger.attributes.accounts) == 63
     assert "Assets" not in example_ledger.attributes.accounts
 
 

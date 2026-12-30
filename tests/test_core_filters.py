@@ -40,13 +40,13 @@ def test_emoji_search_in_narration() -> None:
     ("string", "number"),
     [
         ('any(account:"Assets:US:ETrade")', 48),
-        ('all(-account:"Assets:US:ETrade")', 1826 - 48),
+        ('all(-account:"Assets:US:ETrade")', 1834 - 48),
         ("#test", 2),
         ("#test,#nomatch", 2),
-        ("-#nomatch", 1826),
-        ("-#nomatch -#nomatch", 1826),
-        ("-#nomatch -#test", 1824),
-        ("-#test", 1824),
+        ("-#nomatch", 1834),
+        ("-#nomatch -#nomatch", 1834),
+        ("-#nomatch -#test", 1834 - 2),
+        ("-#test", 1834 - 2),
         ("^test-link", 3),
         ("^test-link,#test", 4),
         ("^test-link -#test", 2),
@@ -103,7 +103,7 @@ def test_account_filter(example_ledger: FavaLedger) -> None:
 
     account_filter = AccountFilter("Assets")
     filtered_entries = account_filter.apply(example_ledger.all_entries)
-    assert len(filtered_entries) == 541
+    assert len(filtered_entries) == 549
     for entry in filtered_entries:
         assert any(
             has_component(a, "Assets") for a in get_entry_accounts(entry)
@@ -126,7 +126,7 @@ def test_time_filter(example_ledger: FavaLedger) -> None:
     assert date_range.begin == dt.date(2017, 1, 1)
     assert date_range.end == dt.date(2018, 1, 1)
     filtered_entries = time_filter.apply(example_ledger.all_entries)
-    assert len(filtered_entries) == 83
+    assert len(filtered_entries) == 85
 
     time_filter = TimeFilter(
         example_ledger.options,

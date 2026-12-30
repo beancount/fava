@@ -3254,6 +3254,9 @@ option "operating_currency" "USD"
   Assets:US:Vanguard:Cash                          350.00 USD
   Income:US:BayBook:Match401k                     -350.00 USD
 
+2014-07-21 open Assets:US:Vanguard:ITOT  ITOT
+2014-07-21 open Assets:US:Vanguard:ITOT2 ITOT
+
 2014-07-21 * "Investing 40% of cash in VBMPX"
   Assets:US:Vanguard:VBMPX                          8.918 VBMPX {31.40 USD}
   Assets:US:Vanguard:Cash                         -280.03 USD
@@ -3269,6 +3272,20 @@ option "operating_currency" "USD"
 2014-07-21 * "Investing 60% of cash in RGAGX"
   Assets:US:Vanguard:RGAGX                          2.171 RGAGX {96.70 USD}
   Assets:US:Vanguard:Cash                         -209.94 USD
+
+2014-07-21 * "Investing cash in ITOT"
+  Assets:US:Vanguard:ITOT                           0.202 ITOT {86.73 USD}
+  Assets:US:Vanguard:ITOT2                          0.201 ITOT {86.73 USD}
+  Assets:US:Vanguard:Cash                          -34.95 USD
+
+2014-07-21 close Assets:US:Vanguard:ITOT2
+
+2014-07-22 balance Assets:US:Vanguard:RGAGX       163.632 RGAGX
+
+2014-08-15 balance Assets:US:Vanguard:RGAGX       163.632 RGAGX
+
+2014-08-20 close Assets:US:Vanguard:ITOT
+2014-08-21 balance Assets:US:Vanguard:ITOT          0.202 ITOT
 
 2015-01-02 * "Employer match for contribution"
   Assets:US:Vanguard:Cash                          600.00 USD

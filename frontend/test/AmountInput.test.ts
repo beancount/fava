@@ -61,8 +61,8 @@ test("AmountInput: suggests the number together with the known currencies", (t) 
     "100 RGAGX",
     "100 GLD",
     "100 VEA",
-    "100 VHT",
     "100 ITOT",
+    "100 VHT",
     "100 ABC",
     "100 XYZ",
   ]);
@@ -100,8 +100,8 @@ test("AmountInput: falls back to all currencies for an account without a restric
     "100 RGAGX",
     "100 GLD",
     "100 VEA",
-    "100 VHT",
     "100 ITOT",
+    "100 VHT",
     "100 ABC",
     "100 XYZ",
   ]);

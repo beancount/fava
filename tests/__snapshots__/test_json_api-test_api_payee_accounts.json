@@ -56,6 +56,8 @@
   "Expenses:Vacation",
   "Income:US:Federal:PreTax401k",
   "Expenses:Food:Alcohol",
+  "Assets:US:Vanguard:ITOT",
+  "Assets:US:Vanguard:ITOT2",
   "Equity:Opening-Balances",
   "Assets:Testing:MultipleCommodities",
   "Assets:US:BofA",

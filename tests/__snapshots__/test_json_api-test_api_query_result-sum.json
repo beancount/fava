@@ -1,5 +1,5 @@
 {
-  "rows": [[43558]],
+  "rows": [[43621]],
   "t": "table",
   "types": [{ "dtype": "int", "name": "sum(day)" }]
 }

@@ -19,7 +19,9 @@
     "Assets:US:Federal": {},
     "Assets:US:Federal:PreTax401k": { "IRAUSD": "7200.00" },
     "Assets:US:Vanguard": {},
-    "Assets:US:Vanguard:Cash": { "USD": "0.02" },
+    "Assets:US:Vanguard:Cash": { "USD": "-34.93" },
+    "Assets:US:Vanguard:ITOT": { "ITOT": "0.202" },
+    "Assets:US:Vanguard:ITOT2": { "ITOT": "0.201" },
     "Assets:US:Vanguard:RGAGX": { "RGAGX": "373.339" },
     "Assets:US:Vanguard:VBMPX": { "VBMPX": "935.491" },
     "Equity": {},
@@ -97,17 +99,17 @@
     "Liabilities:US:Chase:Slate": { "USD": "-2935.65" }
   },
   "entries_by_type": {
-    "Balance": 74,
-    "Close": 0,
+    "Balance": 77,
+    "Close": 2,
     "Commodity": 10,
     "Custom": 1,
     "Document": 0,
     "Event": 7,
     "Note": 0,
-    "Open": 61,
+    "Open": 63,
     "Pad": 0,
     "Price": 739,
     "Query": 1,
-    "Transaction": 933
+    "Transaction": 934
   }
 }
