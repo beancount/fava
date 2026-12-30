@@ -7,7 +7,11 @@
 <script lang="ts">
   import { pointer } from "d3-selection";
   import type { Snippet } from "svelte";
-  import type { PointerEventHandler, SVGAttributes } from "svelte/elements";
+  import type {
+    MouseEventHandler,
+    PointerEventHandler,
+    SVGAttributes,
+  } from "svelte/elements";
 
   import { get_date_format } from "../format.ts";
   import { get_report_url } from "../reports/report-url.ts";
@@ -62,28 +66,33 @@
     event.preventDefault();
   }
 
-  const onpointermove: PointerEventHandler<SVGGElement> = (event) => {
-    const [x_pointer, y_pointer] = pointer(event);
-    if (find != null) {
-      const res = find(x_pointer, y_pointer);
-      const matrix = event.currentTarget.getCTM();
-      if (res && matrix) {
-        const [x, y, node, content] = res;
-        const point = new DOMPoint(x, y).matrixTransform(matrix);
-        if (node !== tooltip_node) {
-          tooltip.content(content());
-          tooltip_node = node;
-        }
-        tooltip.position(point.x, point.y);
-      } else {
-        tooltip.hide();
-        tooltip_node = undefined;
-      }
-    }
-    if (event.pointerId !== active_pointer_id) {
+  const show_tooltip_on_click_or_tap: MouseEventHandler<SVGGElement> = (
+    event,
+  ) => {
+    if (find == null) {
       return;
     }
-    x_current = x_pointer;
+    const res = find(...pointer(event));
+    const matrix = event.currentTarget.getCTM();
+    if (res && matrix) {
+      const [x, y, node, content] = res;
+      const point = new DOMPoint(x, y).matrixTransform(matrix);
+      if (node !== tooltip_node) {
+        tooltip.content(content());
+        tooltip_node = node;
+      }
+      tooltip.position(point.x, point.y);
+    } else {
+      tooltip.hide();
+      tooltip_node = undefined;
+    }
+  };
+
+  const onpointermove: PointerEventHandler<SVGGElement> = (event) => {
+    show_tooltip_on_click_or_tap(event);
+    if (event.pointerId === active_pointer_id) {
+      [x_current] = pointer(event);
+    }
   };
 
   function onpointerup(event: PointerEvent) {
@@ -110,10 +119,12 @@
   }
 </script>
 
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 <g
   class={{ active }}
   role="application"
   {transform}
+  onclick={show_tooltip_on_click_or_tap}
   {onpointerdown}
   {onpointermove}
   {onpointerleave}
