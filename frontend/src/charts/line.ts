@@ -76,7 +76,10 @@ const balances_validator = object({
   data: array(object({ date, balance: record(decimal) })),
 });
 
-type ParsedLineChartData = { date: Date; balance: Record<string, number> }[];
+export type ParsedLineChartData = {
+  date: Date;
+  balance: Record<string, number>;
+}[];
 
 export class ParsedLineChart implements ParsedFavaChart {
   readonly label: string | null;

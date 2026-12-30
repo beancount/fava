@@ -11,12 +11,16 @@ import {
 } from "../src/charts/helpers.ts";
 import {
   type AccountHierarchyInputDatum,
+  HierarchyChart,
   ParsedHierarchyChart,
 } from "../src/charts/hierarchy.ts";
 import { charts_validator } from "../src/charts/index.ts";
 import { LineChart, ParsedLineChart } from "../src/charts/line.ts";
+import { get_query_chart } from "../src/charts/query-charts.ts";
 import { ScatterPlot } from "../src/charts/scatterplot.ts";
+import { day } from "../src/format.ts";
 import { FiscalYearEnd } from "../src/lib/interval.ts";
+import { query_table_validator } from "../src/reports/query/query_table.ts";
 import { load_json_snapshot } from "./helpers.ts";
 
 test("chart helpers (filter ticks)", () => {
@@ -421,4 +425,77 @@ test("only use currencies in records for bar chart", () => {
       account_balances: {},
     },
   ]);
+});
+
+test("query charts", () => {
+  const get_chart = (dtype: string, rows: [unknown, unknown][]) =>
+    get_query_chart(
+      query_table_validator({
+        types: [
+          { dtype, name: "first" },
+          { dtype: "Inventory", name: "second" },
+        ],
+        rows,
+      }).unwrap(),
+      { currencies: ["EUR"], fiscal_year_end: FiscalYearEnd.default },
+    );
+  const get_points = (dtype: string, rows: [unknown, unknown][]) => {
+    const chart = get_chart(dtype, rows);
+    ok(chart instanceof LineChart);
+    return chart
+      .filter(new Set())
+      .flatMap((s) => s.values)
+      .map((d) => [day(d.date), d.value]);
+  };
+  const [a, b] = [{ EUR: "1" }, { EUR: "2" }];
+
+  const dates = [
+    ["2020-02-03", 1],
+    ["2021-02-03", 2],
+  ];
+  deepEqual(
+    get_points("date", [
+      ["2021-02-03", b],
+      ["2020-02-03", a],
+    ]),
+    dates,
+  );
+  deepEqual(
+    get_points("int", [
+      [2021, b],
+      [2020, a],
+    ]),
+    [
+      ["2020-01-01", 1],
+      ["2021-01-01", 2],
+    ],
+  );
+  deepEqual(
+    get_points("str", [
+      ["2020-Q4", b],
+      ["2020-Q1", a],
+    ]),
+    [
+      ["2020-01-01", 1],
+      ["2020-10-01", 2],
+    ],
+  );
+
+  deepEqual(
+    get_points("date", [
+      [null, b],
+      ["2020-02-03", a],
+    ]),
+    [["2020-02-03", 1]],
+  );
+  equal(get_chart("date", [[null, a]]), null);
+
+  const mixed = get_chart("str", [
+    ["2020-Q1", a],
+    ["Payee", b],
+  ]);
+  ok(mixed instanceof HierarchyChart);
+  equal(get_chart("str", []), null);
+  equal(get_chart("int", [[12, a]]), null);
+  equal(get_chart("int", []), null);
 });
