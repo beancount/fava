@@ -13,7 +13,12 @@
   import { ctx, short } from "../stores/format.ts";
   import Axis from "./Axis.svelte";
   import Brush from "./Brush.svelte";
-  import { currencies_scale, include_zero, pad_extent } from "./helpers.ts";
+  import {
+    currencies_scale,
+    include_zero,
+    pad_extent,
+    time_axis_ticks,
+  } from "./helpers.ts";
   import type { LineChart, LineChartDatum } from "./line.ts";
   import type { TooltipFindNode } from "./tooltip.ts";
 
@@ -28,7 +33,7 @@
   const today = new Date();
 
   // Constant dimensions
-  const margin = { top: 10, right: 10, bottom: 30, left: 40 };
+  const margin = { top: 10, right: 20, bottom: 30, left: 40 };
   const height = 250;
   const inner_height = height - margin.top - margin.bottom;
 
@@ -89,7 +94,9 @@
   };
 
   // Axes
-  let x_axis = $derived(axisBottom(x).tickSizeOuter(0));
+  let x_axis = $derived(
+    axisBottom(x).tickSizeOuter(0).ticks(time_axis_ticks(inner_width)),
+  );
   let y_axis = $derived(
     axisLeft(y).tickPadding(6).tickSize(-inner_width).tickFormat($short),
   );

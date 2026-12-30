@@ -71,14 +71,23 @@
 
 <style>
   div {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.25em;
+    justify-content: center;
     margin-bottom: 1em;
     color: var(--text-color-lightest);
     text-align: center;
   }
 
+  div[hidden] {
+    display: none;
+  }
+
   a {
     padding: 0 0.5em;
     color: inherit;
+    white-space: nowrap;
   }
 
   a + a {
@@ -88,6 +97,22 @@
   a.selected,
   a:hover {
     color: var(--text-color-lighter);
+  }
+
+  @media (width <= 767px) {
+    div {
+      gap: 0.35em 0.75em;
+    }
+
+    a + a {
+      border-left: none;
+    }
+
+    a.selected {
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
 
   @media print {
