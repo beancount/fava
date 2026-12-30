@@ -83,6 +83,7 @@
   let hidden = $state.raw(true);
   let index = $state.raw(-1);
   let input: HTMLInputElement | undefined = $state.raw();
+  let ul: HTMLUListElement | undefined = $state.raw();
   // Whether the upcoming blur is caused by pressing Tab - only then should
   // automatic selection apply, see the doc comment on `automatic_selection`.
   let tab_pressed = false;
@@ -108,6 +109,16 @@
     const last = filtered_suggestions.length - 1;
     const first = automatic_selection && last > -1 ? 0 : -1;
     index = Math.min(Math.max(index, first), last);
+  });
+
+  // Scroll highlighted suggestion into view inside the bounded dropdown list.
+  $effect(() => {
+    if (expanded && index > -1) {
+      ul?.children[index]?.scrollIntoView({
+        block: "nearest",
+        inline: "nearest",
+      });
+    }
   });
 
   export function blur(): void {
@@ -226,7 +237,7 @@
     </button>
   {/if}
   {#if expanded}
-    <ul role="listbox" id={autocomplete_id}>
+    <ul role="listbox" id={autocomplete_id} bind:this={ul}>
       {#each filtered_suggestions as suggestion, i (suggestion)}
         <li
           id={`${autocomplete_id}-${i.toString()}`}
@@ -269,7 +280,11 @@
 
   ul {
     position: var(--autocomplete-list-position, absolute);
+    right: var(--autocomplete-list-right, auto);
+    left: var(--autocomplete-list-left, auto);
     z-index: var(--z-index-autocomplete);
+    max-width: calc(100vw - 1rem);
+    max-height: min(20rem, 45vh);
     overflow: hidden auto;
     background-color: var(--background);
     border: 1px solid var(--border-darker);
@@ -279,6 +294,8 @@
   li {
     min-width: 8rem;
     padding: 0 0.5em;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
     cursor: pointer;
   }

@@ -470,3 +470,24 @@ test("AutocompleteInput: limits suggestions to 30 matches", (t) => {
   user_events.focus(input);
   deepEqual(suggestion_texts(), suggestions.slice(0, 30));
 });
+
+test("AutocompleteInput: scrolls the highlighted suggestion into view", (t) => {
+  const suggestions = range(30).map((i) => `item${i.toString()}`);
+  const input = mount_autocomplete(t, { suggestions });
+  user_events.focus(input);
+
+  const items = document.body.querySelectorAll("li");
+  const target = items[1];
+  ok(target instanceof HTMLLIElement);
+  const scroll_spy = t.mock.method(target, "scrollIntoView");
+
+  user_events.keydown(input, "ArrowDown");
+  equal(scroll_spy.mock.callCount(), 0);
+
+  user_events.keydown(input, "ArrowDown");
+  equal(selected(), "item1");
+  equal(scroll_spy.mock.callCount(), 1);
+  deepEqual(scroll_spy.mock.calls[0]?.arguments, [
+    { block: "nearest", inline: "nearest" },
+  ]);
+});
