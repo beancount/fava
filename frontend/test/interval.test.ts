@@ -15,6 +15,8 @@ const za_fye = new FiscalYearEnd(2, 28);
 
 test("validate interval", () => {
   equal(get_interval("year", default_fye), "year");
+  equal(get_interval("half_year", default_fye), "half_year");
+  equal(get_interval("half_year", uk_fye), "half_year");
   equal(get_interval("fiscal_year", default_fye), "month");
   equal(get_interval("fiscal_quarter", default_fye), "month");
   equal(get_interval("yasdfaear", default_fye), "month");
@@ -27,6 +29,7 @@ test("validate interval", () => {
 });
 
 test("interval labels", () => {
+  equal(interval_label("half_year"), "Half-yearly");
   equal(interval_label("fiscal_year"), "Per Fiscal Year");
   equal(interval_label("fiscal_quarter"), "Per Fiscal Quarter");
 });
@@ -45,6 +48,7 @@ test("FiscalYearEnd fields", () => {
 test("fiscal year available intervals", () => {
   deepEqual(default_fye.available_intervals, [
     "year",
+    "half_year",
     "quarter",
     "month",
     "week",
@@ -53,6 +57,7 @@ test("fiscal year available intervals", () => {
   deepEqual(au_nz_fye.available_intervals, [
     "year",
     "fiscal_year",
+    "half_year",
     "quarter",
     "fiscal_quarter",
     "month",
@@ -62,6 +67,7 @@ test("fiscal year available intervals", () => {
   deepEqual(uk_fye.available_intervals, [
     "year",
     "fiscal_year",
+    "half_year",
     "quarter",
     "month",
     "week",

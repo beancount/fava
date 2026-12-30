@@ -5,21 +5,22 @@ matching all of them will be selected.
 ## Time
 
 Filter entries by their date. You can specify dates and intervals like years,
-quarters, months, weeks, and days (for example `2015`, `2012-Q1`, `2010-10`,
-`2016-W12`, or `2015-06-12`), as well as fiscal years and fiscal quarters like
-`FY2018` and `FY2018-Q3` (see the `fiscal-year-end` option). You can specify a
-range of dates like `2010 - 2012-10` which will display all entries between the
-start of 2010 and the end of October 2012.
+half-years, quarters, months, weeks, and days (for example `2015`, `2012-Q1`,
+`2010-10`, `2016-W12`, or `2015-06-12`), as well as fiscal years and fiscal
+quarters like `FY2018` and `FY2018-Q3` (see the `fiscal-year-end` option). You
+can specify a range of dates like `2010 - 2012-10` which will display all
+entries between the start of 2010 and the end of October 2012.
 
 Use `2024-H1` for January through June and `2024-H2` for July through December.
 These expressions refer to calendar half-years, regardless of the configured
-fiscal-year end.
+fiscal-year end. Select the Half-yearly interval to group reports, charts, and
+the journal into those same periods.
 
 To refer to dates relative to the current day, you can use the variables `year`,
-`quarter`, `month`, `week`, `day`, `fiscal_year`, and `fiscal_quarter`. Each of
-them denotes the corresponding period around today. For example you can write
-`year - day` for all entries in the current year up to today, or `year-1 - year`
-for all entries of the last and current year.
+`half_year`, `quarter`, `month`, `week`, `day`, `fiscal_year`, and
+`fiscal_quarter`. Each of them denotes the corresponding period around today.
+For example you can write `year - day` for all entries in the current year up to
+today, or `year-1 - year` for all entries of the last and current year.
 
 Adding or subtracting a number shifts the period, so `month-10` is ten months
 ago and `week+2` is the week after next. The offset can have at most three

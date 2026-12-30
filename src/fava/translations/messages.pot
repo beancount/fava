@@ -186,31 +186,35 @@ msgstr ""
 msgid "Postings"
 msgstr ""
 
-#: frontend/src/lib/interval.ts:31
+#: frontend/src/lib/interval.ts:32
 msgid "Yearly"
 msgstr ""
 
-#: frontend/src/lib/interval.ts:32
+#: frontend/src/lib/interval.ts:33
 msgid "Per Fiscal Year"
 msgstr ""
 
-#: frontend/src/lib/interval.ts:33
-msgid "Quarterly"
-msgstr ""
-
 #: frontend/src/lib/interval.ts:34
-msgid "Per Fiscal Quarter"
+msgid "Half-yearly"
 msgstr ""
 
 #: frontend/src/lib/interval.ts:35
-msgid "Monthly"
+msgid "Quarterly"
 msgstr ""
 
 #: frontend/src/lib/interval.ts:36
-msgid "Weekly"
+msgid "Per Fiscal Quarter"
 msgstr ""
 
 #: frontend/src/lib/interval.ts:37
+msgid "Monthly"
+msgstr ""
+
+#: frontend/src/lib/interval.ts:38
+msgid "Weekly"
+msgstr ""
+
+#: frontend/src/lib/interval.ts:39
 msgid "Daily"
 msgstr ""
 

@@ -15,6 +15,7 @@ from fava.util.date import FiscalYearEnd
 from fava.util.date import FiscalYearEnds
 from fava.util.date import FyeHasNoQuartersError
 from fava.util.date import get_interval
+from fava.util.date import HalfYear
 from fava.util.date import interval_ends
 from fava.util.date import InvalidDateRangeError
 from fava.util.date import Month
@@ -34,6 +35,8 @@ fromisoformat = date.fromisoformat
 def test_interval() -> None:
     assert get_interval("month", END_OF_YEAR) is Month
     assert get_interval("year", END_OF_YEAR) is Year
+    assert get_interval("half_year", END_OF_YEAR) is HalfYear
+    assert get_interval("half-yearly", FiscalYearEnds.UK) is HalfYear
     assert get_interval("asdfasdf", END_OF_YEAR) is None
     assert hash(FiscalYearEnds.UK)
     assert parse_fye_string("04-05") == FiscalYearEnds.UK
@@ -82,6 +85,9 @@ def test_fye_get_fiscal_year_from_date(
         ("2016-01-01", Week, "2016-01-04"),
         ("2016-01-01", Month, "2016-02-01"),
         ("2016-01-01", Quarter, "2016-04-01"),
+        ("2016-06-30", HalfYear, "2016-07-01"),
+        ("2016-07-01", HalfYear, "2017-01-01"),
+        ("2016-12-31", HalfYear, "2017-01-01"),
         ("2016-01-01", Year, "2017-01-01"),
         ("2016-12-31", Day, "2017-01-01"),
         ("2016-12-31", Week, "2017-01-02"),
@@ -102,6 +108,7 @@ def test_get_next_interval_max() -> None:
     assert Week.get_next(date.max) == date.max
     assert Month.get_next(date.max) == date.max
     assert Quarter.get_next(date.max) == date.max
+    assert HalfYear.get_next(date.max) == date.max
     assert Year.get_next(date.max) == date.max
     assert FiscalQuarter(FiscalYearEnds.JP).get_next(date.max) == date.max
     assert FiscalYear(FiscalYearEnds.JP).get_next(date.max) == date.max
@@ -125,6 +132,9 @@ def test_get_next_interval_max() -> None:
         ("2016-07-01", Quarter, "2016-07-01"),
         ("2016-09-30", Quarter, "2016-07-01"),
         ("2016-10-01", Quarter, "2016-10-01"),
+        ("2016-06-30", HalfYear, "2016-01-01"),
+        ("2016-07-01", HalfYear, "2016-07-01"),
+        ("9999-12-31", HalfYear, "9999-07-01"),
         ("9999-12-31", Quarter, "9999-10-01"),
         ("9999-12-31", Year, "9999-01-01"),
     ],
@@ -195,6 +205,13 @@ def test_get_prev_interval_fiscal_year(
             ],
         ),
         (
+            "2024-06-30",
+            "2025-01-02",
+            HalfYear,
+            ["2024-01-01", "2024-07-01", "2025-01-01", "2025-07-01"],
+            ["2024-06-30", "2024-07-01", "2025-01-01", "2025-01-02"],
+        ),
+        (
             "2014-03-05",
             "2014-05-05",
             Year,
@@ -258,6 +275,9 @@ def test_dateranges_single_date() -> None:
         (Quarter, "2016-02-01", 91),
         (Quarter, "2016-10-15", 92),
         (Quarter, "2016-12-01", 92),
+        (HalfYear, "2015-02-01", 181),
+        (HalfYear, "2016-02-29", 182),
+        (HalfYear, "2016-07-01", 184),
         (Year, "2015-02-01", 365),
         (Year, "2016-01-01", 366),
     ],

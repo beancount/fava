@@ -1026,6 +1026,57 @@ def test_api_account_report_empty(
     assert data == {"budgets": {}, "dates": [], "interval_balances": []}
 
 
+def test_api_half_year_interval(test_client: FlaskClient) -> None:
+    """The same calendar halves drive charts, reports and time filters."""
+    query = {"interval": "half_year", "time": "2012-H2 - 2013-H1"}
+    response = test_client.get(
+        "/example/api/income_statement", query_string=query
+    )
+    data = assert_api_success(response)
+    assert isinstance(data, dict)
+    assert data["date_range"] == {"begin": "2012-07-01", "end": "2013-07-01"}
+    expenses = next(c for c in data["charts"] if c["key"] == "expenses")
+    assert expenses["interval"] == "half_year"
+    assert [row["date"] for row in expenses["data"]] == [
+        "2012-12-31",
+        "2013-06-30",
+    ]
+    assert expenses["data"][0]["balance"]["EUR"] == "360.00"
+    assert not expenses["data"][1]["balance"]
+    assert round(float(expenses["data"][0]["budgets"]["EUR"]), 2) == 120
+    assert round(float(expenses["data"][1]["budgets"]["EUR"]), 2) == 517.14
+
+    report = assert_api_success(
+        test_client.get(
+            "/example/api/account_report",
+            query_string={
+                **query,
+                "account_name": "Expenses",
+                "accumulate": False,
+            },
+        )
+    )
+    assert isinstance(report, dict)
+    assert report["dates"] == [
+        {"begin": "2013-01-01", "end": "2013-07-01"},
+        {"begin": "2012-07-01", "end": "2013-01-01"},
+    ]
+    assert len(report["interval_balances"]) == 2
+
+    # A chart's H2 label can be used directly as a Time filter.
+    filtered = assert_api_success(
+        test_client.get(
+            "/example/api/income_statement",
+            query_string={**query, "time": "2012-H2"},
+        )
+    )
+    assert isinstance(filtered, dict)
+    assert filtered["date_range"] == {
+        "begin": "2012-07-01",
+        "end": "2013-01-01",
+    }
+
+
 def test_api_filter_error(
     test_client: FlaskClient,
 ) -> None:

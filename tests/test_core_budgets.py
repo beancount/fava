@@ -10,6 +10,7 @@ from fava.core.budgets import calculate_budget
 from fava.core.budgets import calculate_budget_children
 from fava.core.budgets import parse_budgets
 from fava.util.date import END_OF_YEAR
+from fava.util.date import HalfYear
 
 if TYPE_CHECKING:  # pragma: no cover
     from fava.beans.abc import Custom
@@ -103,6 +104,26 @@ def test_budgets_doc_quarterly(budgets_doc: BudgetDict) -> None:
     ]:
         budget = calculate_budget(budgets_doc, "Expenses:Books", start, end)
         assert budget["EUR"] == num
+
+
+def test_budgets_half_yearly(budgets_doc: BudgetDict) -> None:
+    """
+    2024-01-01 custom "budget" Expenses:Books "half-yearly" 182 EUR
+    2024-01-01 custom "budget" Expenses:Books "monthly" 30 USD
+    """
+    for start, end, days in [
+        (date(2024, 1, 1), date(2024, 7, 1), 182),
+        (date(2024, 7, 1), date(2025, 1, 1), 184),
+    ]:
+        assert HalfYear.number_of_days(start) == days
+        budget = calculate_budget(budgets_doc, "Expenses:Books", start, end)
+        assert budget["EUR"].quantize(Decimal("0.01")) == Decimal(182)
+        assert budget["USD"].quantize(Decimal("0.01")) == Decimal(180)
+
+    budget = calculate_budget(
+        budgets_doc, "Expenses:Books", date(2024, 6, 30), date(2024, 7, 2)
+    )
+    assert budget["EUR"] == Decimal(1) + Decimal(182) / Decimal(184)
 
 
 def test_budgets_doc_yearly(budgets_doc: BudgetDict) -> None:
