@@ -50,7 +50,10 @@ from fava.internal_api import get_ledger_data
 from fava.serialisation import deserialise
 from fava.serialisation import serialise
 from fava.serialisation import serialise_journal_entry
+from fava.util.date import InvalidDateRangeError
+from fava.util.date_parser import adjacent_periods
 from fava.util.pagination import paginate
+from fava.util.parsing import ParseError
 
 if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Callable
@@ -418,6 +421,37 @@ def get_narration_transaction(narration: str) -> object:
     """Last transaction for the given narration."""
     entry = g.ledger.attributes.narration_transaction(narration)
     return serialise(entry) if entry else None
+
+
+class AdjacentPeriods(Struct, frozen=True):
+    """The periods adjacent to a time filter, if there are any."""
+
+    previous: str | None
+    next: str | None
+
+
+class TimeFilterOk(Struct, frozen=True):
+    """The result for a valid time filter."""
+
+    value: AdjacentPeriods
+
+
+class TimeFilterErr(Struct, frozen=True):
+    """The result for an invalid time filter."""
+
+    error: str
+
+
+@api_endpoint
+def get_time_filter(time: str) -> TimeFilterOk | TimeFilterErr:
+    """Validate a time filter and get the periods adjacent to it."""
+    try:
+        previous, next_ = adjacent_periods(
+            time, g.ledger.fava_options.fiscal_year_end
+        )
+    except (ParseError, InvalidDateRangeError) as error:
+        return TimeFilterErr(str(error))
+    return TimeFilterOk(AdjacentPeriods(previous, next_))
 
 
 @api_endpoint

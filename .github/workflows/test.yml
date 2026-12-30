@@ -74,6 +74,7 @@ jobs:
           node-version: "lts/*"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: make frontend/node_modules
+      - run: touch src/fava/static/app.js
       - run: uv run --no-dev --group pre-commit prek run -a --skip eslint
   lint-js:
     runs-on: "ubuntu-latest"
@@ -81,16 +82,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.14"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "lts/*"
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - run: uv run --no-dev --group pre-commit prek run -a eslint
-      - run: cd frontend; npx tsc
-      - run: cd frontend; npx svelte-check
+      - run: make frontend/node_modules
+      - run: cd frontend && npx eslint --max-warnings 0 .
+      - run: cd frontend && npx svelte-check
   lint-python-mypy:
     runs-on: "ubuntu-latest"
     steps:

@@ -54,6 +54,7 @@
   <AutocompleteInput
     placeholder={_("Currency")}
     suggestions={$currencies}
+    pattern="[A-Z]([A-Z0-9'._\-]*[A-Z0-9])?|\/[A-Z0-9'._\-]*[A-Z]([A-Z0-9'._\-]*[A-Z0-9])?"
     bind:value={
       () => entry.amount.currency,
       (currency: string) => {

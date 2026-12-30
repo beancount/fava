@@ -6,21 +6,24 @@ svg text {
 .tooltip {
   position: absolute;
   z-index: var(--z-index-floating-ui);
+  visibility: hidden;
+  width: max-content;
   min-width: 5em;
+  max-width: 100%;
   padding: 0.5em;
   font-family: var(--font-family-monospaced);
   text-align: center;
+  overflow-wrap: anywhere;
   pointer-events: none;
   background: var(--background);
   border: 1px solid var(--border);
   box-shadow: var(--box-shadow-button);
-  opacity: 0;
   transform: translate(-50%, calc(-10px - 100%));
 
   &::before {
     position: absolute;
     top: 100%;
-    left: 50%;
+    left: calc(50% + var(--arrow-offset, 0px));
     width: 0;
     height: 0;
     margin-left: -10px;
@@ -29,10 +32,30 @@ svg text {
     border-top-color: var(--border);
   }
 
+  &.below {
+    transform: translate(-50%, 10px);
+
+    &::before {
+      top: auto;
+      bottom: 100%;
+      border-color: transparent transparent var(--border);
+    }
+  }
+
   em {
     display: block;
     margin-top: 2px;
     font-family: var(--font-family);
     color: var(--text-color-lightest);
+  }
+
+  a {
+    display: block;
+    color: inherit;
+    pointer-events: auto;
+
+    em:first-of-type {
+      color: var(--link-color);
+    }
   }
 }

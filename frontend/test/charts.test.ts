@@ -11,12 +11,18 @@ import {
 } from "../src/charts/helpers.ts";
 import {
   type AccountHierarchyInputDatum,
+  HierarchyChart,
   ParsedHierarchyChart,
 } from "../src/charts/hierarchy.ts";
 import { charts_validator } from "../src/charts/index.ts";
 import { LineChart, ParsedLineChart } from "../src/charts/line.ts";
+import { get_query_chart } from "../src/charts/query-charts.ts";
 import { ScatterPlot } from "../src/charts/scatterplot.ts";
+import { Tooltip } from "../src/charts/tooltip.ts";
+import { day } from "../src/format.ts";
 import { FiscalYearEnd } from "../src/lib/interval.ts";
+import { query_table_validator } from "../src/reports/query/query_table.ts";
+import { user_events } from "./dom.ts";
 import { load_json_snapshot } from "./helpers.ts";
 
 test("chart helpers (filter ticks)", () => {
@@ -120,6 +126,7 @@ test("handle data for balances chart", () => {
   const data: unknown = [
     { date: "2000-01-01", balance: { EUR: "10", USD: "10" } },
     { date: "2000-02-01", balance: { EUR: "10" } },
+    { date: "2000-03-01", balance: { EUR: "10" } },
   ];
   const parsed = ParsedLineChart.validator({ label: "name", data })
     .unwrap()
@@ -131,11 +138,15 @@ test("handle data for balances chart", () => {
       values: [
         { date: new Date("2000-01-01"), name: "EUR", value: 10 },
         { date: new Date("2000-02-01"), name: "EUR", value: 10 },
+        { date: new Date("2000-03-01"), name: "EUR", value: 10 },
       ],
     },
     {
       name: "USD",
-      values: [{ date: new Date("2000-01-01"), name: "USD", value: 10 }],
+      values: [
+        { date: new Date("2000-01-01"), name: "USD", value: 10 },
+        { date: new Date("2000-02-01"), name: "USD", value: 0 },
+      ],
     },
   ]);
 });
@@ -416,4 +427,130 @@ test("only use currencies in records for bar chart", () => {
       account_balances: {},
     },
   ]);
+});
+
+test("query charts", () => {
+  const get_chart = (dtype: string, rows: [unknown, unknown][]) =>
+    get_query_chart(
+      query_table_validator({
+        types: [
+          { dtype, name: "first" },
+          { dtype: "Inventory", name: "second" },
+        ],
+        rows,
+      }).unwrap(),
+      { currencies: ["EUR"], fiscal_year_end: FiscalYearEnd.default },
+    );
+  const get_points = (dtype: string, rows: [unknown, unknown][]) => {
+    const chart = get_chart(dtype, rows);
+    ok(chart instanceof LineChart);
+    return chart
+      .filter(new Set())
+      .flatMap((s) => s.values)
+      .map((d) => [day(d.date), d.value]);
+  };
+  const [a, b] = [{ EUR: "1" }, { EUR: "2" }];
+
+  const dates = [
+    ["2020-02-03", 1],
+    ["2021-02-03", 2],
+  ];
+  deepEqual(
+    get_points("date", [
+      ["2021-02-03", b],
+      ["2020-02-03", a],
+    ]),
+    dates,
+  );
+  deepEqual(
+    get_points("int", [
+      [2021, b],
+      [2020, a],
+    ]),
+    [
+      ["2020-01-01", 1],
+      ["2021-01-01", 2],
+    ],
+  );
+  deepEqual(
+    get_points("str", [
+      ["2020-Q4", b],
+      ["2020-Q1", a],
+    ]),
+    [
+      ["2020-01-01", 1],
+      ["2020-10-01", 2],
+    ],
+  );
+
+  deepEqual(
+    get_points("date", [
+      [null, b],
+      ["2020-02-03", a],
+    ]),
+    [["2020-02-03", 1]],
+  );
+  equal(get_chart("date", [[null, a]]), null);
+
+  const mixed = get_chart("str", [
+    ["2020-Q1", a],
+    ["Payee", b],
+  ]);
+  ok(mixed instanceof HierarchyChart);
+  equal(get_chart("str", []), null);
+  equal(get_chart("int", [[12, a]]), null);
+  equal(get_chart("int", []), null);
+});
+
+test("chart tooltip (link in tooltip on tap)", () => {
+  const tooltip = new Tooltip();
+  const container = document.createElement("div");
+  document.body.append(container);
+  const remove = tooltip.init(container);
+  const node = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  node.innerHTML = '<a href="/account/"></a>';
+  document.body.append(node);
+  const detach = tooltip.following(() => ["details"])(node);
+
+  const div = container.querySelector("div");
+  const link = () => container.querySelector("a");
+  const press = (pointerType: string) => {
+    user_events.pointerdown(node, { pointerType });
+    return user_events.click(node);
+  };
+
+  ok(press("mouse"));
+  equal(link(), null);
+
+  user_events.pointermove(node, { pointerType: "touch" });
+  equal(div?.style.visibility, "hidden");
+
+  for (let i = 0; i < 2; i += 1) {
+    ok(!press("touch"));
+    equal(link()?.getAttribute("href"), "/account/");
+    equal(link()?.textContent, "details");
+    equal(div.style.visibility, "visible");
+  }
+
+  const tooltip_link = link();
+  ok(tooltip_link);
+  user_events.pointerdown(tooltip_link, { pointerType: "touch" });
+  equal(div.style.visibility, "visible");
+  for (const pointerType of ["mouse", "touch"]) {
+    press("touch");
+    equal(div.style.visibility, "visible");
+    user_events.pointerdown(document.body, { pointerType });
+    equal(div.style.visibility, "hidden");
+  }
+
+  // Removing the element hides the tooltip.
+  press("touch");
+  equal(div.style.visibility, "visible");
+  detach?.();
+  equal(div.style.visibility, "hidden");
+  ok(press("touch"));
+
+  remove?.();
+  node.remove();
+  container.remove();
 });

@@ -37,6 +37,7 @@
     <input
       type="text"
       class="key"
+      pattern="[a-z][A-Za-z0-9_\-]+"
       placeholder={_("Key")}
       value={key}
       onchange={(event) => {

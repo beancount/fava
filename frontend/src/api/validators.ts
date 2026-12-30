@@ -13,6 +13,7 @@ import {
   object,
   optional,
   record,
+  result_validator,
   string,
   tuple,
 } from "../lib/validation.ts";
@@ -208,3 +209,11 @@ export const options_validator = object({
   fava_options: record(string),
   beancount_options: record(string),
 });
+
+/** Validator for the adjacent periods or the error of a time filter. */
+export const time_filter_validator = result_validator(
+  object({ previous: optional(string), next: optional(string) }),
+  string,
+);
+
+export type TimeFilterCheckResult = ValidationT<typeof time_filter_validator>;

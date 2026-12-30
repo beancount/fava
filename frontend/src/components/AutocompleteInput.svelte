@@ -43,6 +43,8 @@
     set_size?: boolean;
     /** A key binding to add for this input. */
     key?: KeySpec;
+    /** A regular expression that the value has to match. */
+    pattern?: string;
     /** A function that checks the entered value for validity. */
     check_validity?: (val: string) => string;
     /** Whether to mark the input as required. */
@@ -66,6 +68,7 @@
     automatic_selection = false,
     set_size = false,
     key,
+    pattern,
     check_validity,
     clear_button = false,
     required,
@@ -109,6 +112,13 @@
 
   export function blur(): void {
     input?.blur();
+  }
+
+  /** Show the validation message if the input is invalid and still focused. */
+  export function report_validity(): void {
+    if (input && input === document.activeElement) {
+      input.reportValidity();
+    }
   }
 
   function select(suggestion: string) {
@@ -206,6 +216,7 @@
     }}
     {onkeydown}
     {placeholder}
+    {pattern}
     {required}
   />
   {#if clear_button && value}

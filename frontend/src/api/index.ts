@@ -36,6 +36,7 @@ import {
   type SourceFile,
   source_validator,
   statistics_validator,
+  time_filter_validator,
   tree_report_validator,
 } from "./validators.ts";
 
@@ -77,7 +78,8 @@ type GetEndpoint =
   | "narrations"
   | "query"
   | "source"
-  | "statistics";
+  | "statistics"
+  | "time_filter";
 type PutEndpoint =
   | "add_document"
   | "add_entries"
@@ -355,6 +357,11 @@ export const get_statistics = define_endpoint(
   "statistics",
   statistics_validator,
   filters,
+);
+export const get_time_filter = define_endpoint(
+  "time_filter",
+  time_filter_validator,
+  ["time"],
 );
 export const get_trial_balance = define_endpoint(
   "trial_balance",
