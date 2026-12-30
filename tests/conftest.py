@@ -40,6 +40,7 @@ from fava.core.charts import loads
 from fava.core.ingest import HookOutput
 from fava.core.query import QueryResult
 from fava.util.date import END_OF_YEAR
+from fava.util.date import FiscalYearEnd
 from fava.util.date import Interval
 from fava.util.date import local_today
 
@@ -348,6 +349,7 @@ def pytest_runtest_makereport(item: pytest.Function) -> None:
         "Directive": Directive,
         "DisplayContext": DisplayContext,
         "FavaLedger": FavaLedger,
+        "FiscalYearEnd": FiscalYearEnd,
         "Flask": Flask,
         "FlaskClient": FlaskClient,
         "GetFavaLedger": GetFavaLedger,
