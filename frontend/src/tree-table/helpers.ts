@@ -2,6 +2,7 @@ import { getContext, setContext } from "svelte";
 import type { Readable } from "svelte/store";
 import { derived } from "svelte/store";
 
+import type { AccountBudget } from "../api/validators.ts";
 import type { AccountTreeNode } from "../charts/hierarchy.ts";
 import { is_empty } from "../lib/objects.ts";
 import { is_closed_account } from "../stores/accounts.ts";
@@ -38,14 +39,20 @@ export const get_not_shown = derived(
     $accounts_set,
     $is_closed_account,
   ]) =>
-    (node: AccountTreeNode, end: Date | null): Set<string> => {
+    (
+      node: AccountTreeNode,
+      end: Date | null,
+      budgets: Record<string, AccountBudget> | null = null,
+    ): Set<string> => {
       const not_shown = new Set<string>();
       const should_show_recursive = (n: AccountTreeNode): boolean => {
         if (
           // We need to evaluate this for all descendants recursively
           // the .map().some() ensures it does not short-circuit
           n.children.map(should_show_recursive).some((b) => b) ||
-          !is_empty(n.balance_children)
+          !is_empty(n.balance_children) ||
+          (budgets?.[n.account] != null &&
+            ($show_closed_accounts || !$is_closed_account(n.account, end)))
         ) {
           return true;
         }

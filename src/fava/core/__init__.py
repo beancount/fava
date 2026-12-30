@@ -49,6 +49,7 @@ from fava.core.tree import Tree
 from fava.core.watcher import choose_watcher_for_path
 from fava.helpers import FavaAPIError
 from fava.util import listify
+from fava.util.date import DateRange
 from fava.util.date import dateranges
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -63,7 +64,6 @@ if TYPE_CHECKING:  # pragma: no cover
     from fava.core.group_entries import EntriesByType
     from fava.core.inventory import SimpleCounterInventory
     from fava.helpers import BeancountError
-    from fava.util.date import DateRange
     from fava.util.date import Interval
 
 
@@ -251,6 +251,13 @@ class FilteredLedger:
         return dateranges(
             self._date_first, self._date_last, interval, complete=complete
         )
+
+    @property
+    def reporting_range(self) -> DateRange | None:
+        """The exact filtered range, without rounding to chart intervals."""
+        if self._date_first is None or self._date_last is None:
+            return None
+        return DateRange(self._date_first, self._date_last)
 
     def prices(self, base: str, quote: str) -> Sequence[tuple[date, Decimal]]:
         """List all prices for a pair of commodities.
