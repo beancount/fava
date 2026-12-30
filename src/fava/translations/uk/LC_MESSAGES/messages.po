@@ -24,10 +24,12 @@ msgid "All"
 msgstr ""
 
 #: frontend/src/charts/ChartSwitcher.svelte:42
+#: frontend/src/sidebar/TimeFilterInput.svelte:79
 msgid "Previous"
 msgstr "Попередній"
 
 #: frontend/src/charts/ChartSwitcher.svelte:49
+#: frontend/src/sidebar/TimeFilterInput.svelte:103
 msgid "Next"
 msgstr "Наступний"
 
@@ -108,7 +110,7 @@ msgstr "Мусить бути одним з задекларованих ака�
 #: frontend/src/reports/holdings/Holdings.svelte:25
 #: frontend/src/reports/holdings/Holdings.svelte:29
 #: frontend/src/reports/statistics/UpdateActivity.svelte:32
-#: frontend/src/sidebar/FilterForm.svelte:52
+#: frontend/src/sidebar/FilterForm.svelte:39
 msgid "Account"
 msgstr "Рахунок"
 
@@ -301,7 +303,7 @@ msgstr "Журнал Рахунку"
 
 #: frontend/src/reports/accounts/AccountReport.svelte:62
 #: frontend/src/reports/accounts/AccountReport.svelte:65
-#: src/fava/json_api.py:781
+#: src/fava/json_api.py:815
 msgid "Changes"
 msgstr "Зміни"
 
@@ -714,18 +716,18 @@ msgstr ""
 msgid "Show keyboard shortcuts"
 msgstr ""
 
-#: frontend/src/sidebar/FilterForm.svelte:41
-msgid "Time"
-msgstr "Час"
-
-#: frontend/src/sidebar/FilterForm.svelte:63
+#: frontend/src/sidebar/FilterForm.svelte:50
 #, fuzzy
 #| msgid "Filter by tag, payee, ..."
 msgid "Filter by tag, payee, …"
 msgstr "Фільтрувати за тегом, отримувачем, ..."
 
-#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:698
-#: src/fava/json_api.py:719
+#: frontend/src/sidebar/TimeFilterInput.svelte:87
+msgid "Time"
+msgstr "Час"
+
+#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:732
+#: src/fava/json_api.py:753
 msgid "Net Profit"
 msgstr "Чистий дохід"
 
@@ -797,10 +799,10 @@ msgstr ""
 msgid "Net Worth"
 msgstr ""
 
-#: src/fava/json_api.py:705
+#: src/fava/json_api.py:739
 msgid "Income"
 msgstr "Дохід"
 
-#: src/fava/json_api.py:712
+#: src/fava/json_api.py:746
 msgid "Expenses"
 msgstr "Витрати"

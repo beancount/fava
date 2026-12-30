@@ -26,10 +26,12 @@ msgid "All"
 msgstr ""
 
 #: frontend/src/charts/ChartSwitcher.svelte:42
+#: frontend/src/sidebar/TimeFilterInput.svelte:79
 msgid "Previous"
 msgstr "Vorige"
 
 #: frontend/src/charts/ChartSwitcher.svelte:49
+#: frontend/src/sidebar/TimeFilterInput.svelte:103
 msgid "Next"
 msgstr "Volgende"
 
@@ -108,7 +110,7 @@ msgstr ""
 #: frontend/src/reports/holdings/Holdings.svelte:25
 #: frontend/src/reports/holdings/Holdings.svelte:29
 #: frontend/src/reports/statistics/UpdateActivity.svelte:32
-#: frontend/src/sidebar/FilterForm.svelte:52
+#: frontend/src/sidebar/FilterForm.svelte:39
 msgid "Account"
 msgstr "Rekening"
 
@@ -297,7 +299,7 @@ msgstr "Rekening dagboek"
 
 #: frontend/src/reports/accounts/AccountReport.svelte:62
 #: frontend/src/reports/accounts/AccountReport.svelte:65
-#: src/fava/json_api.py:781
+#: src/fava/json_api.py:815
 msgid "Changes"
 msgstr "Wijzigingen"
 
@@ -706,16 +708,16 @@ msgstr ""
 msgid "Show keyboard shortcuts"
 msgstr ""
 
-#: frontend/src/sidebar/FilterForm.svelte:41
-msgid "Time"
-msgstr "Periode"
-
-#: frontend/src/sidebar/FilterForm.svelte:63
+#: frontend/src/sidebar/FilterForm.svelte:50
 msgid "Filter by tag, payee, …"
 msgstr ""
 
-#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:698
-#: src/fava/json_api.py:719
+#: frontend/src/sidebar/TimeFilterInput.svelte:87
+msgid "Time"
+msgstr "Periode"
+
+#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:732
+#: src/fava/json_api.py:753
 msgid "Net Profit"
 msgstr "Netto Winst"
 
@@ -785,10 +787,10 @@ msgstr ""
 msgid "Net Worth"
 msgstr ""
 
-#: src/fava/json_api.py:705
+#: src/fava/json_api.py:739
 msgid "Income"
 msgstr "Inkomsten"
 
-#: src/fava/json_api.py:712
+#: src/fava/json_api.py:746
 msgid "Expenses"
 msgstr "Uitgaven"

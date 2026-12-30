@@ -26,10 +26,12 @@ msgid "All"
 msgstr ""
 
 #: frontend/src/charts/ChartSwitcher.svelte:42
+#: frontend/src/sidebar/TimeFilterInput.svelte:79
 msgid "Previous"
 msgstr "Anterior"
 
 #: frontend/src/charts/ChartSwitcher.svelte:49
+#: frontend/src/sidebar/TimeFilterInput.svelte:103
 msgid "Next"
 msgstr "Siguiente"
 
@@ -110,7 +112,7 @@ msgstr "Sería una de las cuentas declaradas"
 #: frontend/src/reports/holdings/Holdings.svelte:25
 #: frontend/src/reports/holdings/Holdings.svelte:29
 #: frontend/src/reports/statistics/UpdateActivity.svelte:32
-#: frontend/src/sidebar/FilterForm.svelte:52
+#: frontend/src/sidebar/FilterForm.svelte:39
 msgid "Account"
 msgstr "Cuenta"
 
@@ -299,7 +301,7 @@ msgstr "Diario de cuenta"
 
 #: frontend/src/reports/accounts/AccountReport.svelte:62
 #: frontend/src/reports/accounts/AccountReport.svelte:65
-#: src/fava/json_api.py:781
+#: src/fava/json_api.py:815
 msgid "Changes"
 msgstr "Cambios"
 
@@ -711,16 +713,16 @@ msgstr "Agregar Asiento de Diario"
 msgid "Show keyboard shortcuts"
 msgstr ""
 
-#: frontend/src/sidebar/FilterForm.svelte:41
-msgid "Time"
-msgstr "Hora"
-
-#: frontend/src/sidebar/FilterForm.svelte:63
+#: frontend/src/sidebar/FilterForm.svelte:50
 msgid "Filter by tag, payee, …"
 msgstr "Filtro por etiqueta, beneficiario, …"
 
-#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:698
-#: src/fava/json_api.py:719
+#: frontend/src/sidebar/TimeFilterInput.svelte:87
+msgid "Time"
+msgstr "Hora"
+
+#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:732
+#: src/fava/json_api.py:753
 msgid "Net Profit"
 msgstr "Beneficio neto"
 
@@ -793,10 +795,10 @@ msgstr "Balance de cuenta"
 msgid "Net Worth"
 msgstr "Valor neto"
 
-#: src/fava/json_api.py:705
+#: src/fava/json_api.py:739
 msgid "Income"
 msgstr "Ingresos"
 
-#: src/fava/json_api.py:712
+#: src/fava/json_api.py:746
 msgid "Expenses"
 msgstr "Gastos"

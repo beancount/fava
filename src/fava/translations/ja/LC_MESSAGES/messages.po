@@ -26,10 +26,12 @@ msgid "All"
 msgstr ""
 
 #: frontend/src/charts/ChartSwitcher.svelte:42
+#: frontend/src/sidebar/TimeFilterInput.svelte:79
 msgid "Previous"
 msgstr "前へ"
 
 #: frontend/src/charts/ChartSwitcher.svelte:49
+#: frontend/src/sidebar/TimeFilterInput.svelte:103
 msgid "Next"
 msgstr "次へ"
 
@@ -112,7 +114,7 @@ msgstr "宣言されたアカウントの一つである必要があります"
 #: frontend/src/reports/holdings/Holdings.svelte:25
 #: frontend/src/reports/holdings/Holdings.svelte:29
 #: frontend/src/reports/statistics/UpdateActivity.svelte:32
-#: frontend/src/sidebar/FilterForm.svelte:52
+#: frontend/src/sidebar/FilterForm.svelte:39
 msgid "Account"
 msgstr "アカウント"
 
@@ -305,7 +307,7 @@ msgstr "アカウント仕訳帳"
 
 #: frontend/src/reports/accounts/AccountReport.svelte:62
 #: frontend/src/reports/accounts/AccountReport.svelte:65
-#: src/fava/json_api.py:781
+#: src/fava/json_api.py:815
 msgid "Changes"
 msgstr "変更"
 
@@ -720,18 +722,18 @@ msgstr "仕訳を追加"
 msgid "Show keyboard shortcuts"
 msgstr ""
 
-#: frontend/src/sidebar/FilterForm.svelte:41
-msgid "Time"
-msgstr "時間"
-
-#: frontend/src/sidebar/FilterForm.svelte:63
+#: frontend/src/sidebar/FilterForm.svelte:50
 #, fuzzy
 #| msgid "Filter by tag, payee, ..."
 msgid "Filter by tag, payee, …"
 msgstr "タグ、支払先などでフィルター"
 
-#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:698
-#: src/fava/json_api.py:719
+#: frontend/src/sidebar/TimeFilterInput.svelte:87
+msgid "Time"
+msgstr "時間"
+
+#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:732
+#: src/fava/json_api.py:753
 msgid "Net Profit"
 msgstr "純利益"
 
@@ -803,10 +805,10 @@ msgstr "口座残高"
 msgid "Net Worth"
 msgstr "純資産"
 
-#: src/fava/json_api.py:705
+#: src/fava/json_api.py:739
 msgid "Income"
 msgstr "収入"
 
-#: src/fava/json_api.py:712
+#: src/fava/json_api.py:746
 msgid "Expenses"
 msgstr "支出"

@@ -25,10 +25,12 @@ msgid "All"
 msgstr "Alla"
 
 #: frontend/src/charts/ChartSwitcher.svelte:42
+#: frontend/src/sidebar/TimeFilterInput.svelte:79
 msgid "Previous"
 msgstr "Föregående"
 
 #: frontend/src/charts/ChartSwitcher.svelte:49
+#: frontend/src/sidebar/TimeFilterInput.svelte:103
 msgid "Next"
 msgstr "Nästa"
 
@@ -107,7 +109,7 @@ msgstr "Bör vara ett av de deklarerade kontona"
 #: frontend/src/reports/holdings/Holdings.svelte:25
 #: frontend/src/reports/holdings/Holdings.svelte:29
 #: frontend/src/reports/statistics/UpdateActivity.svelte:32
-#: frontend/src/sidebar/FilterForm.svelte:52
+#: frontend/src/sidebar/FilterForm.svelte:39
 msgid "Account"
 msgstr "Konto"
 
@@ -297,7 +299,7 @@ msgstr "Kontojournal"
 
 #: frontend/src/reports/accounts/AccountReport.svelte:62
 #: frontend/src/reports/accounts/AccountReport.svelte:65
-#: src/fava/json_api.py:781
+#: src/fava/json_api.py:815
 msgid "Changes"
 msgstr "Ändringar"
 
@@ -700,16 +702,16 @@ msgstr "Lägg till verifikation"
 msgid "Show keyboard shortcuts"
 msgstr "Visa kortkommandon"
 
-#: frontend/src/sidebar/FilterForm.svelte:41
-msgid "Time"
-msgstr "Tid"
-
-#: frontend/src/sidebar/FilterForm.svelte:63
+#: frontend/src/sidebar/FilterForm.svelte:50
 msgid "Filter by tag, payee, …"
 msgstr "Filtrera efter tagg, betalningsmottagare, …"
 
-#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:698
-#: src/fava/json_api.py:719
+#: frontend/src/sidebar/TimeFilterInput.svelte:87
+msgid "Time"
+msgstr "Tid"
+
+#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:732
+#: src/fava/json_api.py:753
 msgid "Net Profit"
 msgstr "Nettoresultat"
 
@@ -781,10 +783,10 @@ msgstr "Kontosaldo"
 msgid "Net Worth"
 msgstr "Nettoförmögenhet"
 
-#: src/fava/json_api.py:705
+#: src/fava/json_api.py:739
 msgid "Income"
 msgstr "Intäkter"
 
-#: src/fava/json_api.py:712
+#: src/fava/json_api.py:746
 msgid "Expenses"
 msgstr "Utgifter"
