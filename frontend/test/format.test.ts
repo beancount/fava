@@ -76,6 +76,15 @@ test("date formatting: months", () => {
   equal(month(new Date("2020-03-20")), "2020-03");
 });
 
+test("date formatting: half-year", () => {
+  const format = get_date_format("half_year", UK_FYE);
+  equal(format(new Date("0999-02-01")), "0999-H1");
+  equal(format(new Date("2024-06-30T23:59:59Z")), "2024-H1");
+  equal(format(new Date("2024-07-01T00:00:00Z")), "2024-H2");
+  equal(format(new Date("2024-12-31")), "2024-H2");
+  equal(format(new Date("2025-01-01")), "2025-H1");
+});
+
 test("date formatting: quarter", () => {
   equal(quarter(new Date("0999-02-01")), "999-Q1");
   equal(quarter(new Date("2020-01-01")), "2020-Q1");

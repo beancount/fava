@@ -7,7 +7,7 @@ import { HierarchyChart } from "./hierarchy.ts";
 import type { LineChart, ParsedLineChartData } from "./line.ts";
 import { ParsedLineChart } from "./line.ts";
 
-/** Get the date for a date, year (like 2020) or quarter (like "2020-Q1"). */
+/** Get the date for a date, year, quarter ("2020-Q1") or half-year ("2020-H1"). */
 function parse_date(value: Date | number | string | null): Date | null {
   if (value == null || value instanceof Date) {
     return value;
@@ -15,10 +15,15 @@ function parse_date(value: Date | number | string | null): Date | null {
   if (typeof value === "number") {
     return value >= 1000 && value <= 9999 ? new Date(Date.UTC(value, 0)) : null;
   }
-  const match = /^(\d{4})-Q([1-4])$/.exec(value);
-  return match
-    ? new Date(Date.UTC(Number(match[1]), 3 * (Number(match[2]) - 1)))
-    : null;
+  const match = /^(\d{4})-(Q[1-4]|H[12])$/.exec(value);
+  if (!match) {
+    return null;
+  }
+  const period = match[2] ?? "";
+  const month = (Number(period[1]) - 1) * (period.startsWith("H") ? 6 : 3);
+  const date = new Date(0);
+  date.setUTCFullYear(Number(match[1]), month, 1);
+  return date;
 }
 
 /** Get the query chart, if possible, from a query result */

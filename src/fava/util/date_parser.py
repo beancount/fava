@@ -17,6 +17,7 @@ from fava.util.date import Day
 from fava.util.date import END_OF_YEAR
 from fava.util.date import FiscalQuarter
 from fava.util.date import FiscalYear
+from fava.util.date import HalfYear
 from fava.util.date import InvalidDateRangeError
 from fava.util.date import local_today
 from fava.util.date import Month
@@ -63,6 +64,7 @@ Variable = Literal[
     "fiscal_year",
     "fiscal_quarter",
     "year",
+    "half_year",
     "quarter",
     "month",
     "week",
@@ -73,6 +75,7 @@ FY = TokenKind(r"fy\d{4}", lambda s: int(s[2:]))
 YEAR = TokenKind(r"\d{4}", int)
 VARIABLE: KeywordTokenKind[Variable] = KeywordTokenKind(Variable)
 QUARTER = TokenKind(r"q[1-4]", lambda s: int(s[1:]))
+HALF = TokenKind(r"h[12]", lambda s: int(s[1:]))
 WEEK = TokenKind(r"w\d{2}", lambda s: int(s[1:]))
 NUMBER = TokenKind(r"\d{1,3}", int)
 PLUS = LiteralTokenKind("+")
@@ -82,7 +85,7 @@ CLOSE = LiteralTokenKind(")")
 
 #: The lexer for date expressions.
 _LEXER = Lexer(
-    (FY, YEAR, VARIABLE, QUARTER, WEEK, NUMBER, PLUS, DASH, OPEN, CLOSE),
+    (FY, YEAR, VARIABLE, QUARTER, HALF, WEEK, NUMBER, PLUS, DASH, OPEN, CLOSE),
     flags=re.IGNORECASE,
 )
 
@@ -105,7 +108,7 @@ class Period:
 
 
 class YearPeriod(Period):
-    """A calendar year, which can be refined to a month, quarter or week."""
+    """A calendar year, refinable to a half, quarter, month, or week."""
 
     def __init__(self, year: int) -> None:
         super().__init__(dt.date(year, 1, 1), Year)
@@ -118,6 +121,9 @@ class YearPeriod(Period):
         if token.kind is QUARTER:
             month = (QUARTER.value(token) - 1) * 3 + 1
             return Period(dt.date(year, month, 1), Quarter)
+        if token.kind is HALF:
+            month = (HALF.value(token) - 1) * 6 + 1
+            return Period(dt.date(year, month, 1), HalfYear)
         if token.kind is WEEK:
             begin = dt.date.fromisocalendar(year, WEEK.value(token), 1)
             return Period(begin, Week)
@@ -172,6 +178,9 @@ def _period_for_variable(  # noqa: PLR0911
         return Period(begin, fiscal_quarter)
     if name == "year":
         return YearPeriod(today.year + offset)
+    if name == "half_year":
+        begin = month_offset(HalfYear.get_prev(today), offset * 6)
+        return Period(begin, HalfYear)
     if name == "quarter":
         begin = month_offset(Quarter.get_prev(today), offset * 3)
         return Period(begin, Quarter)
@@ -194,7 +203,7 @@ class _DateExpressionParser(ParserBase):
         period     := atom {'-' refinement}
         atom       := YEAR | FY | variable | '(' variable ')'
         variable   := VARIABLE [('+' | '-') NUMBER]
-        refinement := NUMBER | QUARTER | WEEK
+        refinement := NUMBER | QUARTER | HALF | WEEK
     """
 
     def __init__(self, string: str, fye: FiscalYearEnd) -> None:
@@ -277,13 +286,14 @@ def parse_date(string: str, fye: FiscalYearEnd = END_OF_YEAR) -> DateRange:
     Example of supported formats:
 
     - 2010-03-15, 2010-03, 2010
-    - 2010-W01, 2010-Q3
+    - 2010-W01, 2010-Q3, 2010-H2
     - FY2012, FY2012-Q2
 
-    Instead of a year, month, etc., one of the variables 'year', 'quarter',
-    'month', 'week', 'day', 'fiscal_year' and 'fiscal_quarter' can be used to
-    refer to the period around the current day. They support addition and
-    subtraction of an offset of up to three digits, e.g. 'month-2' - four
+    Instead of a year, month, etc., one of the variables 'year', 'half_year',
+    'quarter', 'month', 'week', 'day', 'fiscal_year' and 'fiscal_quarter' can
+    be used to refer to the period around the current day. They support
+    addition and subtraction of an offset of up to three digits, e.g.
+    'month-2' - four
     digits are a year and hence start a range. To subtract from the *date*
     instead of shifting the period, put the variable in parentheses -
     'month-10' is ten months ago whereas '(month)-10' is the tenth of the

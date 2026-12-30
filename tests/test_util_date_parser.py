@@ -31,6 +31,11 @@ MOCKED_TODAY = date.fromisoformat("2016-06-24")
         ("(YEAR+3)", "2019-01-01", "2020-01-01"),
         # 999 is the largest offset
         ("(year-999)", "1017-01-01", "1018-01-01"),
+        ("half_year", "2016-01-01", "2016-07-01"),
+        ("half_year+1", "2016-07-01", "2017-01-01"),
+        ("half_year-1", "2015-07-01", "2016-01-01"),
+        ("(year)-H2", "2016-07-01", "2017-01-01"),
+        ("half_year-1 - half_year", "2015-07-01", "2016-07-01"),
         ("quarter", "2016-04-01", "2016-07-01"),
         ("quarter+2", "2016-10-01", "2017-01-01"),
         ("quarter+20", "2021-04-01", "2021-07-01"),
@@ -188,6 +193,10 @@ def test_parse_date_fiscal_quarter_without_quarters(string: str) -> None:
         ("2014-12-29", "2015-01-05", "2015-W01"),
         ("2024-12-30", "2025-01-06", "2025-W01"),
         ("2015-04-01", "2015-07-01", "2015-Q2"),
+        ("2024-01-01", "2024-07-01", "2024-H1"),
+        ("2024-07-01", "2025-01-01", "2024-h2"),
+        ("2024-07-01", "2025-07-01", "2024-H2 - 2025-H1"),
+        ("9999-07-01", "9999-12-31", "9999-H2"),
         ("2014-10-01", "2015-01-01", "FY2015-Q2"),
         ("2014-01-01", "2016-01-01", "2014-2015"),
         ("2011-10-01", "2016-01-01", "2011-10 - 2015"),
@@ -202,6 +211,14 @@ def test_parse_date(expect_start: str, expect_end: str, text: str) -> None:
     assert parse_date(text, FiscalYearEnds.AU_NZ) == expected
     if "FY" not in text:
         assert parse_date(text) == expected
+
+
+@pytest.mark.parametrize("text", ["2024-H3", "FY2024-H1", "2024-H1-01"])
+def test_parse_date_invalid_half_year(text: str) -> None:
+    with pytest.raises(
+        ValueError, match=r"Unexpected .* in parsed expression"
+    ):
+        parse_date(text)
 
 
 @pytest.mark.parametrize(
@@ -232,6 +249,8 @@ def test_parse_date_relative(
     [
         ("2023", "2022", "2024"),
         ("2023-Q4", "2023-Q3", "2024-Q1"),
+        ("2024-H1", "2023-H2", "2024-H2"),
+        ("2024-h2", "2024-H1", "2025-H1"),
         ("2024-01", "2023-12", "2024-02"),
         ("2020-W53", "2020-W52", "2021-W01"),
         ("2024-02-29", "2024-02-28", "2024-03-01"),
@@ -240,14 +259,19 @@ def test_parse_date_relative(
         ("FY2024-Q1", "FY2023-Q4", "FY2024-Q2"),
         # variables are resolved
         ("month", "2016-05", "2016-07"),
+        ("half_year", "2015-H2", "2016-H2"),
+        ("half_year-1", "2015-H1", "2016-H1"),
         ("year-1", "2014", "2016"),
         ("(month)-10", "2016-06-09", "2016-06-11"),
         ("fiscal_year", "FY2015", "FY2017"),
         # none for ranges
         ("2023 - 2024", None, None),
+        ("2023-H2 - 2024-H1", None, None),
         # limits of the supported dates
         ("0001", None, "0002"),
         ("9999", "9998", None),
+        ("0001-H1", None, "0001-H2"),
+        ("9999-H2", "9999-H1", None),
     ],
 )
 def test_adjacent_periods(
@@ -265,6 +289,8 @@ def test_adjacent_periods(
 @pytest.mark.parametrize(
     ("string", "fye"),
     [
+        ("2024-H1", FiscalYearEnds.UK),
+        ("2024-H2", FiscalYearEnds.JP),
         ("FY2018", FiscalYearEnds.UK),
         ("FY2018", FiscalYearEnds.JP),
         ("FY2018-Q4", FiscalYearEnds.JP),

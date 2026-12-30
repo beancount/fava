@@ -79,6 +79,8 @@ export const day = utcFormat("%Y-%m-%d");
 
 export const week = utcFormat("%G-W%V");
 export const month = utcFormat("%Y-%m");
+export const half_year = (d: Date): string =>
+  `${year(d)}-H${(Math.floor(d.getUTCMonth() / 6) + 1).toString()}`;
 export const quarter = (d: Date): string =>
   `${d.getUTCFullYear().toString()}-Q${(Math.floor(d.getUTCMonth() / 3) + 1).toString()}`;
 export const year = utcFormat("%Y");
@@ -91,6 +93,7 @@ export function get_date_format(
   return {
     year,
     fiscal_year: fye.format_year.bind(fye),
+    half_year,
     quarter,
     fiscal_quarter: fye.format_quarter.bind(fye),
     month,

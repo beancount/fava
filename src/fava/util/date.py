@@ -124,7 +124,14 @@ class FiscalYearEnds:
 
 
 IntervalKey = Literal[
-    "year", "fiscal_year", "quarter", "fiscal_quarter", "month", "week", "day"
+    "year",
+    "fiscal_year",
+    "half_year",
+    "quarter",
+    "fiscal_quarter",
+    "month",
+    "week",
+    "day",
 ]
 """The names of the intervals - these need to match the frontend."""
 
@@ -170,6 +177,24 @@ class _IntervalYear(Interval):
 
     def format(self, date: dt.date) -> str:
         return f"{date.year:04}"
+
+
+class _IntervalHalfYear(Interval):
+    """A calendar half-year interval."""
+
+    key = "half_year"
+
+    def get_prev(self, date: dt.date) -> dt.date:
+        return dt.date(date.year, (date.month - 1) // 6 * 6 + 1, 1)
+
+    def get_next(self, date: dt.date) -> dt.date:
+        try:
+            return month_offset(self.get_prev(date), 6)
+        except ValueError:
+            return dt.date.max
+
+    def format(self, date: dt.date) -> str:
+        return f"{date.year:04}-H{(date.month - 1) // 6 + 1}"
 
 
 class _IntervalQuarter(Interval):
@@ -317,6 +342,7 @@ class FiscalQuarter(Interval):
 
 
 Year = _IntervalYear()
+HalfYear = _IntervalHalfYear()
 Quarter = _IntervalQuarter()
 Month = _IntervalMonth()
 Week = _IntervalWeek()
@@ -326,6 +352,8 @@ Day = _IntervalDay()
 _INTERVALS = {
     "year": Year,
     "yearly": Year,
+    "half_year": HalfYear,
+    "half-yearly": HalfYear,
     "quarter": Quarter,
     "quarterly": Quarter,
     "month": Month,

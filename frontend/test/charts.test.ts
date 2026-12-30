@@ -379,6 +379,39 @@ test("handle data for bar chart without stacked data", () => {
   ]);
 });
 
+test("half-year bar chart labels and budgets", () => {
+  const chart = ParsedBarChart.validator({
+    label: "Expenses",
+    interval: "half_year",
+    data: [
+      {
+        date: "2024-06-30",
+        balance: { EUR: "10" },
+        budgets: { EUR: "20" },
+        account_balances: {},
+      },
+      {
+        date: "2024-12-31",
+        balance: { EUR: "15" },
+        budgets: { EUR: "30" },
+        account_balances: {},
+      },
+    ],
+  })
+    .unwrap()
+    .with_context({ currencies: ["EUR"], fiscal_year_end });
+  equal(chart.label, "Expenses (Half-yearly)");
+  deepEqual(
+    chart
+      .filter(new Set(), new Set())
+      .bar_groups.map(({ label, values }) => [label, values[0]]),
+    [
+      ["2024-H1", { currency: "EUR", value: 10, budget: 20 }],
+      ["2024-H2", { currency: "EUR", value: 15, budget: 30 }],
+    ],
+  );
+});
+
 test("only use currencies in records for bar chart", () => {
   const data: unknown = [
     {
@@ -482,6 +515,18 @@ test("query charts", () => {
       ["2020-10-01", 2],
     ],
   );
+
+  deepEqual(
+    get_points("str", [
+      ["2024-H2", b],
+      ["2024-H1", a],
+    ]),
+    [
+      ["2024-01-01", 1],
+      ["2024-07-01", 2],
+    ],
+  );
+  ok(get_chart("str", [["2024-H3", a]]) instanceof HierarchyChart);
 
   deepEqual(
     get_points("date", [

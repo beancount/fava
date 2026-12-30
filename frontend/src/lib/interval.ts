@@ -5,6 +5,7 @@ import { constants, number, object } from "./validation.ts";
 export const INTERVALS = [
   "year",
   "fiscal_year",
+  "half_year",
   "quarter",
   "fiscal_quarter",
   "month",
@@ -30,6 +31,7 @@ export function interval_label(s: Interval): string {
   return {
     year: _("Yearly"),
     fiscal_year: _("Per Fiscal Year"),
+    half_year: _("Half-yearly"),
     quarter: _("Quarterly"),
     fiscal_quarter: _("Per Fiscal Quarter"),
     month: _("Monthly"),

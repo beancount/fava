@@ -348,6 +348,26 @@ test("journal: group rows by interval", () => {
   deepEqual(group_journal([], "day", fye, "asc"), []);
 });
 
+test("journal: group rows by calendar half-year", () => {
+  const rows = ["2024-06-30", "2024-07-01", "2024-12-31", "2025-01-01"].map(
+    (date) => ({ entry: note(date, "Assets:Cash", date) }),
+  );
+  const groups = group_journal(
+    rows,
+    "half_year",
+    new FiscalYearEnd(4, 5),
+    "asc",
+  );
+  deepEqual(
+    groups.map(({ heading, rows }) => [heading.entry.label, rows.length]),
+    [
+      ["2024-H1", 1],
+      ["2024-H2", 2],
+      ["2025-H1", 1],
+    ],
+  );
+});
+
 test("journal: sum changes and take latest balance per group", () => {
   const row = (date: string, change: Inventory, balance: Inventory) => ({
     entry: note(date, "Assets:Cash", date),
