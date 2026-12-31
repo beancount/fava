@@ -133,7 +133,8 @@ line before this column in the editor.
 Default: `5`
 
 The maximum number of queries to link to in the sidebar. Set this value to `0`
-to hide the links altogether.
+to hide the links altogether. All stored queries can be selected on the Query
+report.
 
 ## upcoming-events
 

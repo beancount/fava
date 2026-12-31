@@ -50,6 +50,10 @@ export const show_metadata_indicators = derived(
   fava_options,
   ($fava_options) => $fava_options.show_metadata_indicators,
 );
+export const sidebar_show_queries = derived(
+  fava_options,
+  ($fava_options) => $fava_options.sidebar_show_queries,
+);
 export const uptodate_indicator_grey_lookback_days = derived(
   fava_options,
   ($fava_options) => $fava_options.uptodate_indicator_grey_lookback_days,

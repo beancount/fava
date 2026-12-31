@@ -99,7 +99,6 @@ def _get_options() -> dict[str, str | Sequence[str]]:
 def get_ledger_data() -> LedgerData:
     """Get the report-independent ledger data."""
     ledger = g.ledger
-    all_queries = ledger.all_entries_by_type.Query
 
     return LedgerData(
         ledger.attributes.accounts,
@@ -117,12 +116,7 @@ def get_ledger_data() -> LedgerData:
         ledger.format_decimal.precisions,
         ledger.attributes.tags,
         ledger.attributes.years,
-        [
-            serialise(query)
-            for query in all_queries[
-                : ledger.fava_options.sidebar_show_queries
-            ]
-        ],
+        [serialise(query) for query in ledger.all_entries_by_type.Query],
         len(ledger.misc.upcoming_events),
         ledger.extensions.extension_details,
         ledger.misc.sidebar_links,

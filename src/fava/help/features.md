@@ -18,6 +18,10 @@ On the [Query](../query/) report you can execute queries like with the
 `bean-query` command-line tool. For an explanation of how these queries work see
 the [Beancount Query Language Reference](http://furius.ca/beancount/doc/query).
 
+Queries that are stored in the Beancount file with the `query` directive can be
+selected by name above the query editor. The first few of them are also linked
+in the sidebar, see the `sidebar-show-queries` option.
+
 Fava displays charts for BQL queries - if they have exactly two columns like the
 following example with the first being a date or string and the second an
 inventory, then a line chart or treemap chart is shown on the query page. Years

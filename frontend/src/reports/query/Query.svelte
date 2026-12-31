@@ -12,6 +12,7 @@
   import QueryBox from "./QueryBox.svelte";
   import QueryEditor from "./QueryEditor.svelte";
   import type { QueryResult } from "./query_table.ts";
+  import StoredQueries from "./StoredQueries.svelte";
 
   let { codemirror_bql }: QueryReportProps = $props();
 
@@ -108,6 +109,12 @@
   }
 </script>
 
+<StoredQueries
+  onselect={(query: string) => {
+    query_string = query;
+    submit();
+  }}
+/>
 <QueryEditor bind:value={query_string} {submit} {codemirror_bql} />
 {#each $query_shell_history as query (query)}
   <QueryBox

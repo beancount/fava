@@ -10,6 +10,9 @@ Metadata values keep their type (string, number, amount, date, boolean) when
 edited in the entry form - the type is auto-detected from the entered value and
 can be changed with a dropdown (e.g. to store "10.00" as a string).
 
+All queries stored in the Beancount file can now be selected on the query page,
+not just the ones linked in the sidebar.
+
 The journal is now rendered in the frontend. The `_journal_table.html` template
 and the `basename`, `flag_to_type`, `hash_entry` and `meta_items` template
 filters were removed. Journal entries can now be grouped by interval.
