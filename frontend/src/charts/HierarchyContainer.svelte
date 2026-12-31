@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { _ } from "../i18n.ts";
+  import { _, format } from "../i18n.ts";
   import { toggled_accounts } from "../stores/accounts.ts";
   import { hierarchy_chart_mode } from "../stores/chart.ts";
   import type { HierarchyChart } from "./hierarchy.ts";
@@ -23,10 +23,35 @@
     mode === "treemap" ? data.get($treemap_currency ?? "") : undefined,
   );
 
+  let omitted_currencies = $derived(
+    [...data]
+      .filter(
+        ([currency, root]) =>
+          (mode !== "treemap" || currency === $treemap_currency) &&
+          root
+            .leaves()
+            .some(
+              (d) => d.value === 0 && (d.data.balance[currency] ?? 0) !== 0,
+            ),
+      )
+      .map(([currency]) => currency),
+  );
+
   let treemap_height = $derived(Math.min(width / 2.5, 400));
   let sunburst_height = 500;
   let icicle_height = $derived(Math.min(width / 2.5, 400));
 </script>
+
+{#if omitted_currencies.length}
+  <p class="omitted-balances" role="status">
+    {format(
+      _(
+        "Chart totals exclude balances with the opposite sign (%(currencies)s).",
+      ),
+      { currencies: omitted_currencies.join(", ") },
+    )}
+  </p>
+{/if}
 
 {#if currencies.length === 0}
   <svg viewBox={`0 0 ${width.toString()} 160`}>
@@ -70,3 +95,11 @@
     {/each}
   </svg>
 {/if}
+
+<style>
+  .omitted-balances {
+    padding-inline-start: 0.5em;
+    margin: 0 0 0.5em;
+    border-inline-start: 3px solid var(--warning);
+  }
+</style>

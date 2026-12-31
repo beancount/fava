@@ -1,7 +1,12 @@
 import { deepEqual, equal, ok } from "node:assert/strict";
 import { test } from "node:test";
 
+import { flushSync, getAllContexts, mount, unmount } from "svelte";
+import { get } from "svelte/store";
+
 import { ParsedBarChart } from "../src/charts/bar.ts";
+import { set_chart_tooltip } from "../src/charts/context.ts";
+import HierarchyContainer from "../src/charts/HierarchyContainer.svelte";
 import {
   colors10,
   colors15,
@@ -22,8 +27,10 @@ import { Tooltip } from "../src/charts/tooltip.ts";
 import { day } from "../src/format.ts";
 import { FiscalYearEnd } from "../src/lib/interval.ts";
 import { query_table_validator } from "../src/reports/query/query_table.ts";
+import { toggle_account, toggled_accounts } from "../src/stores/accounts.ts";
+import { hierarchy_chart_mode } from "../src/stores/chart.ts";
 import { user_events } from "./dom.ts";
-import { load_json_snapshot } from "./helpers.ts";
+import { initialise_ledger_data, load_json_snapshot } from "./helpers.ts";
 
 test("chart helpers (filter ticks)", () => {
   deepEqual(filter_ticks(["1", "2", "3"], 2), ["1", "3"]);
@@ -119,6 +126,114 @@ test("hierarchical chart collapses toggled accounts", () => {
   deepEqual(cancelling.currencies, ["USD"]);
   equal(cancelling.hierarchies(new Set()).get("USD")?.value, 5);
   equal(cancelling.hierarchies(new Set(["Assets:Cash"])).get("USD")?.value, 0);
+});
+
+test("hierarchical charts warn when opposite-sign balances are omitted", async (t) => {
+  await initialise_ledger_data();
+  const target = document.createElement("div");
+  document.body.append(target);
+  const context_provider = mount(
+    () => {
+      set_chart_tooltip(new Tooltip());
+      return { context: getAllContexts() };
+    },
+    { target },
+  );
+  const mode = get(hierarchy_chart_mode);
+  const svg_proto = window.SVGElement.prototype;
+  Object.defineProperty(svg_proto, "getComputedTextLength", {
+    configurable: true,
+    value: () => 20,
+  });
+  const account = "Equity:SignTest";
+  const chart = new HierarchyChart(
+    null,
+    {
+      account: "Equity",
+      balance: {},
+      children: [
+        {
+          account,
+          balance: {},
+          children: [
+            {
+              account: `${account}:Previous`,
+              balance: { USD: -100, EUR: -30, CAD: 10, GBP: 100 },
+              children: [],
+            },
+            {
+              account: `${account}:Current`,
+              balance: { USD: 20, EUR: -10, CAD: -10, GBP: -20 },
+              children: [],
+            },
+            {
+              account: `${account}:Zero`,
+              balance: { USD: 0, EUR: 0 },
+              children: [],
+            },
+          ],
+        },
+      ],
+    },
+    ["USD", "EUR", "CAD", "GBP"],
+  );
+  const toggled = get(toggled_accounts).has(account);
+  const toggle = () => {
+    toggle_account(account, new MouseEvent("click"));
+  };
+  if (toggled) {
+    toggle();
+  }
+  hierarchy_chart_mode.set("sunburst");
+  const component = mount(HierarchyContainer, {
+    target,
+    context: context_provider.context,
+    props: { chart, width: 600 },
+  });
+  t.after(async () => {
+    await unmount(component);
+    await unmount(context_provider);
+    if (toggled !== get(toggled_accounts).has(account)) {
+      toggle();
+    }
+    hierarchy_chart_mode.set(mode);
+    Reflect.deleteProperty(svg_proto, "getComputedTextLength");
+    target.remove();
+  });
+  flushSync();
+  const warning = () =>
+    target.querySelector('[role="status"]')?.textContent.trim() ?? "";
+  ok(target.querySelector("svg"));
+  ok(
+    warning().includes("USD, CAD, GBP"),
+    `Expected USD, CAD and GBP warning, got ${warning()}`,
+  );
+  ok(!warning().includes("EUR"));
+  const data = chart.hierarchies(new Set());
+  equal(data.get("USD")?.value, -100);
+  equal(data.get("EUR")?.value, -40);
+  equal(data.get("CAD")?.value, 10);
+  equal(data.get("GBP")?.value, 100);
+  hierarchy_chart_mode.set("icicle");
+  flushSync();
+  ok(warning().includes("USD, CAD, GBP"));
+  hierarchy_chart_mode.set("treemap");
+  flushSync();
+  ok(warning().includes("(USD)"));
+  chart.treemap_currency?.set("EUR");
+  flushSync();
+  equal(warning(), "");
+  chart.treemap_currency?.set("CAD");
+  flushSync();
+  ok(warning().includes("(CAD)"));
+  hierarchy_chart_mode.set("icicle");
+  flushSync();
+  toggle();
+  flushSync();
+  equal(warning(), "");
+  toggle();
+  flushSync();
+  ok(warning().includes("USD, CAD, GBP"));
 });
 
 test("handle data for balances chart", () => {
