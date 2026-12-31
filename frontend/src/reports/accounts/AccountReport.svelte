@@ -8,6 +8,7 @@
   import { interval_label } from "../../lib/interval.ts";
   import { fiscal_year_end } from "../../stores/fava_options.ts";
   import IntervalTreeTable from "../../tree-table/IntervalTreeTable.svelte";
+  import ZeroBalanceToggle from "../../tree-table/ZeroBalanceToggle.svelte";
   import JournalTable from "../journal/JournalTable.svelte";
   import { get_report_url } from "../report-url.ts";
   import type { AccountReportProps } from "./index.ts";
@@ -40,7 +41,11 @@
   });
 </script>
 
-<ChartSwitcher charts={all_charts} />
+<ChartSwitcher charts={all_charts}>
+  {#if report}
+    <ZeroBalanceToggle />
+  {/if}
+</ChartSwitcher>
 
 <div class="droptarget" data-account-name={account}>
   <div class="headerline">

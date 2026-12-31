@@ -156,7 +156,8 @@ Default: `true`
 
 These three options specify which accounts (not) to show in the account trees,
 like on the income statement. Accounts with a non-zero balance will always be
-shown.
+shown. Accounts with zero balance can also be shown or hidden with the button
+above the account trees, which overrides the option in the current browser.
 
 ## show-metadata-indicators
 

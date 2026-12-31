@@ -7,9 +7,12 @@ import {
   is_descendant_or_equal,
   parent,
 } from "../lib/account.ts";
+import { local_storage_synced_store } from "../lib/store.ts";
+import { boolean, optional } from "../lib/validation.ts";
 import {
   collapse_pattern,
   invert_income_liabilities_equity,
+  show_accounts_with_zero_balance,
 } from "./fava_options.ts";
 import { account_details, accounts_internal } from "./index.ts";
 import { name_equity, name_income, name_liabilities } from "./options.ts";
@@ -89,6 +92,29 @@ export function expand_all(account: string): void {
       });
     return new_explicitly_toggled;
   });
+}
+
+/** Overrides the show-accounts-with-zero-balance option (if not null). */
+const zero_balance_override = local_storage_synced_store<boolean | null>(
+  "show-zero-balance-accounts",
+  optional(boolean),
+  () => null,
+);
+
+/** Whether to show accounts with zero balance in trees. */
+export const show_zero_balance_accounts: Readable<boolean> = derived(
+  [zero_balance_override, show_accounts_with_zero_balance],
+  ([$zero_balance_override, $show_accounts_with_zero_balance]) =>
+    $zero_balance_override ?? $show_accounts_with_zero_balance,
+);
+
+/** Toggle whether accounts with zero balance are shown. */
+export function toggle_zero_balance_accounts(): void {
+  const show = !store_get(show_zero_balance_accounts);
+  // Follow the option again if toggling back to its value.
+  zero_balance_override.set(
+    show === store_get(show_accounts_with_zero_balance) ? null : show,
+  );
 }
 
 /** Whether the balances for an account should be inverted. */

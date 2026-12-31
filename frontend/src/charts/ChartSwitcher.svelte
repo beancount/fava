@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
+
   import { _ } from "../i18n.ts";
   import type { KeySpec } from "../keyboard-shortcuts.ts";
   import { keyboard_shortcut } from "../keyboard-shortcuts.ts";
@@ -11,9 +13,11 @@
 
   interface Props {
     charts: readonly ParsedFavaChart[];
+    /** Additional elements to render next to the conversion and interval. */
+    children?: Snippet;
   }
 
-  let { charts }: Props = $props();
+  let { charts, children }: Props = $props();
 
   const { url, chart, show_charts, conversion } = get_report_url();
   const context = chart_context(conversion);
@@ -53,6 +57,7 @@
 
 {#if active_chart}
   <Chart chart={active_chart.with_context($context)}>
+    {@render children?.()}
     <ConversionAndInterval />
   </Chart>
   <div hidden={!$show_charts}>
