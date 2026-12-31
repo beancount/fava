@@ -42,7 +42,12 @@ msgstr ""
 msgid "Conversion"
 msgstr ""
 
-#: frontend/src/charts/HierarchyContainer.svelte:34
+#: frontend/src/charts/HierarchyContainer.svelte:48
+#, python-format
+msgid "Chart totals exclude balances with the opposite sign (%(currencies)s)."
+msgstr ""
+
+#: frontend/src/charts/HierarchyContainer.svelte:59
 msgid "Chart is empty."
 msgstr ""
 
