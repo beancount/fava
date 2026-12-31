@@ -27,16 +27,14 @@
 {#if status}
   {#if status === "green"}
     <span
-      class="status-indicator status-green"
-      class:small
+      class={["status-indicator status-green", small && "small"]}
       role="img"
       title="The last entry is a passing balance check."
     ></span>
   {:else}
     <button
       type="button"
-      class="status-indicator status-{status}"
-      class:small
+      class={[`status-indicator status-${status}`, small && "small"]}
       title={`${
         status === "yellow"
           ? "The last entry is not a balance check."
@@ -53,8 +51,7 @@ ${balance}`}
   {/if}
   {#if last_account_activity > $uptodate_indicator_grey_lookback_days}
     <span
-      class="status-indicator status-gray"
-      class:small
+      class={["status-indicator status-gray", small && "small"]}
       role="img"
       title="This account has not been updated in a while. ({last_account_activity} days ago)"
     ></span>

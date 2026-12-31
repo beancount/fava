@@ -7,12 +7,14 @@
 
   import { url_for_account } from "../helpers.ts";
   import { ctx } from "../stores/format.ts";
+  import { get_chart_tooltip } from "./context.ts";
   import { sunburst_scale } from "./helpers.ts";
   import {
     type AccountHierarchyDatum,
     type AccountHierarchyNode,
     balance_with_percentage,
   } from "./hierarchy.ts";
+  import { domHelpers } from "./tooltip.ts";
 
   interface Props {
     data: AccountHierarchyNode;
@@ -22,6 +24,8 @@
   }
 
   let { data, currency, width, height }: Props = $props();
+
+  const tooltip = get_chart_tooltip();
 
   let radius = $derived(Math.min(width, height) / 2);
 
@@ -69,15 +73,24 @@
     {balance_with_percentage($ctx, current ?? root, currency)}
   </text>
   {#each nodes as d (d.data.account)}
-    <a href={$url_for_account(d.data.account)} aria-label={d.data.account}>
+    <a
+      href={$url_for_account(d.data.account)}
+      aria-label={d.data.account}
+      onmouseover={() => {
+        current = d;
+      }}
+      onfocus={() => {
+        current = d;
+      }}
+    >
       <path
-        onmouseover={() => {
-          current = d;
+        {@attach tooltip.on_tap(() => [
+          balance_with_percentage($ctx, d, currency),
+          domHelpers.em(d.data.account),
+        ])}
+        class={{
+          half: current && !current.data.account.startsWith(d.data.account),
         }}
-        onfocus={() => {
-          current = d;
-        }}
-        class:half={current && !current.data.account.startsWith(d.data.account)}
         fill-rule="evenodd"
         fill={$sunburst_scale(d.data.account)}
         d={arcShape(d)}

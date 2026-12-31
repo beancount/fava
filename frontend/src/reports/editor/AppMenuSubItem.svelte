@@ -20,7 +20,7 @@
 </script>
 
 <li
-  class:selected
+  class={{ selected }}
   {title}
   role="menuitem"
   onclick={action}

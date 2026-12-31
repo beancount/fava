@@ -71,6 +71,7 @@
   <input
     type="text"
     name="flag"
+    pattern="[*!&#?%A-Z]"
     bind:value={
       () => entry.flag,
       (flag: string) => {

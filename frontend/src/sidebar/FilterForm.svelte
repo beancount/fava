@@ -3,12 +3,9 @@
   import { _ } from "../i18n.ts";
   import { escape_for_regex } from "../lib/regex.ts";
   import { router } from "../router.ts";
-  import {
-    account_filter,
-    fql_filter,
-    time_filter,
-  } from "../stores/filters.ts";
-  import { accounts, links, payees, tags, years } from "../stores/index.ts";
+  import { account_filter, fql_filter } from "../stores/filters.ts";
+  import { accounts, links, payees, tags } from "../stores/index.ts";
+  import TimeFilterInput from "./TimeFilterInput.svelte";
 
   let fql_filter_suggestions = $derived([
     ...$tags.map((tag) => `#${tag}`),
@@ -36,17 +33,7 @@
 </script>
 
 <div class="flex-row">
-  <AutocompleteInput
-    value={$time_filter}
-    placeholder={_("Time")}
-    suggestions={$years}
-    key="f t"
-    clear_button={true}
-    set_size={true}
-    onchange={(v: string) => {
-      router.set_search_param("time", v);
-    }}
-  />
+  <TimeFilterInput />
   <AutocompleteInput
     value={$account_filter}
     placeholder={_("Account")}
@@ -81,18 +68,24 @@
 
     color: var(--text-color);
 
-    & > :global(span) {
-      max-width: 18rem;
-    }
+    :global {
+      & > span {
+        max-width: 18rem;
+      }
 
-    & :global(input) {
-      outline: none;
-      background-color: var(--background);
-      border: 0;
-    }
+      & input {
+        outline: none;
+        background-color: var(--background);
+        border: 0;
+      }
 
-    & :global([type="text"]:focus) {
-      background-color: var(--background);
+      & input:invalid {
+        outline: 2px solid var(--error);
+      }
+
+      & [type="text"]:focus {
+        background-color: var(--background);
+      }
     }
   }
 
@@ -100,8 +93,10 @@
     div {
       --input-padding: 8px 10px;
 
-      & :global(input):placeholder-shown {
-        display: none;
+      :global {
+        & input:placeholder-shown {
+          display: none;
+        }
       }
     }
   }

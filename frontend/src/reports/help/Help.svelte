@@ -14,7 +14,7 @@
         <li>
           <a
             href={$url_for(slug === "_index" ? "help/" : `help/${slug}`)}
-            class:selected={slug === page_slug}
+            class={{ selected: slug === page_slug }}
           >
             {title}
           </a>

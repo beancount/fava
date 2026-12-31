@@ -36,7 +36,7 @@
 </script>
 
 <g
-  class:y
+  class={{ y }}
   {transform}
   {@attach (node: SVGGElement) => {
     const selection = select(node);

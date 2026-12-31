@@ -107,8 +107,7 @@ function keydown(event: KeyboardEvent): void {
 
 /** A type to specify a platform-dependent keyboard shortcut. */
 export type KeySpec =
-  | KeyCombo
-  | { key: KeyCombo; mac?: KeyCombo; note?: string };
+  KeyCombo | { key: KeyCombo; mac?: KeyCombo; note?: string };
 
 // This still seems to be the least bad way to check whether we are running on macOS or iOS
 const is_mac =

@@ -162,7 +162,7 @@
             <a href={$url_for_account(account)}>
               {#each stack as bar (bar.data.date)}
                 <rect
-                  class={[bar.data.date > today && "desaturate"]}
+                  class={{ desaturate: bar.data.date > today }}
                   width={x1.bandwidth()}
                   x={(x0(bar.data.label) ?? 0) + (x1(currency) ?? 0)}
                   y={y(Math.max(bar[0], bar[1]))}

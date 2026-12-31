@@ -24,18 +24,16 @@
 
   let { table, filter_empty }: Props = $props();
 
-  let filter_empty_column_index = $derived(
-    table.columns.findIndex((column) => column.name === filter_empty),
+  let filter_empty_column = $derived(
+    table.columns.find((column) => column.name === filter_empty),
   );
 
-  let filtered_rows = $derived(
-    filter_empty_column_index > -1
-      ? table.rows.filter((row) => {
-          const cell = row[filter_empty_column_index];
-          return !(cell instanceof Inventory && is_empty(cell.value));
-        })
-      : table.rows,
-  );
+  let filtered_rows = $derived.by(() => {
+    const column = filter_empty_column;
+    return column?.dtype === "Inventory"
+      ? table.rows.filter((row) => !is_empty(column.get(row).value))
+      : table.rows;
+  });
 
   let sorter = $state.raw(
     new Sorter<QueryCell[]>(new UnsortedColumn("<Dummy>"), "asc"),

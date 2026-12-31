@@ -89,7 +89,9 @@ class FavaPriceMap:
         self._forward_pairs = [
             (base, quote)
             for (base, quote), count in counts.items()
-            if counts.get((quote, base), 0) < count
+            # Break ties by currency name so exactly one direction survives.
+            if count > counts[quote, base]
+            or (count == counts[quote, base] and base < quote)
         ]
         self._map = {
             k: list(_keep_last_per_day(rates)) for k, rates in raw_map.items()

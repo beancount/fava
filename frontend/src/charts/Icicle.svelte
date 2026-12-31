@@ -45,7 +45,7 @@
         balance_with_percentage($ctx, d, currency),
         domHelpers.em(account),
       ])}
-      class:current={current != null ? current.startsWith(account) : false}
+      class={{ current: current != null ? current.startsWith(account) : false }}
     >
       <a
         href={$url_for_account(account)}
@@ -67,11 +67,11 @@
           y={height * d.x0}
         />
         <text
-          dy=".5em"
+          dy=".33em"
           text-anchor="middle"
           x={(width * (d.y1 + d.y0)) / 2}
           y={(height * (d.x1 + d.x0)) / 2}
-          visibility={height * (d.x1 - d.x0) > 14 ? "visible" : "hidden"}
+          display={height * (d.x1 - d.x0) > 17 ? undefined : "none"}
         >
           {leaf(account)}
         </text>

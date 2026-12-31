@@ -20,7 +20,9 @@ the [Beancount Query Language Reference](http://furius.ca/beancount/doc/query).
 
 Fava displays charts for BQL queries - if they have exactly two columns like the
 following example with the first being a date or string and the second an
-inventory, then a line chart or treemap chart is shown on the query page.
+inventory, then a line chart or treemap chart is shown on the query page. Years
+and quarters, like given by `year` or `quarter(date)`, are treated as dates. For
+monthly charts, use `yearmonth(date)`.
 
 ```
 SELECT

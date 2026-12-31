@@ -143,6 +143,10 @@ class Interval(ABC):
     def get_next(self, date: dt.date) -> dt.date:
         """Get the start date of the next interval following the date."""
 
+    @abstractmethod
+    def format(self, date: dt.date) -> str:
+        """Format the interval in which the date falls as a time filter."""
+
     def number_of_days(self, date: dt.date) -> int:
         """Get number of days in the surrounding interval."""
         start = self.get_prev(date)
@@ -164,6 +168,9 @@ class _IntervalYear(Interval):
         except ValueError:
             return dt.date.max
 
+    def format(self, date: dt.date) -> str:
+        return f"{date.year:04}"
+
 
 class _IntervalQuarter(Interval):
     """A quarter interval."""
@@ -180,6 +187,9 @@ class _IntervalQuarter(Interval):
         except ValueError:
             return dt.date.max
 
+    def format(self, date: dt.date) -> str:
+        return f"{date.year:04}-Q{(date.month - 1) // 3 + 1}"
+
 
 class _IntervalMonth(Interval):
     """A month interval."""
@@ -195,6 +205,9 @@ class _IntervalMonth(Interval):
             return dt.date(date.year + year_delta, month0 + 1, 1)
         except ValueError:
             return dt.date.max
+
+    def format(self, date: dt.date) -> str:
+        return f"{date.year:04}-{date.month:02}"
 
 
 class _IntervalWeek(Interval):
@@ -216,6 +229,10 @@ class _IntervalWeek(Interval):
         """Get number of days in the surrounding interval."""
         return 7
 
+    def format(self, date: dt.date) -> str:
+        year, week, _ = date.isocalendar()
+        return f"{year:04}-W{week:02}"
+
 
 class _IntervalDay(Interval):
     """A day interval."""
@@ -234,6 +251,9 @@ class _IntervalDay(Interval):
     @override
     def number_of_days(self, date: dt.date) -> int:
         return 1
+
+    def format(self, date: dt.date) -> str:
+        return date.isoformat()
 
 
 @dataclass(frozen=True, slots=True)
@@ -261,6 +281,10 @@ class FiscalYear(Interval):
         except ValueError:
             return dt.date.max
 
+    @override
+    def format(self, date: dt.date) -> str:
+        return f"FY{self.fye.fiscal_year(date):04}"
+
 
 @dataclass(frozen=True, slots=True)
 class FiscalQuarter(Interval):
@@ -285,6 +309,11 @@ class FiscalQuarter(Interval):
             return month_offset(self.get_prev(date), 3)
         except ValueError:
             return dt.date.max
+
+    @override
+    def format(self, date: dt.date) -> str:
+        months = (date.month - self.fye.start_month_of_year) % 12
+        return f"FY{self.fye.fiscal_year(date):04}-Q{months // 3 + 1}"
 
 
 Year = _IntervalYear()

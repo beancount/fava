@@ -11,6 +11,7 @@ import {
   optional_string,
   PrimitiveValidationError,
   record,
+  result_validator,
   string,
   tagged_union,
   tuple,
@@ -158,4 +159,14 @@ test("validate query result with null values", () => {
   deepEqual(table.rows, [
     [null, null, null, null, null, null, new Inventory({}), null],
   ]);
+});
+
+test("validate result", () => {
+  const validator = result_validator(number, string);
+  equal(validator({ value: 1 }).unwrap().unwrap(), 1);
+  equal(validator({ error: "msg" }).unwrap().unwrap_err(), "msg");
+  ok(validator({ value: "1" }).is_err);
+  ok(validator({ error: 1 }).is_err);
+  ok(validator({}).is_err);
+  ok(validator(null).is_err);
 });

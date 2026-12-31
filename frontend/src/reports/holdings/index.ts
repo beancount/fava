@@ -7,10 +7,7 @@ import { Route } from "../route.ts";
 import Holdings from "./Holdings.svelte";
 
 export type HoldingsReportType =
-  | "all"
-  | "by_account"
-  | "by_currency"
-  | "by_cost_currency";
+  "all" | "by_account" | "by_currency" | "by_cost_currency";
 
 const to_report_type = (s: string | null): HoldingsReportType =>
   s === "by_account" || s === "by_currency" || s === "by_cost_currency"
