@@ -123,6 +123,17 @@ You can change the language of the interface by specifying the `language`
 option. If no option is specified, Fava tries to guess the language from your
 browser settings.
 
+## Transaction amounts in the Journal
+
+The Journal shows the total of the positive postings in the **Price / Amount**
+column on transaction rows. For example, a payment of 30 USD split into expenses
+of 10 USD and 20 USD shows 30 USD. Expand the transaction to see the individual
+postings and their prices.
+
+The amount is shown only when the units balance exactly in a single currency and
+no posting has a cost or price. Account journals still show the change and
+balance for the selected account.
+
 ## Documents upload
 
 One or more documents can be uploaded by drag and drop on account names or

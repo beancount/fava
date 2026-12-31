@@ -620,7 +620,9 @@ def get_journal_page(page: int, order: Literal["asc", "desc"]) -> JournalPage:
     return JournalPage(
         page=page,
         total_pages=total_pages,
-        entries=[serialise_journal_entry(e) for e in entries],
+        entries=[
+            serialise_journal_entry(e, include_size=True) for e in entries
+        ],
     )
 
 

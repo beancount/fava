@@ -66,7 +66,7 @@
         <span class="num">{_("Price")} / {_("Balance")}</span>
       {:else}
         <span class="num">{_("Cost")}</span>
-        <span class="num">{_("Price")}</span>
+        <span class="num">{_("Price")} / {_("Amount")}</span>
       {/if}
     </p>
   </li>

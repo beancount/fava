@@ -957,6 +957,21 @@ def test_api_journal_page(test_client: FlaskClient) -> None:
     assert data["entries"]
 
 
+def test_api_journal_transaction_size(test_client: FlaskClient) -> None:
+    response = test_client.get("/off-by-one/api/journal_page?page=1&order=asc")
+    data = assert_api_success(response)
+    assert isinstance(data, dict)
+    amounts = {
+        entry["narration"]: entry.get("size")
+        for entry in data["entries"]
+        if entry["t"] == "Transaction"
+    }
+    assert amounts == {
+        "Transfer": {"number": "100", "currency": "USD"},
+        "Buy": None,
+    }
+
+
 def test_api_journal_page_not_found(
     test_client: FlaskClient,
 ) -> None:

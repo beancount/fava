@@ -552,6 +552,8 @@ export class Transaction extends EntryBase<"Transaction"> {
   readonly tags: string[];
   readonly links: string[];
   readonly postings: readonly Posting[];
+  /** Display amount for simple, balanced transactions in the general journal. */
+  readonly size: Amount | null;
 
   constructor(
     meta: EntryMetadata,
@@ -563,6 +565,7 @@ export class Transaction extends EntryBase<"Transaction"> {
     tags: string[],
     links: string[],
     postings: readonly Posting[],
+    size: Amount | null = null,
   ) {
     super("Transaction", meta, date, entry_hash);
     this.flag = flag;
@@ -571,6 +574,7 @@ export class Transaction extends EntryBase<"Transaction"> {
     this.tags = tags;
     this.links = links;
     this.postings = postings;
+    this.size = size;
   }
 
   /** Create a new empty Transaction entry on the date. */
@@ -642,7 +646,7 @@ export class Transaction extends EntryBase<"Transaction"> {
     return [title, posting_info].filter((s) => s).join(" - ");
   }
 
-  toJSON(): ValidationT<typeof Transaction.raw_validator> {
+  toJSON(): Omit<ValidationT<typeof Transaction.raw_validator>, "size"> {
     return {
       t: this.t,
       meta: this.meta,
@@ -668,6 +672,7 @@ export class Transaction extends EntryBase<"Transaction"> {
     tags: string_array_validator,
     links: string_array_validator,
     postings: array(Posting.validator),
+    size: optional(Amount.validator),
   });
 
   static validator: Validator<Transaction> = (json) =>
@@ -682,6 +687,7 @@ export class Transaction extends EntryBase<"Transaction"> {
         tags,
         links,
         postings,
+        size,
       }) =>
         new Transaction(
           meta,
@@ -693,6 +699,7 @@ export class Transaction extends EntryBase<"Transaction"> {
           tags,
           links,
           postings,
+          size,
         ),
     );
 }
