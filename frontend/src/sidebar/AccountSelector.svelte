@@ -24,6 +24,7 @@
     placeholder={_("Go to account")}
     suggestions={$accounts}
     key="g a"
+    fixed_list
     onselect={select}
     onenter={select}
   />
@@ -33,6 +34,5 @@
   li {
     --input-border: none;
     --input-padding: 0.25em 0.5em 0.25em 1em;
-    --autocomplete-list-position: fixed;
   }
 </style>

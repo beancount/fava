@@ -51,6 +51,8 @@
     required?: boolean | undefined;
     /** Whether to show a button to clear the input. */
     clear_button?: boolean;
+    /** Position the dropdown list fixed to the viewport, tracking the input on scroll. */
+    fixed_list?: boolean;
     /** An event handler to run on enter. */
     onenter?: () => void;
     /** An event handler to run on an element being selected. */
@@ -71,6 +73,7 @@
     pattern,
     check_validity,
     clear_button = false,
+    fixed_list = false,
     required,
     onenter,
     onselect,
@@ -112,6 +115,25 @@
 
   export function blur(): void {
     input?.blur();
+  }
+
+  function position_fixed_list(node: HTMLUListElement) {
+    const input_el = input;
+    if (!fixed_list || !input_el) {
+      return;
+    }
+    const update = () => {
+      const rect = input_el.getBoundingClientRect();
+      node.style.top = `${rect.bottom.toString()}px`;
+      node.style.left = `${rect.left.toString()}px`;
+    };
+    update();
+    window.addEventListener("scroll", update, { capture: true, passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", update, { capture: true });
+      window.removeEventListener("resize", update);
+    };
   }
 
   function select(suggestion: string) {
@@ -226,7 +248,12 @@
     </button>
   {/if}
   {#if expanded}
-    <ul role="listbox" id={autocomplete_id}>
+    <ul
+      role="listbox"
+      id={autocomplete_id}
+      class={{ fixed: fixed_list }}
+      {@attach position_fixed_list}
+    >
       {#each filtered_suggestions as suggestion, i (suggestion)}
         <li
           id={`${autocomplete_id}-${i.toString()}`}
@@ -268,12 +295,16 @@
   }
 
   ul {
-    position: var(--autocomplete-list-position, absolute);
+    position: absolute;
     z-index: var(--z-index-autocomplete);
     overflow: hidden auto;
     background-color: var(--background);
     border: 1px solid var(--border-darker);
     box-shadow: var(--box-shadow-dropdown);
+  }
+
+  ul.fixed {
+    position: fixed;
   }
 
   li {

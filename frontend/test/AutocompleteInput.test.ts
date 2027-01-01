@@ -470,3 +470,39 @@ test("AutocompleteInput: limits suggestions to 30 matches", (t) => {
   user_events.focus(input);
   deepEqual(suggestion_texts(), suggestions.slice(0, 30));
 });
+
+test("AutocompleteInput: fixed_list positions dropdown under input and tracks scroll/resize", (t) => {
+  let rect = { left: 12, bottom: 240 };
+  const input = mount_autocomplete(t, { fixed_list: true });
+  const rect_spy = t.mock.method(
+    input,
+    "getBoundingClientRect",
+    () => rect as DOMRect,
+  );
+
+  user_events.focus(input);
+  const ul = document.body.querySelector("ul");
+  ok(ul instanceof HTMLUListElement);
+  ok(ul.classList.contains("fixed"));
+  equal(ul.style.top, "240px");
+  equal(ul.style.left, "12px");
+
+  // Capture-phase scroll on a scrollable ancestor updates the fixed position.
+  rect = { left: 12, bottom: 96 };
+  document.body.dispatchEvent(new window.Event("scroll"));
+  equal(ul.style.top, "96px");
+  equal(ul.style.left, "12px");
+
+  // Window resize also updates the fixed position.
+  rect = { left: 4, bottom: 110 };
+  window.dispatchEvent(new window.Event("resize"));
+  equal(ul.style.top, "110px");
+  equal(ul.style.left, "4px");
+
+  // Closing the list detaches scroll/resize listeners.
+  const calls_before_blur = rect_spy.mock.callCount();
+  user_events.blur(input);
+  document.body.dispatchEvent(new window.Event("scroll"));
+  window.dispatchEvent(new window.Event("resize"));
+  equal(rect_spy.mock.callCount(), calls_before_blur);
+});
