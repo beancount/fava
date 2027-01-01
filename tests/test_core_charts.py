@@ -3,15 +3,17 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
 from markupsafe import Markup
 
+from fava.core import FavaLedger
 from fava.core.charts import dumps
 from fava.core.conversion import AT_COST
 from fava.util.date import Day
 from fava.util.date import Month
 
 if TYPE_CHECKING:  # pragma: no cover
-    from fava.core import FavaLedger
+    from pathlib import Path
 
     from .conftest import GetFavaLedger
     from .conftest import SnapshotFunc
@@ -46,6 +48,152 @@ def test_interval_totals_inverted(
             invert=True,
         )
         snapshot(data, json=True)
+
+
+@pytest.mark.parametrize("invert", [False, True])
+@pytest.mark.parametrize("conversion", ["units", "EUR"])
+@pytest.mark.parametrize(
+    ("directives", "expected"),
+    [
+        (
+            'Income:Salary "daily" -5000 USD\nExpenses:Food "daily" 3000 USD',
+            {"USD": Decimal(-2000)},
+        ),
+        ('Income:Salary "daily" -5000 USD', {"USD": Decimal(-5000)}),
+        ('Expenses:Food "daily" 3000 USD', {"USD": Decimal(3000)}),
+        (
+            'Income:Salary "daily" -2000 USD\nExpenses:Food "daily" 3000 USD',
+            {"USD": Decimal(1000)},
+        ),
+        (
+            'Income:Salary "daily" -3000 USD\nExpenses:Food "daily" 3000 USD',
+            {"USD": Decimal(0)},
+        ),
+        ('Expenses:Food "daily" 0 USD', {"USD": Decimal(0)}),
+        ("", {}),
+        (
+            'Income:Salary "daily" -5000 USD\nExpenses:Food "daily" 3000 EUR',
+            {"USD": Decimal(-5000), "EUR": Decimal(3000)},
+        ),
+    ],
+    ids=[
+        "profit",
+        "income-only",
+        "expenses-only",
+        "loss",
+        "balanced",
+        "zero",
+        "missing",
+        "currencies",
+    ],
+)
+def test_interval_totals_net_profit_budget(
+    tmp_path: Path,
+    directives: str,
+    expected: dict[str, Decimal],
+    conversion: str,
+    *,
+    invert: bool,
+) -> None:
+    path = tmp_path / "net-profit.beancount"
+    budgets = "\n".join(
+        f'2017-01-01 custom "budget" {line}'
+        for line in directives.splitlines()
+    )
+    path.write_text(
+        'plugin "beancount.plugins.auto_accounts"\n'
+        'option "operating_currency" "USD"\n'
+        "2017-01-01 price USD 2 EUR\n"
+        '2017-01-01 * "Income and spending"\n'
+        "  Income:Salary -100 USD\n"
+        "  Expenses:Food 30 USD\n"
+        "  Assets:Cash 70 USD\n" + budgets,
+        encoding="utf-8",
+    )
+    ledger = FavaLedger(str(path))
+    assert not ledger.errors
+    filtered = ledger.get_filtered(time="2017-01-01")
+    (profit,) = ledger.charts.interval_totals(
+        filtered, Day, ("Income", "Expenses"), conversion, invert=invert
+    )
+    sign = -1 if invert else 1
+    assert profit.budgets == {k: sign * v for k, v in expected.items()}
+    currency = "USD" if conversion == "units" else "EUR"
+    assert profit.balance == {
+        currency: sign * Decimal(-70 if currency == "USD" else -140)
+    }
+    assert profit.account_balances == {
+        "Income:Salary": {
+            currency: sign * Decimal(-100 if currency == "USD" else -200)
+        },
+        "Expenses:Food": {
+            currency: sign * Decimal(30 if currency == "USD" else 60)
+        },
+    }
+
+
+def test_interval_totals_net_profit_periods(
+    tmp_path: Path, snapshot: SnapshotFunc
+) -> None:
+    path = tmp_path / "net-profit-periods.beancount"
+    transactions = "\n".join(
+        f'2017-{month:02}-10 * "Income and spending"\n'
+        "  Income:Salary -100 USD\n"
+        "  Expenses:Food 30 USD\n"
+        "  Assets:Cash 70 USD\n"
+        for month in range(1, 4)
+    )
+    path.write_text(
+        'plugin "beancount.plugins.auto_accounts"\n'
+        'option "operating_currency" "USD"\n'
+        '2017-02-01 custom "budget" Income:Salary "daily" -5.25 USD\n'
+        '2017-02-01 custom "budget" Expenses:Food "daily" 3.10 USD\n'
+        '2017-03-01 custom "budget" Expenses:Food "daily" 7.10 USD\n'
+        '2017-04-01 custom "budget" Expenses:Food "daily" 5.25 USD\n'
+        + transactions,
+        encoding="utf-8",
+    )
+    ledger = FavaLedger(str(path))
+    assert not ledger.errors
+    filtered = ledger.get_filtered(time="2017-01 - 2017-04")
+    data = ledger.charts.interval_totals(
+        filtered, Month, ("Income", "Expenses"), "units", invert=True
+    )
+    assert [d.budgets for d in data] == [
+        {},
+        {"USD": Decimal("60.20")},
+        {"USD": Decimal("-57.35")},
+        {"USD": Decimal(0)},
+    ]
+    assert [d.balance for d in data] == [
+        {"USD": Decimal(70)},
+        {"USD": Decimal(70)},
+        {"USD": Decimal(70)},
+        {},
+    ]
+    snapshot(data, json=True)
+
+    # Account filters select transactions; budgets keep the same account scope
+    # as the Income and Expenses charts.
+    account_filtered = ledger.get_filtered(
+        account="Expenses:Missing", time="2017-01 - 2017-04"
+    )
+    filtered_data = ledger.charts.interval_totals(
+        account_filtered, Month, ("Income", "Expenses"), "units", invert=True
+    )
+    assert [d.budgets for d in filtered_data] == [d.budgets for d in data]
+    assert all(not d.balance for d in filtered_data)
+    partial = ledger.charts.interval_totals(
+        ledger.get_filtered(time="2017-02-10 - 2017-02-12"),
+        Month,
+        ("Income", "Expenses"),
+        "units",
+        invert=True,
+    )
+    # Budgets are prorated over the selected partial month.
+    assert len(partial) == 1
+    assert partial[0].budgets == {"USD": Decimal("6.45")}
+    assert partial[0].balance == {"USD": Decimal(70)}
 
 
 def test_linechart_data(

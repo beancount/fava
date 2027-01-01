@@ -1,0 +1,35 @@
+[
+  {
+    "account_balances": {
+      "Expenses:Food": { "USD": "-30" },
+      "Income:Salary": { "USD": "100" }
+    },
+    "balance": { "USD": "70" },
+    "budgets": {},
+    "date": "2017-01-31"
+  },
+  {
+    "account_balances": {
+      "Expenses:Food": { "USD": "-30" },
+      "Income:Salary": { "USD": "100" }
+    },
+    "balance": { "USD": "70" },
+    "budgets": { "USD": "60.20" },
+    "date": "2017-02-28"
+  },
+  {
+    "account_balances": {
+      "Expenses:Food": { "USD": "-30" },
+      "Income:Salary": { "USD": "100" }
+    },
+    "balance": { "USD": "70" },
+    "budgets": { "USD": "-57.35" },
+    "date": "2017-03-31"
+  },
+  {
+    "account_balances": {},
+    "balance": {},
+    "budgets": { "USD": "0.00" },
+    "date": "2017-04-30"
+  }
+]

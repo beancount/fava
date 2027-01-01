@@ -6,6 +6,8 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
 from fava.core.budgets import calculate_budget
 from fava.core.budgets import calculate_budget_children
 from fava.core.budgets import parse_budgets
@@ -171,3 +173,27 @@ def test_budgets_children_sibling_with_shared_prefix(
         date(2017, 1, 2),
     )
     assert budget["USD"] == Decimal("100.00")
+
+
+@pytest.mark.parametrize(
+    "accounts",
+    [("Income", "Expenses"), ("Income", "Income:Salary", "Expenses")],
+)
+def test_budgets_children_multiple_accounts(
+    budgets_doc: BudgetDict, accounts: tuple[str, ...]
+) -> None:
+    """
+    2017-01-01 custom "budget" Income:Salary "daily" -10.25 USD
+    2017-01-01 custom "budget" Expenses:Food "daily" 3.00 USD
+    2017-01-01 custom "budget" Expenses:Food "daily" 2.50 EUR
+    2017-01-01 custom "budget" Income:SalaryExtra "daily" -1.00 USD
+    2017-01-01 custom "budget" Assets:Cash "daily" 100 USD"""
+    assert calculate_budget_children(
+        budgets_doc, accounts, date(2017, 1, 1), date(2017, 1, 3)
+    ) == {"USD": Decimal("-16.50"), "EUR": Decimal("5.00")}
+    assert calculate_budget_children(
+        budgets_doc,
+        ("Income:Salary", "Expenses:Food"),
+        date(2017, 1, 1),
+        date(2017, 1, 2),
+    ) == {"USD": Decimal("-7.25"), "EUR": Decimal("2.50")}

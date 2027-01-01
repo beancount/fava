@@ -74,11 +74,11 @@ class BudgetModule(FavaModule):
 
     def calculate_children(
         self,
-        account: str,
+        account: str | tuple[str, ...],
         begin_date: dt.date,
         end_date: dt.date,
     ) -> Mapping[str, Decimal]:
-        """Calculate the budget for an account including its children."""
+        """Calculate the budget for accounts including their children."""
         return calculate_budget_children(
             self._budget_entries, account, begin_date, end_date
         )
@@ -188,15 +188,15 @@ def calculate_budget(
 
 def calculate_budget_children(
     budgets: BudgetDict,
-    account: str,
+    account: str | tuple[str, ...],
     date_from: dt.date,
     date_to: dt.date,
 ) -> Mapping[str, Decimal]:
-    """Calculate budget for an account including budgets of its children.
+    """Calculate budget for accounts including budgets of their children.
 
     Args:
         budgets: A list of :class:`Budget` entries.
-        account: An account name.
+        account: An account name or tuple of accounts.
         date_from: Starting date.
         date_to: End date (exclusive).
 
