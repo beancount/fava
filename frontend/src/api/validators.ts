@@ -63,6 +63,7 @@ const fava_options = object({
   show_accounts_with_zero_balance: boolean,
   show_accounts_with_zero_transactions: boolean,
   show_metadata_indicators: boolean,
+  sidebar_show_queries: number,
   locale: optional(string),
   uptodate_indicator_grey_lookback_days: number,
   insert_entry: array(

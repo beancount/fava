@@ -5,13 +5,16 @@
     keyboard_shortcut,
     show_keyboard_shortcuts,
   } from "../keyboard-shortcuts.ts";
+  import { sidebar_show_queries } from "../stores/fava_options.ts";
   import { errors, extensions, ledger_data } from "../stores/index.ts";
   import AccountSelector from "./AccountSelector.svelte";
   import Link from "./SidebarLink.svelte";
 
   const truncate = (s: string) => (s.length <= 25 ? s : `${s.slice(0, 24)}…`);
 
-  let user_queries = $derived($ledger_data.user_queries);
+  let user_queries = $derived(
+    $ledger_data.user_queries.slice(0, $sidebar_show_queries),
+  );
   let upcoming_events_count = $derived($ledger_data.upcoming_events_count);
   let sidebar_links = $derived($ledger_data.sidebar_links);
   let extension_reports = $derived(

@@ -259,8 +259,8 @@ msgid "Location"
 msgstr ""
 
 #: frontend/src/modals/Export.svelte:13
-#: frontend/src/sidebar/AsideContents.svelte:82
-#: frontend/src/sidebar/AsideContents.svelte:83
+#: frontend/src/sidebar/AsideContents.svelte:85
+#: frontend/src/sidebar/AsideContents.svelte:86
 msgid "Export"
 msgstr ""
 
@@ -300,7 +300,7 @@ msgid "Price"
 msgstr ""
 
 #: frontend/src/reports/commodities/index.ts:32
-#: frontend/src/sidebar/AsideContents.svelte:49
+#: frontend/src/sidebar/AsideContents.svelte:52
 msgid "Commodities"
 msgstr ""
 
@@ -326,7 +326,7 @@ msgid "Name"
 msgstr ""
 
 #: frontend/src/reports/documents/index.ts:19
-#: frontend/src/sidebar/AsideContents.svelte:50
+#: frontend/src/sidebar/AsideContents.svelte:53
 msgid "Documents"
 msgstr ""
 
@@ -357,12 +357,12 @@ msgstr ""
 
 #: frontend/src/reports/editor/EditorMenu.svelte:79
 #: frontend/src/reports/options/index.ts:15
-#: frontend/src/sidebar/AsideContents.svelte:88
+#: frontend/src/sidebar/AsideContents.svelte:91
 msgid "Options"
 msgstr ""
 
 #: frontend/src/reports/editor/index.ts:27
-#: frontend/src/sidebar/AsideContents.svelte:60
+#: frontend/src/sidebar/AsideContents.svelte:63
 msgid "Editor"
 msgstr ""
 
@@ -381,7 +381,7 @@ msgid "No errors."
 msgstr ""
 
 #: frontend/src/reports/errors/index.ts:6
-#: frontend/src/sidebar/AsideContents.svelte:74
+#: frontend/src/sidebar/AsideContents.svelte:77
 msgid "Errors"
 msgstr ""
 
@@ -391,7 +391,7 @@ msgstr ""
 
 #: frontend/src/reports/events/Events.svelte:16
 #: frontend/src/reports/events/index.ts:17
-#: frontend/src/sidebar/AsideContents.svelte:53
+#: frontend/src/sidebar/AsideContents.svelte:56
 msgid "Events"
 msgstr ""
 
@@ -409,14 +409,14 @@ msgid "Help pages"
 msgstr ""
 
 #: frontend/src/reports/help/index.ts:35
-#: frontend/src/sidebar/AsideContents.svelte:89
+#: frontend/src/sidebar/AsideContents.svelte:92
 msgid "Help"
 msgstr ""
 
 #: frontend/src/reports/holdings/Holdings.svelte:18
 #: frontend/src/reports/holdings/Holdings.svelte:20
 #: frontend/src/reports/holdings/index.ts:89
-#: frontend/src/sidebar/AsideContents.svelte:48
+#: frontend/src/sidebar/AsideContents.svelte:51
 msgid "Holdings"
 msgstr ""
 
@@ -437,13 +437,13 @@ msgstr ""
 #: frontend/src/reports/holdings/Holdings.svelte:56
 #: frontend/src/reports/query/index.ts:16
 #: frontend/src/reports/statistics/Statistics.svelte:25
-#: frontend/src/sidebar/AsideContents.svelte:34
+#: frontend/src/sidebar/AsideContents.svelte:37
 msgid "Query"
 msgstr ""
 
 #: frontend/src/reports/import/Extract.svelte:80
 #: frontend/src/reports/import/index.ts:70
-#: frontend/src/sidebar/AsideContents.svelte:78
+#: frontend/src/sidebar/AsideContents.svelte:81
 msgid "Import"
 msgstr ""
 
@@ -581,7 +581,7 @@ msgid "Change"
 msgstr ""
 
 #: frontend/src/reports/journal/index.ts:42
-#: frontend/src/sidebar/AsideContents.svelte:33
+#: frontend/src/sidebar/AsideContents.svelte:36
 msgid "Journal"
 msgstr ""
 
@@ -615,6 +615,10 @@ msgstr ""
 
 #: frontend/src/reports/query/QueryLinks.svelte:21
 msgid "Download as"
+msgstr ""
+
+#: frontend/src/reports/query/StoredQueries.svelte:34
+msgid "Select a stored query"
 msgstr ""
 
 #: frontend/src/reports/statistics/EntriesByType.svelte:15
@@ -652,22 +656,22 @@ msgid "Last Entry"
 msgstr ""
 
 #: frontend/src/reports/statistics/index.ts:42
-#: frontend/src/sidebar/AsideContents.svelte:57
+#: frontend/src/sidebar/AsideContents.svelte:60
 msgid "Statistics"
 msgstr ""
 
 #: frontend/src/reports/tree_reports/index.ts:38
-#: frontend/src/sidebar/AsideContents.svelte:30
+#: frontend/src/sidebar/AsideContents.svelte:33
 msgid "Income Statement"
 msgstr ""
 
 #: frontend/src/reports/tree_reports/index.ts:49
-#: frontend/src/sidebar/AsideContents.svelte:31
+#: frontend/src/sidebar/AsideContents.svelte:34
 msgid "Balance Sheet"
 msgstr ""
 
 #: frontend/src/reports/tree_reports/index.ts:63
-#: frontend/src/sidebar/AsideContents.svelte:32
+#: frontend/src/sidebar/AsideContents.svelte:35
 msgid "Trial Balance"
 msgstr ""
 
@@ -675,13 +679,13 @@ msgstr ""
 msgid "Go to account"
 msgstr ""
 
-#: frontend/src/sidebar/AsideContents.svelte:64
-#: frontend/src/sidebar/AsideContents.svelte:65
+#: frontend/src/sidebar/AsideContents.svelte:67
+#: frontend/src/sidebar/AsideContents.svelte:68
 msgid "Add Journal Entry"
 msgstr ""
 
-#: frontend/src/sidebar/AsideContents.svelte:93
-#: frontend/src/sidebar/AsideContents.svelte:94
+#: frontend/src/sidebar/AsideContents.svelte:96
+#: frontend/src/sidebar/AsideContents.svelte:97
 msgid "Show keyboard shortcuts"
 msgstr ""
 
@@ -756,11 +760,11 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: src/fava/internal_api.py:176
+#: src/fava/internal_api.py:170
 msgid "Account Balance"
 msgstr ""
 
-#: src/fava/internal_api.py:228
+#: src/fava/internal_api.py:222
 msgid "Net Worth"
 msgstr ""
 
