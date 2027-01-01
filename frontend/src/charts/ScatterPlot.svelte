@@ -8,7 +8,7 @@
   import { day } from "../format.ts";
   import Axis from "./Axis.svelte";
   import Brush from "./Brush.svelte";
-  import { scatterplot_scale } from "./helpers.ts";
+  import { scatterplot_scale, time_axis_ticks } from "./helpers.ts";
   import type { ScatterPlot, ScatterPlotDatum } from "./scatterplot.ts";
   import type { TooltipFindNode } from "./tooltip.ts";
   import { domHelpers } from "./tooltip.ts";
@@ -24,7 +24,7 @@
   const today = new Date();
 
   // Constant dimensions
-  const margin = { top: 10, right: 10, bottom: 30, left: 70 };
+  const margin = { top: 10, right: 20, bottom: 30, left: 70 };
   const height = 250;
   const inner_height = height - margin.top - margin.bottom;
 
@@ -56,7 +56,9 @@
   };
 
   // Axes
-  let x_axis = $derived(axisBottom(x).tickSizeOuter(0));
+  let x_axis = $derived(
+    axisBottom(x).tickSizeOuter(0).ticks(time_axis_ticks(inner_width)),
+  );
   let y_axis = $derived(
     axisLeft(y)
       .tickPadding(6)

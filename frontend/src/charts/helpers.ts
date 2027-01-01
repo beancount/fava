@@ -65,6 +65,14 @@ export function filter_ticks(
 }
 
 /**
+ * Compute a tick count for time axes scaled to the available chart width.
+ * @param inner_width - The inner pixel width of the chart.
+ */
+export function time_axis_ticks(inner_width: number): number {
+  return Math.max(2, Math.floor(inner_width / 80));
+}
+
+/**
  * Generate an array of colors.
  *
  * Uses the HCL color space in an attempt to generate colours that are

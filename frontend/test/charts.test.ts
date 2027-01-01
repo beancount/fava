@@ -8,6 +8,7 @@ import {
   filter_ticks,
   include_zero,
   pad_extent,
+  time_axis_ticks,
 } from "../src/charts/helpers.ts";
 import {
   type AccountHierarchyInputDatum,
@@ -28,6 +29,12 @@ import { load_json_snapshot } from "./helpers.ts";
 test("chart helpers (filter ticks)", () => {
   deepEqual(filter_ticks(["1", "2", "3"], 2), ["1", "3"]);
   deepEqual(filter_ticks(["1", "2", "3"], 4), ["1", "2", "3"]);
+});
+
+test("chart helpers (time axis ticks)", () => {
+  equal(time_axis_ticks(100), 2);
+  equal(time_axis_ticks(320), 4);
+  equal(time_axis_ticks(800), 10);
 });
 
 test("chart helpers (color scales)", () => {
