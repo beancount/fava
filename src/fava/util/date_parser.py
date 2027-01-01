@@ -329,7 +329,21 @@ def adjacent_periods(
     if period is None:
         return None, None
     begin, end = date_range.begin, date_range.end
-    fmt = period.interval.format
+    interval = period.interval
+
+    def fmt(day: dt.date) -> str | None:
+        # A fiscal year can start in year 0 or be labelled FY10000 even
+        # when the day used to navigate to it is a valid calendar date.
+        if isinstance(interval, (FiscalYear, FiscalQuarter)):
+            year = fye.fiscal_year(day)
+            if year > dt.MAXYEAR:
+                return None
+            try:
+                fye.begin_date_for_year(year)
+            except ValueError:
+                return None
+        return interval.format(day)
+
     return (
         fmt(begin - ONE_DAY) if begin > dt.date.min else None,
         fmt(end) if end < dt.date.max else None,

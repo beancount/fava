@@ -2,18 +2,15 @@ from __future__ import annotations
 
 import re
 from datetime import date
-from typing import TYPE_CHECKING
 from unittest import mock
 
 import pytest
 
 from fava.util.date import DateRange
+from fava.util.date import FiscalYearEnd
 from fava.util.date import FiscalYearEnds
 from fava.util.date_parser import adjacent_periods
 from fava.util.date_parser import parse_date
-
-if TYPE_CHECKING:  # pragma: no cover
-    from fava.util.date import FiscalYearEnd
 
 
 def date_range(begin: str, end: str) -> DateRange:
@@ -248,6 +245,10 @@ def test_parse_date_relative(
         # limits of the supported dates
         ("0001", None, "0002"),
         ("9999", "9998", None),
+        ("FY0002", None, "FY0003"),
+        ("FY0002-Q1", None, "FY0002-Q2"),
+        ("FY9999", "FY9998", None),
+        ("FY9999-Q4", "FY9999-Q3", None),
     ],
 )
 def test_adjacent_periods(
@@ -277,3 +278,8 @@ def test_adjacent_periods_round_trip(string: str, fye: FiscalYearEnd) -> None:
     assert following
     assert adjacent_periods(previous, fye)[1] == string
     assert adjacent_periods(following, fye)[0] == string
+
+
+def test_adjacent_periods_with_offset_year() -> None:
+    fye = FiscalYearEnd(24, 31)
+    assert adjacent_periods("FY0001", fye) == ("FY0000", "FY0002")
