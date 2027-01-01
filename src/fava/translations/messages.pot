@@ -10,12 +10,12 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: frontend/src/charts/ChartSwitcher.svelte:42
+#: frontend/src/charts/ChartSwitcher.svelte:46
 #: frontend/src/sidebar/TimeFilterInput.svelte:79
 msgid "Previous"
 msgstr ""
 
-#: frontend/src/charts/ChartSwitcher.svelte:49
+#: frontend/src/charts/ChartSwitcher.svelte:53
 #: frontend/src/sidebar/TimeFilterInput.svelte:103
 msgid "Next"
 msgstr ""
@@ -273,23 +273,23 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: frontend/src/reports/accounts/AccountReport.svelte:51
+#: frontend/src/reports/accounts/AccountReport.svelte:56
 msgid "Journal of all entries for this Account and Sub-Accounts"
 msgstr ""
 
-#: frontend/src/reports/accounts/AccountReport.svelte:53
-#: frontend/src/reports/accounts/AccountReport.svelte:56
+#: frontend/src/reports/accounts/AccountReport.svelte:58
+#: frontend/src/reports/accounts/AccountReport.svelte:61
 msgid "Account Journal"
 msgstr ""
 
-#: frontend/src/reports/accounts/AccountReport.svelte:62
-#: frontend/src/reports/accounts/AccountReport.svelte:65
+#: frontend/src/reports/accounts/AccountReport.svelte:67
+#: frontend/src/reports/accounts/AccountReport.svelte:70
 #: src/fava/json_api.py:815
 msgid "Changes"
 msgstr ""
 
-#: frontend/src/reports/accounts/AccountReport.svelte:71
-#: frontend/src/reports/accounts/AccountReport.svelte:74
+#: frontend/src/reports/accounts/AccountReport.svelte:76
+#: frontend/src/reports/accounts/AccountReport.svelte:79
 msgid "Balances"
 msgstr ""
 
@@ -693,7 +693,7 @@ msgstr ""
 msgid "Time"
 msgstr ""
 
-#: frontend/src/stores/accounts.ts:113 src/fava/json_api.py:732
+#: frontend/src/stores/accounts.ts:139 src/fava/json_api.py:732
 #: src/fava/json_api.py:753
 msgid "Net Profit"
 msgstr ""
@@ -754,6 +754,14 @@ msgstr ""
 
 #: frontend/src/tree-table/TreeTable.svelte:38
 msgid "Other"
+msgstr ""
+
+#: frontend/src/tree-table/ZeroBalanceToggle.svelte:18
+msgid "Toggle accounts with zero balance"
+msgstr ""
+
+#: frontend/src/tree-table/ZeroBalanceToggle.svelte:22
+msgid "Zero balance"
 msgstr ""
 
 #: src/fava/internal_api.py:176

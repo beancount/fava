@@ -17,6 +17,10 @@ filters were removed. Journal entries can now be grouped by interval.
 If the time filter is set to a single period (like a year, month, or day), it
 now has links next to it to go to the previous or next one.
 
+Accounts with zero balance can now be shown or hidden in the account trees with
+a button (or the keyboard shortcut `z`). This is stored in the browser and takes
+precedence over the `show-accounts-with-zero-balance` option.
+
 v1.31 (2026-11-10)
 ------------------
 
