@@ -21,7 +21,7 @@
 <script lang="ts">
   import DocumentPreviewEditor from "../../editor/DocumentPreviewEditor.svelte";
   import { url_for_raw } from "../../helpers.ts";
-  import { ext } from "../../lib/paths.ts";
+  import { basename, ext } from "../../lib/paths.ts";
 
   interface Props {
     filename: string;
@@ -34,7 +34,11 @@
 </script>
 
 {#if extension === "pdf"}
-  <object title={filename} data={url}></object>
+  <object title={filename} data={url}>
+    <p class="fallback">
+      <a href={url} target="_blank" rel="noopener">{basename(filename)}</a>
+    </p>
+  </object>
 {:else if plainTextExtensions.includes(extension)}
   {#await import("../../codemirror/bql.ts") then codemirror_bql}
     <DocumentPreviewEditor {url} {codemirror_bql} />
@@ -51,11 +55,17 @@
   object,
   img,
   iframe {
+    display: block;
     width: 100%;
     height: 100%;
   }
 
   img {
     object-fit: contain;
+  }
+
+  .fallback {
+    padding: 1rem;
+    overflow-wrap: anywhere;
   }
 </style>

@@ -79,4 +79,25 @@
   tr:hover {
     background-color: var(--table-header-background);
   }
+
+  @media (width <= 767px) {
+    td {
+      padding: 0.45em 0.5em;
+    }
+
+    table :global(th) {
+      padding-block: 0.45em;
+      padding-left: 0.5em;
+    }
+
+    td:first-child {
+      width: 1%;
+      white-space: nowrap;
+    }
+
+    td:nth-child(2) {
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+  }
 </style>

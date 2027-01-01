@@ -304,7 +304,7 @@ msgstr ""
 msgid "Commodities"
 msgstr ""
 
-#: frontend/src/reports/documents/Accounts.svelte:64
+#: frontend/src/reports/documents/Accounts.svelte:65
 #: frontend/src/reports/editor/Sources.svelte:59
 #: frontend/src/reports/journal/JournalGroupHeading.svelte:32
 #: frontend/src/tree-table/AccountCell.svelte:29
@@ -312,13 +312,33 @@ msgstr ""
 msgid "Toggle %(name)s"
 msgstr ""
 
-#: frontend/src/reports/documents/Documents.svelte:75
+#: frontend/src/reports/documents/Documents.svelte:85
 msgid "Move or rename document"
 msgstr ""
 
-#: frontend/src/reports/documents/Documents.svelte:80
+#: frontend/src/reports/documents/Documents.svelte:90
+#: frontend/src/reports/documents/Documents.svelte:120
 #: frontend/src/reports/import/FileList.svelte:116
 msgid "Move"
+msgstr ""
+
+#: frontend/src/reports/documents/Documents.svelte:109
+msgid "Back"
+msgstr ""
+
+#: frontend/src/reports/documents/Documents.svelte:128
+msgid "Open"
+msgstr ""
+
+#: frontend/src/reports/documents/Documents.svelte:139
+#: frontend/src/reports/import/Extract.svelte:86
+#: frontend/src/reports/import/group.ts:17
+msgid "Accounts"
+msgstr ""
+
+#: frontend/src/reports/documents/Documents.svelte:146
+#: frontend/src/reports/import/FileList.svelte:137
+msgid "Clear"
 msgstr ""
 
 #: frontend/src/reports/documents/Table.svelte:27
@@ -455,11 +475,6 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: frontend/src/reports/import/Extract.svelte:86
-#: frontend/src/reports/import/group.ts:17
-msgid "Accounts"
-msgstr ""
-
 #: frontend/src/reports/import/Extract.svelte:98
 msgid "Regroup"
 msgstr ""
@@ -487,10 +502,6 @@ msgstr ""
 
 #: frontend/src/reports/import/FileList.svelte:128
 msgid "Extract"
-msgstr ""
-
-#: frontend/src/reports/import/FileList.svelte:137
-msgid "Clear"
 msgstr ""
 
 #: frontend/src/reports/import/Import.svelte:187
