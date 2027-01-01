@@ -44,6 +44,9 @@ globalThis.StorageEvent = window.StorageEvent;
 globalThis.localStorage = window.localStorage;
 globalThis.sessionStorage = window.sessionStorage;
 // jsdom does not implement scrolling.
+window.Element.prototype.scrollIntoView = () => {
+  // noop
+};
 window.Element.prototype.scroll = () => {
   // noop
 };
