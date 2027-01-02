@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import {
   ancestors,
+  get_accounts_regex,
   get_internal_accounts,
   is_descendant,
   is_descendant_or_equal,
@@ -28,6 +29,18 @@ test("account: split account names", () => {
   equal(leaf("asd:asdf"), "asdf");
   equal(leaf("asd"), "asd");
   equal(leaf(""), "");
+});
+
+test("account: regex matching accounts", () => {
+  const regex = get_accounts_regex(["Assets:Cash", "Expenses:C++"]);
+  deepEqual("From Assets:Cash to Expenses:C++.".split(regex), [
+    "From ",
+    "Assets:Cash",
+    " to ",
+    "Expenses:C++",
+    ".",
+  ]);
+  deepEqual("No account".split(regex), ["No account"]);
 });
 
 test("account: get internal accounts", () => {
