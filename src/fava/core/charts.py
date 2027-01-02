@@ -319,7 +319,7 @@ class ChartModule(FavaModule):
         if limit is not None:
             ranges = ranges[-limit:]
         for date_range in ranges:
-            postings = []
+            postings: list[Posting] = []
             while txn and txn.date < date_range.end:
                 postings.extend(
                     posting
