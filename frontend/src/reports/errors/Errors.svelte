@@ -2,11 +2,12 @@
   import type { BeancountError } from "../../api/validators.ts";
   import { url_for_account, url_for_source } from "../../helpers.ts";
   import { _, format } from "../../i18n.ts";
+  import { get_accounts_regex } from "../../lib/account.ts";
   import { NumberColumn, Sorter, StringColumn } from "../../sort/index.ts";
   import SortHeader from "../../sort/SortHeader.svelte";
   import { accounts, errors } from "../../stores/index.ts";
 
-  let account_re = $derived(new RegExp(`(${$accounts.join("|")})`));
+  let account_re = $derived(get_accounts_regex($accounts));
 
   /** Split and extract account names to replace them with links to the account page. */
   function extract_accounts(msg: string): ["text" | "account", string][] {

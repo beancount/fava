@@ -1,5 +1,7 @@
 import { sort } from "d3-array";
 
+import { escape_for_regex } from "./regex.ts";
+
 /**
  * Obtain the parent account name.
  * @param name - an account name.
@@ -49,6 +51,14 @@ export function get_internal_accounts(accounts: Iterable<string>): string[] {
     }
   }
   return sort(res);
+}
+
+/**
+ * Get a regex (with one capture group) that matches any of the given accounts.
+ * @param accounts - account names.
+ */
+export function get_accounts_regex(accounts: readonly string[]): RegExp {
+  return new RegExp(`(${accounts.map(escape_for_regex).join("|")})`);
 }
 
 const is_true = () => true;
