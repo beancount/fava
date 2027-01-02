@@ -19,11 +19,19 @@
   import type { JournalItem } from "./group.ts";
   import JournalGroupHeading from "./JournalGroupHeading.svelte";
 
-  let { entry, change, balance }: JournalItem = $props();
+  interface Props {
+    /** Whether the entry is selected (transactions only). */
+    selected?: boolean | undefined;
+    /** Toggle the selection of the entry (transactions only). */
+    onselect?: (() => void) | undefined;
+  }
+
+  let { entry, change, balance, selected, onselect }: JournalItem & Props =
+    $props();
 </script>
 
 {#if entry.t === "Transaction"}
-  <TransactionEntry {entry} {change} {balance} />
+  <TransactionEntry {entry} {change} {balance} {selected} {onselect} />
 {:else if entry.t === "group"}
   <JournalGroupHeading {entry} {change} {balance} />
 {:else if entry.t === "Balance"}

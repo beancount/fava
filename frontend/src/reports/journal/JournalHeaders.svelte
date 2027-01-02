@@ -5,11 +5,18 @@
 
   interface Props {
     disabled: boolean;
+    /** Whether the entries are selectable (only in account journals). */
+    selectable: boolean;
     show_change_and_balance: boolean;
     set_sort_column: (name: JournalSortColumn) => void;
   }
 
-  let { disabled, show_change_and_balance, set_sort_column }: Props = $props();
+  let {
+    disabled,
+    selectable,
+    show_change_and_balance,
+    set_sort_column,
+  }: Props = $props();
 
   let [name, order] = $derived($journal_sort);
 </script>
@@ -17,6 +24,9 @@
 <ol class="flex-table journal">
   <li class="head">
     <p>
+      {#if selectable}
+        <span class="entry-select"></span>
+      {/if}
       <button
         type="button"
         class="datecell unset"

@@ -28,6 +28,7 @@ import { current_url } from "../src/reports/report-url.ts";
 import { journal_show, journal_sort } from "../src/stores/journal.ts";
 import { user_events } from "./dom.ts";
 import { initialise_ledger_data, load_json_snapshot } from "./helpers.ts";
+import JournalSelectWrapper from "./journal_select_wrapper.svelte";
 
 test.before(initialise_ledger_data);
 
@@ -375,4 +376,195 @@ test("journal: sum changes and take latest balance per group", () => {
     ["2022-02", { EUR: -4 }, { EUR: 0, USD: 2 }],
     ["2022-01", { EUR: 4, USD: 2 }, { EUR: 4, USD: 2 }],
   ]);
+});
+
+test("journal: select transactions and show the sum", (t) => {
+  const tx = (hash: string, change: Inventory) => ({
+    entry: new Transaction(
+      new EntryMetadata(),
+      "2022-01-01",
+      hash,
+      "*",
+      "",
+      `Narration ${hash}`,
+      [],
+      [],
+      [new Posting(new EntryMetadata(), "Assets:Cash", "1 USD")],
+    ),
+    change,
+    balance: change,
+  });
+  const rows = [
+    tx("tx_1", { USD: 1 }),
+    tx("tx_2", { USD: 2 }),
+    tx("tx_3", { EUR: 3, USD: 2 }),
+  ];
+
+  mount_journal(t, ["transaction", "cleared"], {
+    rows,
+    fetched_order: "asc",
+    account: "Assets:Cash",
+  });
+
+  const lis = entry_lis();
+  const checkboxes = lis.map((li) =>
+    li.querySelector<HTMLInputElement>(".entry-select input"),
+  );
+  equal(checkboxes.length, 3);
+  ok(checkboxes.every((box) => box instanceof HTMLInputElement));
+
+  // Initially, nothing is selected and no summary is shown.
+  equal(document.querySelector(".journal-selection"), null);
+
+  const [box1, , box3] = checkboxes;
+  ok(box1 && box3);
+  user_events.click(box1);
+  user_events.click(box3);
+
+  const [first, second, third] = entry_lis();
+  ok(first && second && third);
+  equal(first.classList.contains("selected"), true);
+  equal(second.classList.contains("selected"), false);
+  equal(third.classList.contains("selected"), true);
+
+  const summary = document.querySelector(".journal-selection");
+  ok(summary);
+  equal(
+    summary.querySelector(".journal-selection-count")?.textContent.trim(),
+    "2 entries selected",
+  );
+  deepEqual(
+    [...summary.querySelectorAll(".num > span")].map((s) =>
+      s.textContent.trim(),
+    ),
+    ["3.00 USD", "3.00 EUR"],
+  );
+
+  // Unselecting one of them updates the sum and shows the singular text.
+  user_events.click(box1);
+  equal(
+    document.querySelector(".journal-selection-count")?.textContent.trim(),
+    "1 entry selected",
+  );
+  deepEqual(
+    [...document.querySelectorAll(".journal-selection .num > span")].map((s) =>
+      s.textContent.trim(),
+    ),
+    ["3.00 EUR", "2.00 USD"],
+  );
+
+  // Clearing the selection hides the summary again.
+  const clear = document.querySelector(".journal-selection button");
+  ok(clear instanceof HTMLElement);
+  user_events.click(clear);
+  equal(document.querySelector(".journal-selection"), null);
+});
+
+test("journal: non-transaction entries keep the selection spacer in account journals", (t) => {
+  const rows: JournalRow[] = [
+    {
+      entry: new Transaction(
+        new EntryMetadata(),
+        "2022-01-01",
+        "tx_1",
+        "*",
+        "",
+        "Narration",
+        [],
+        [],
+        [new Posting(new EntryMetadata(), "Assets:Cash", "1 USD")],
+      ),
+      change: { USD: 1 },
+      balance: { USD: 1 },
+    },
+    {
+      entry: note("note_1", "Assets:Cash", "2022-01-02"),
+      change: {},
+      balance: { USD: 1 },
+    },
+  ];
+
+  mount_journal(t, ["transaction", "cleared", "note"], {
+    rows,
+    fetched_order: "asc",
+    account: "Assets:Cash",
+  });
+
+  ok(document.querySelector(".head .entry-select"));
+  const [tx_li, note_li] = entry_lis();
+  ok(tx_li && note_li);
+  ok(tx_li.querySelector(".entry-select input"));
+  ok(note_li.querySelector(".entry-select"));
+  equal(note_li.querySelector(".entry-select input"), null);
+});
+
+test("journal: entries in non-account journals are not selectable", (t) => {
+  const rows = [
+    {
+      entry: new Transaction(
+        new EntryMetadata(),
+        "2022-01-01",
+        "tx_1",
+        "*",
+        "",
+        "Narration",
+        [],
+        [],
+        [new Posting(new EntryMetadata(), "Assets:Cash", "1 USD")],
+      ),
+    },
+  ];
+
+  mount_journal(t, ["transaction", "cleared"], {
+    rows,
+    fetched_order: "asc",
+  });
+
+  // No selection column is rendered at all (header and rows stay aligned).
+  equal(document.querySelector(".entry-select"), null);
+  equal(document.querySelector(".head .entry-select"), null);
+});
+
+test("journal: selection is reset when the account changes", (t) => {
+  const rows = [
+    {
+      entry: new Transaction(
+        new EntryMetadata(),
+        "2022-01-01",
+        "tx_1",
+        "*",
+        "",
+        "Narration",
+        [],
+        [],
+        [new Posting(new EntryMetadata(), "Assets:Cash", "1 USD")],
+      ),
+      change: { USD: 1 },
+      balance: { USD: 1 },
+    },
+  ];
+
+  const initial_show = get(journal_show);
+  journal_show.set(["transaction", "cleared"]);
+  const component: { set_account: (value: string) => void } = mount(
+    JournalSelectWrapper,
+    {
+      target: document.body,
+      props: { rows },
+    },
+  );
+  flushSync();
+  t.after(async () => {
+    journal_show.set(initial_show);
+    await unmount(component);
+  });
+
+  const box = document.querySelector<HTMLInputElement>(".entry-select input");
+  ok(box);
+  user_events.click(box);
+  ok(document.querySelector(".journal-selection"));
+
+  component.set_account("Assets:Savings");
+  flushSync();
+  equal(document.querySelector(".journal-selection"), null);
 });

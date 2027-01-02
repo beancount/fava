@@ -92,12 +92,38 @@
   }
 }
 
+.journal-selection {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 3px 8px;
+  font-weight: 500;
+  background-color: var(--summary-background);
+  border-top: thin solid var(--table-border);
+
+  .journal-selection-count {
+    white-space: nowrap;
+  }
+
+  /* `span.num` keeps the specificity equal to the journal `.num > span` rule. */
+  span.num > span {
+    margin-right: 0.75rem;
+  }
+}
+
 @media print {
   .journal {
     /* Don't split a single transaction across a page break. */
     > li {
       break-inside: avoid;
     }
+  }
+
+  .journal-selection {
+    display: none;
   }
 }
 
