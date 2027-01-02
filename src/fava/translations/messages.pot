@@ -268,7 +268,7 @@ msgstr ""
 msgid "Download currently filtered entries as a Beancount file"
 msgstr ""
 
-#: frontend/src/reports/errors/Errors.svelte:24
+#: frontend/src/reports/errors/Errors.svelte:25
 #: frontend/src/reports/route.ts:127
 msgid "Error"
 msgstr ""
@@ -331,7 +331,7 @@ msgid "Documents"
 msgstr ""
 
 #: frontend/src/reports/editor/EditorMenu.svelte:40
-#: frontend/src/reports/errors/Errors.svelte:22
+#: frontend/src/reports/errors/Errors.svelte:23
 msgid "File"
 msgstr ""
 
@@ -366,17 +366,17 @@ msgstr ""
 msgid "Editor"
 msgstr ""
 
-#: frontend/src/reports/errors/Errors.svelte:23
+#: frontend/src/reports/errors/Errors.svelte:24
 #: frontend/src/reports/import/ExtractEntry.svelte:41
 msgid "Line"
 msgstr ""
 
-#: frontend/src/reports/errors/Errors.svelte:49
+#: frontend/src/reports/errors/Errors.svelte:50
 #, python-format
 msgid "Show source %(file)s:%(lineno)s"
 msgstr ""
 
-#: frontend/src/reports/errors/Errors.svelte:78
+#: frontend/src/reports/errors/Errors.svelte:79
 msgid "No errors."
 msgstr ""
 
