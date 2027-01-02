@@ -358,6 +358,1199 @@
       "key": "net_worth",
       "label": "Net Worth",
       "type": "balances"
+    },
+    {
+      "data": [
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2008-02-29"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2008-03-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2008-04-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2008-05-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2008-06-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2008-07-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2008-08-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2008-09-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2008-10-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2008-11-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2008-12-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2009-01-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2009-02-28"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2009-03-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2009-04-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2009-05-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2009-06-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2009-07-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2009-08-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2009-09-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2009-10-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2009-11-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2009-12-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2010-01-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2010-02-28"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2010-03-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2010-04-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2010-05-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2010-06-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2010-07-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2010-08-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2010-09-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2010-10-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2010-11-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2010-12-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2011-01-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2011-02-28"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2011-03-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2011-04-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2011-05-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2011-06-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2011-07-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2011-08-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2011-09-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2011-10-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2011-11-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2011-12-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2012-01-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2012-02-29"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2012-03-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2012-04-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2012-05-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2012-06-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2012-07-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2012-08-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2012-09-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2012-10-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2012-11-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2012-12-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2013-01-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2013-02-28"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2013-03-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2013-04-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2013-05-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2013-06-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2013-07-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2013-08-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2013-09-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2013-10-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2013-11-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" }
+          },
+          "balance": { "USD": "175" },
+          "budgets": {},
+          "date": "2013-12-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "15" },
+            "Assets:US:BofA:Checking": { "USD": "4704.74" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "13900.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "1800.01" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "2141.67720" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "1471.71396" },
+            "Liabilities:US:Chase:Slate": { "USD": "-464.92" }
+          },
+          "balance": {
+            "IRAUSD": "13900.00",
+            "USD": "9828.22116",
+            "VACHR": "15"
+          },
+          "budgets": {},
+          "date": "2014-01-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "25" },
+            "Assets:US:BofA:Checking": { "USD": "4128.10" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "11500.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "1799.99" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "4376.26690" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "2840.99434" },
+            "Liabilities:US:Chase:Slate": { "USD": "-382.66" }
+          },
+          "balance": {
+            "IRAUSD": "11500.00",
+            "USD": "12937.69124",
+            "VACHR": "25"
+          },
+          "budgets": {},
+          "date": "2014-02-28"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "35" },
+            "Assets:US:BofA:Checking": { "USD": "3592.50" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "9100.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "-0.01" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "7856.81920" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "5027.87808" },
+            "Liabilities:US:Chase:Slate": { "USD": "-435.89" }
+          },
+          "balance": {
+            "IRAUSD": "9100.00",
+            "USD": "16216.29728",
+            "VACHR": "35"
+          },
+          "budgets": {},
+          "date": "2014-03-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "45" },
+            "Assets:US:BofA:Checking": { "USD": "2965.72" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "6700.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "-0.03" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "10061.42103" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "6389.40960" },
+            "Liabilities:US:Chase:Slate": { "USD": "-371.24" }
+          },
+          "balance": {
+            "IRAUSD": "6700.00",
+            "USD": "19220.28063",
+            "VACHR": "45"
+          },
+          "budgets": {},
+          "date": "2014-04-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "55" },
+            "Assets:US:BofA:Checking": { "USD": "2404.00" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "4300.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "-0.03" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "12568.42796" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "7637.64066" },
+            "Liabilities:US:Chase:Slate": { "USD": "-386.48" }
+          },
+          "balance": {
+            "IRAUSD": "4300.00",
+            "USD": "22398.55862",
+            "VACHR": "55"
+          },
+          "budgets": {},
+          "date": "2014-05-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "65" },
+            "Assets:US:BofA:Checking": { "USD": "1751.30" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "1900.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "-0.02" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "14120.89767" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "8938.31562" },
+            "Liabilities:US:Chase:Slate": { "USD": "-474.13" }
+          },
+          "balance": {
+            "IRAUSD": "1900.00",
+            "USD": "24511.36329",
+            "VACHR": "65"
+          },
+          "budgets": {},
+          "date": "2014-06-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "80" },
+            "Assets:US:BofA:Checking": { "USD": "4336.98" },
+            "Assets:US:Federal:PreTax401k": {},
+            "Assets:US:Vanguard:Cash": { "USD": "0.03" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "16017.93648" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "10127.39532" },
+            "Liabilities:US:Chase:Slate": { "USD": "-518.54" }
+          },
+          "balance": { "USD": "30138.80180", "VACHR": "80" },
+          "budgets": {},
+          "date": "2014-07-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "90" },
+            "Assets:US:BofA:Checking": { "USD": "6132.43" },
+            "Assets:US:Federal:PreTax401k": {},
+            "Assets:US:Vanguard:Cash": { "USD": "0.03" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "16150.47840" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "10026.80280" },
+            "Liabilities:US:Chase:Slate": { "USD": "-505.68" }
+          },
+          "balance": { "USD": "31979.06120", "VACHR": "90" },
+          "budgets": {},
+          "date": "2014-08-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "100" },
+            "Assets:US:BofA:Checking": { "USD": "2943.88" },
+            "Assets:US:ETrade:Cash": { "USD": "91.21" },
+            "Assets:US:ETrade:GLD": { "USD": "4972.00" },
+            "Assets:US:Federal:PreTax401k": {},
+            "Assets:US:Vanguard:Cash": { "USD": "0.03" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "16062.11712" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "9841.84236" },
+            "Liabilities:US:Chase:Slate": { "USD": "-392.55" }
+          },
+          "balance": { "USD": "33693.52948", "VACHR": "100" },
+          "budgets": {},
+          "date": "2014-09-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "110" },
+            "Assets:US:BofA:Checking": { "USD": "4737.76" },
+            "Assets:US:ETrade:Cash": { "USD": "91.21" },
+            "Assets:US:ETrade:GLD": { "USD": "4757.72" },
+            "Assets:US:Federal:PreTax401k": {},
+            "Assets:US:Vanguard:Cash": { "USD": "0.03" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "16711.73616" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "9296.69580" },
+            "Liabilities:US:Chase:Slate": { "USD": "-612.44" }
+          },
+          "balance": { "USD": "35157.71196", "VACHR": "110" },
+          "budgets": {},
+          "date": "2014-10-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "120" },
+            "Assets:US:BofA:Checking": { "USD": "2913.25" },
+            "Assets:US:ETrade:Cash": { "USD": "489.87" },
+            "Assets:US:ETrade:GLD": { "USD": "5565.63" },
+            "Assets:US:ETrade:ITOT": { "USD": "740.79" },
+            "Assets:US:ETrade:VEA": { "USD": "728.30" },
+            "Assets:US:ETrade:VHT": { "USD": "797.20" },
+            "Assets:US:Federal:PreTax401k": {},
+            "Assets:US:Vanguard:Cash": { "USD": "0.03" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "16867.18656" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "8556.85404" },
+            "Liabilities:US:Chase:Slate": { "USD": "-447.25" }
+          },
+          "balance": { "USD": "36386.86060", "VACHR": "120" },
+          "budgets": {},
+          "date": "2014-11-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "130" },
+            "Assets:US:BofA:Checking": { "USD": "5086.65" },
+            "Assets:US:ETrade:Cash": { "USD": "342.85" },
+            "Assets:US:ETrade:GLD": { "USD": "1963.80" },
+            "Assets:US:ETrade:ITOT": { "USD": "1991.25" },
+            "Assets:US:ETrade:VEA": { "USD": "1968.57" },
+            "Assets:US:ETrade:VHT": { "USD": "2051.60" },
+            "Assets:US:Federal:PreTax401k": {},
+            "Assets:US:Vanguard:Cash": { "USD": "0.03" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "17313.90192" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "8796.97812" },
+            "Liabilities:US:Chase:Slate": { "USD": "-390.29" }
+          },
+          "balance": { "USD": "39300.34004", "VACHR": "130" },
+          "budgets": {},
+          "date": "2014-12-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "145" },
+            "Assets:US:BofA:Checking": { "USD": "5877.13" },
+            "Assets:US:ETrade:Cash": { "USD": "342.85" },
+            "Assets:US:ETrade:GLD": { "USD": "2028.60" },
+            "Assets:US:ETrade:ITOT": { "USD": "1990.75" },
+            "Assets:US:ETrade:VEA": { "USD": "2008.80" },
+            "Assets:US:ETrade:VHT": { "USD": "2075.20" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "14400.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "1800.04" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "20238.61533" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "10230.79674" },
+            "Liabilities:US:Chase:Slate": { "USD": "-504.49" }
+          },
+          "balance": {
+            "IRAUSD": "14400.00",
+            "USD": "46263.29207",
+            "VACHR": "145"
+          },
+          "budgets": {},
+          "date": "2015-01-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "35" },
+            "Assets:US:BofA:Checking": { "USD": "5715.28" },
+            "Assets:US:ETrade:Cash": { "USD": "342.85" },
+            "Assets:US:ETrade:GLD": { "USD": "2052.90" },
+            "Assets:US:ETrade:ITOT": { "USD": "2005.25" },
+            "Assets:US:ETrade:VEA": { "USD": "2034.18" },
+            "Assets:US:ETrade:VHT": { "USD": "2185.60" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "12000.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "1799.95" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "22935.97370" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "11607.93270" },
+            "Liabilities:US:Chase:Slate": { "USD": "-980.26" }
+          },
+          "balance": {
+            "IRAUSD": "12000.00",
+            "USD": "49874.65640",
+            "VACHR": "35"
+          },
+          "budgets": {},
+          "date": "2015-02-28"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "45" },
+            "Assets:US:BofA:Checking": { "USD": "4555.28" },
+            "Assets:US:ETrade:Cash": { "USD": "394.53" },
+            "Assets:US:ETrade:GLD": { "USD": "2039.76" },
+            "Assets:US:ETrade:ITOT": { "USD": "2043.75" },
+            "Assets:US:ETrade:VEA": { "USD": "2041.47" },
+            "Assets:US:ETrade:VHT": { "USD": "2250.40" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "9600.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "0.02" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "27454.08600" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "13534.01751" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-1008.71" }
+          },
+          "balance": {
+            "IRAUSD": "9600.00",
+            "USD": "53479.60351",
+            "VACHR": "45"
+          },
+          "budgets": {},
+          "date": "2015-03-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "55" },
+            "Assets:US:BofA:Checking": { "USD": "3952.34" },
+            "Assets:US:ETrade:Cash": { "USD": "394.53" },
+            "Assets:US:ETrade:GLD": { "USD": "2043.36" },
+            "Assets:US:ETrade:ITOT": { "USD": "1971.75" },
+            "Assets:US:ETrade:VEA": { "USD": "1997.73" },
+            "Assets:US:ETrade:VHT": { "USD": "2276.80" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "7200.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "0.02" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "29426.11605" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "14849.96968" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-979.50" }
+          },
+          "balance": {
+            "IRAUSD": "7200.00",
+            "USD": "56108.11573",
+            "VACHR": "55"
+          },
+          "budgets": {},
+          "date": "2015-04-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "65" },
+            "Assets:US:BofA:Checking": { "USD": "3304.92" },
+            "Assets:US:ETrade:Cash": { "USD": "394.53" },
+            "Assets:US:ETrade:GLD": { "USD": "2115.72" },
+            "Assets:US:ETrade:ITOT": { "USD": "2073.25" },
+            "Assets:US:ETrade:VEA": { "USD": "2019.33" },
+            "Assets:US:ETrade:VHT": { "USD": "2272.00" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "4800.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "0.03" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "32988.64540" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "15700.35796" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-976.06" }
+          },
+          "balance": {
+            "IRAUSD": "4800.00",
+            "USD": "60067.72336",
+            "VACHR": "65"
+          },
+          "budgets": {},
+          "date": "2015-05-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "75" },
+            "Assets:US:BofA:Checking": { "USD": "2599.91" },
+            "Assets:US:ETrade:Cash": { "USD": "614.91" },
+            "Assets:US:ETrade:GLD": { "USD": "2161.63" },
+            "Assets:US:ETrade:ITOT": { "USD": "2348.19" },
+            "Assets:US:ETrade:VEA": { "USD": "1447.61" },
+            "Assets:US:ETrade:VHT": { "USD": "2343.60" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "2400.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "0.02" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "37546.03125" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "17469.76896" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-840.06" }
+          },
+          "balance": {
+            "IRAUSD": "2400.00",
+            "USD": "65866.61021",
+            "VACHR": "75"
+          },
+          "budgets": {},
+          "date": "2015-06-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "-62" },
+            "Assets:US:BofA:Checking": { "USD": "4874.77" },
+            "Assets:US:ETrade:Cash": { "USD": "614.91" },
+            "Assets:US:ETrade:GLD": { "USD": "2110.90" },
+            "Assets:US:ETrade:ITOT": { "USD": "2339.28" },
+            "Assets:US:ETrade:VEA": { "USD": "1485.23" },
+            "Assets:US:ETrade:VHT": { "USD": "2430.12" },
+            "Assets:US:Federal:PreTax401k": {},
+            "Assets:US:Vanguard:Cash": { "USD": "-0.06" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "40128.79413" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "19408.08298" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-1792.03" }
+          },
+          "balance": { "USD": "71774.99711", "VACHR": "-62" },
+          "budgets": {},
+          "date": "2015-07-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "-52" },
+            "Assets:US:BofA:Checking": { "USD": "3510.61" },
+            "Assets:US:ETrade:Cash": { "USD": "4114.91" },
+            "Assets:US:ETrade:GLD": { "USD": "2034.33" },
+            "Assets:US:ETrade:ITOT": { "USD": "2343.87" },
+            "Assets:US:ETrade:VEA": { "USD": "1457.11" },
+            "Assets:US:ETrade:VHT": { "USD": "2370.90" },
+            "Assets:US:Federal:PreTax401k": {},
+            "Assets:US:Vanguard:Cash": { "USD": "-0.06" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "39930.27075" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "19079.99743" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-2291.71" }
+          },
+          "balance": { "USD": "72725.22818", "VACHR": "-52" },
+          "budgets": {},
+          "date": "2015-08-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "-42" },
+            "Assets:US:BofA:Checking": { "USD": "5280.33" },
+            "Assets:US:ETrade:Cash": { "USD": "791.58" },
+            "Assets:US:ETrade:GLD": { "USD": "2748.60" },
+            "Assets:US:ETrade:ITOT": { "USD": "3123.91" },
+            "Assets:US:ETrade:VEA": { "USD": "2343.00" },
+            "Assets:US:ETrade:VHT": { "USD": "3108.84" },
+            "Assets:US:Federal:PreTax401k": {},
+            "Assets:US:Vanguard:Cash": { "USD": "-0.06" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "40363.41267" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "19867.40275" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-2164.11" }
+          },
+          "balance": { "USD": "75637.90542", "VACHR": "-42" },
+          "budgets": {},
+          "date": "2015-09-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "-32" },
+            "Assets:US:BofA:Checking": { "USD": "3031.85" },
+            "Assets:US:ETrade:Cash": { "USD": "1717.51" },
+            "Assets:US:ETrade:GLD": { "USD": "2592.98" },
+            "Assets:US:ETrade:ITOT": { "USD": "4191.46" },
+            "Assets:US:ETrade:VEA": { "USD": "3356.76" },
+            "Assets:US:ETrade:VHT": { "USD": "4019.31" },
+            "Assets:US:Federal:PreTax401k": {},
+            "Assets:US:Vanguard:Cash": { "USD": "-0.06" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "40249.11133" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "20253.81462" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-1966.35" }
+          },
+          "balance": { "USD": "77621.38595", "VACHR": "-32" },
+          "budgets": {},
+          "date": "2015-10-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "-22" },
+            "Assets:US:BofA:Checking": { "USD": "1033.61" },
+            "Assets:US:ETrade:Cash": { "USD": "536.45" },
+            "Assets:US:ETrade:GLD": { "USD": "2584.66" },
+            "Assets:US:ETrade:ITOT": { "USD": "5070.36" },
+            "Assets:US:ETrade:VEA": { "USD": "5599.44" },
+            "Assets:US:ETrade:VHT": { "USD": "6109.26" },
+            "Assets:US:Federal:PreTax401k": {},
+            "Assets:US:Vanguard:Cash": { "USD": "-0.06" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "40540.88054" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "21449.50418" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-2278.23" }
+          },
+          "balance": { "USD": "80820.87472", "VACHR": "-22" },
+          "budgets": {},
+          "date": "2015-11-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "-7" },
+            "Assets:US:BofA:Checking": { "USD": "5900.41" },
+            "Assets:US:ETrade:Cash": { "USD": "509.14" },
+            "Assets:US:ETrade:GLD": { "USD": "3716.65" },
+            "Assets:US:ETrade:ITOT": { "USD": "5200.28" },
+            "Assets:US:ETrade:VEA": { "USD": "5476.10" },
+            "Assets:US:ETrade:VHT": { "USD": "5388.04" },
+            "Assets:US:Federal:PreTax401k": {},
+            "Assets:US:Vanguard:Cash": { "USD": "-0.06" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "39951.32626" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "22462.92399" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-2134.04" }
+          },
+          "balance": { "USD": "86645.77025", "VACHR": "-7" },
+          "budgets": {},
+          "date": "2015-12-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "3" },
+            "Assets:US:BofA:Checking": { "USD": "5380.84" },
+            "Assets:US:ETrade:Cash": { "USD": "1204.53" },
+            "Assets:US:ETrade:GLD": { "USD": "3029.40" },
+            "Assets:US:ETrade:ITOT": { "USD": "5174.18" },
+            "Assets:US:ETrade:VEA": { "USD": "5552.40" },
+            "Assets:US:ETrade:VHT": { "USD": "5342.96" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "15600.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "1799.96" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "41495.02830" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "23129.05266" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-2160.16" }
+          },
+          "balance": {
+            "IRAUSD": "15600.00",
+            "USD": "90123.19096",
+            "VACHR": "3"
+          },
+          "budgets": {},
+          "date": "2016-01-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "13" },
+            "Assets:US:BofA:Checking": { "USD": "4831.59" },
+            "Assets:US:ETrade:Cash": { "USD": "1204.53" },
+            "Assets:US:ETrade:GLD": { "USD": "3138.00" },
+            "Assets:US:ETrade:ITOT": { "USD": "5340.64" },
+            "Assets:US:ETrade:VEA": { "USD": "5586.70" },
+            "Assets:US:ETrade:VHT": { "USD": "5203.31" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "13200.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "0.05" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "43833.07467" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "26157.45152" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-2125.17" }
+          },
+          "balance": {
+            "IRAUSD": "13200.00",
+            "USD": "93345.17619",
+            "VACHR": "13"
+          },
+          "budgets": {},
+          "date": "2016-02-29"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "23" },
+            "Assets:US:BofA:Checking": { "USD": "3665.76" },
+            "Assets:US:ETrade:Cash": { "USD": "1323.59" },
+            "Assets:US:ETrade:GLD": { "USD": "3210.90" },
+            "Assets:US:ETrade:ITOT": { "USD": "5426.48" },
+            "Assets:US:ETrade:VEA": { "USD": "5504.80" },
+            "Assets:US:ETrade:VHT": { "USD": "5438.02" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "10800.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "0.04" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "45952.82496" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "28281.86168" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-2145.26" }
+          },
+          "balance": {
+            "IRAUSD": "10800.00",
+            "USD": "96834.01664",
+            "VACHR": "23"
+          },
+          "budgets": {},
+          "date": "2016-03-31"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "-87" },
+            "Assets:US:BofA:Checking": { "USD": "286.19" },
+            "Assets:US:ETrade:Cash": { "USD": "641.76" },
+            "Assets:US:ETrade:GLD": { "USD": "4973.07" },
+            "Assets:US:ETrade:ITOT": { "USD": "5301.78" },
+            "Assets:US:ETrade:VEA": { "USD": "7799.76" },
+            "Assets:US:ETrade:VHT": { "USD": "5162.64" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "8400.00" },
+            "Assets:US:Vanguard:Cash": {},
+            "Assets:US:Vanguard:RGAGX": { "USD": "50465.61648" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "27291.98664" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-2861.78" }
+          },
+          "balance": {
+            "IRAUSD": "8400.00",
+            "USD": "99236.02312",
+            "VACHR": "-87"
+          },
+          "budgets": {},
+          "date": "2016-04-30"
+        },
+        {
+          "account_balances": {
+            "Assets:Testing:MultipleCommodities": { "USD": "175" },
+            "Assets:US:BayBook:Vacation": { "VACHR": "-82" },
+            "Assets:US:BofA:Checking": { "USD": "1632.79" },
+            "Assets:US:ETrade:Cash": { "USD": "641.76" },
+            "Assets:US:ETrade:GLD": { "USD": "5045.92" },
+            "Assets:US:ETrade:ITOT": { "USD": "5375.44" },
+            "Assets:US:ETrade:VEA": { "USD": "7811.72" },
+            "Assets:US:ETrade:VHT": { "USD": "5304.25" },
+            "Assets:US:Federal:PreTax401k": { "IRAUSD": "7200.00" },
+            "Assets:US:Vanguard:Cash": { "USD": "0.02" },
+            "Assets:US:Vanguard:RGAGX": { "USD": "51311.71216" },
+            "Assets:US:Vanguard:VBMPX": { "USD": "28139.56928" },
+            "Liabilities:AccountsPayable": {},
+            "Liabilities:US:Chase:Slate": { "USD": "-2935.65" }
+          },
+          "balance": {
+            "IRAUSD": "7200.00",
+            "USD": "102502.53144",
+            "VACHR": "-82"
+          },
+          "budgets": {},
+          "date": "2016-05-31"
+        }
+      ],
+      "interval": "month",
+      "key": "net_worth_by_account",
+      "label": "Net Worth by Account",
+      "type": "bar"
     }
   ],
   "date_range": null,

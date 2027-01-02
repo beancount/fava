@@ -222,6 +222,18 @@ class ChartApi:
         )
 
     @staticmethod
+    def net_worth_by_account() -> ChartData:
+        """Show the accounts contributing to net worth."""
+        return BarChart(
+            gettext("Net Worth by Account"),
+            g.ledger.charts.net_worth_by_account(
+                g.filtered, g.interval, g.conv
+            ),
+            g.interval.key,
+            key="net_worth_by_account",
+        )
+
+    @staticmethod
     def net_worth() -> ChartData:
         """Generate data for net worth chart."""
         return BalancesChart(
