@@ -17,6 +17,18 @@ if TYPE_CHECKING:  # pragma: no cover
     from .conftest import SnapshotFunc
 
 
+def test_net_worth_by_account(example_ledger: FavaLedger) -> None:
+    filtered = example_ledger.get_filtered()
+    charts = example_ledger.charts
+    bars = charts.net_worth_by_account(filtered, Month, "USD")
+    line = charts.net_worth(filtered, Month, "USD")
+    assert len(bars) == 100
+    assert bars[0].account_balances
+    assert [(bar.date, bar.balance) for bar in bars] == [
+        (point.date, point.balance) for point in line[-100:]
+    ]
+
+
 def test_interval_totals(
     small_example_ledger: FavaLedger,
     snapshot: SnapshotFunc,

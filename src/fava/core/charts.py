@@ -33,6 +33,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from datetime import date
     from decimal import Decimal
 
+    from fava.beans.abc import Posting
     from fava.core import FilteredLedger
     from fava.core.conversion import Conversion
     from fava.core.inventory import SimpleCounterInventory
@@ -253,6 +254,49 @@ class ChartModule(FavaModule):
             operating currencies.
         """
         conv = conversion_from_str(conversion)
+        inventory = CounterInventory()
+        prices = self.ledger.prices
+        for end, postings in self._net_worth_postings(filtered, interval):
+            for posting in postings:
+                inventory.add_position(posting)
+            yield DateAndBalance(end, conv.apply(inventory, prices, end))
+
+    @listify
+    def net_worth_by_account(
+        self,
+        filtered: FilteredLedger,
+        interval: Interval,
+        conversion: str | Conversion,
+    ) -> Iterable[DateAndBalanceWithBudget]:
+        """Break down the last 100 net worth points by account."""
+        conv = conversion_from_str(conversion)
+        prices = self.ledger.prices
+        inventory = CounterInventory()
+        accounts: dict[str, CounterInventory] = defaultdict(CounterInventory)
+        for end, postings in self._net_worth_postings(
+            filtered, interval, limit=100
+        ):
+            for posting in postings:
+                inventory.add_position(posting)
+                accounts[posting.account].add_position(posting)
+            yield DateAndBalanceWithBudget(
+                end,
+                conv.apply(inventory, prices, end),
+                {
+                    name: conv.apply(value, prices, end)
+                    for name, value in accounts.items()
+                },
+                {},
+            )
+
+    def _net_worth_postings(
+        self,
+        filtered: FilteredLedger,
+        interval: Interval,
+        *,
+        limit: int | None = None,
+    ) -> Iterable[tuple[date, list[Posting]]]:
+        """Include the opening balance even when only showing recent bars."""
         transactions = (
             entry
             for entry in filtered.entries
@@ -271,20 +315,16 @@ class ChartModule(FavaModule):
         )
 
         txn = next(transactions, None)
-        inventory = CounterInventory()
-
-        prices = self.ledger.prices
-        for date_range in filtered.interval_ranges(interval):
+        ranges = filtered.interval_ranges(interval)
+        if limit is not None:
+            ranges = ranges[-limit:]
+        for date_range in ranges:
+            postings: list[Posting] = []
             while txn and txn.date < date_range.end:
-                for posting in txn.postings:
-                    if is_assets_or_liabilities(posting.account):
-                        inventory.add_position(posting)
+                postings.extend(
+                    posting
+                    for posting in txn.postings
+                    if is_assets_or_liabilities(posting.account)
+                )
                 txn = next(transactions, None)
-            yield DateAndBalance(
-                date_range.end_inclusive,
-                conv.apply(
-                    inventory,
-                    prices,
-                    date_range.end_inclusive,
-                ),
-            )
+            yield date_range.end_inclusive, postings

@@ -767,7 +767,7 @@ def get_balance_sheet() -> TreeReport:
     g.ledger.changed()
     options = g.ledger.options
 
-    charts = [ChartApi.net_worth()]
+    charts = [ChartApi.net_worth(), ChartApi.net_worth_by_account()]
     root_tree_closed = g.filtered.root_tree_closed
     trees = [
         root_tree_closed.get(options["name_assets"]),

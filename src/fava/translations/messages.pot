@@ -761,6 +761,10 @@ msgid "Account Balance"
 msgstr ""
 
 #: src/fava/internal_api.py:228
+msgid "Net Worth by Account"
+msgstr ""
+
+#: src/fava/internal_api.py:240
 msgid "Net Worth"
 msgstr ""
 
