@@ -2,6 +2,8 @@
   import { getAbortSignal } from "svelte";
   import { SvelteSet } from "svelte/reactivity";
 
+  import type { Entry } from "../../entries/index.ts";
+  import { _, format } from "../../i18n.ts";
   import { shallow_equal } from "../../lib/equals.ts";
   import { toggle } from "../../lib/set.ts";
   import { log_error } from "../../log.ts";
@@ -16,7 +18,14 @@
   import { get_report_url } from "../report-url.ts";
   import { journal_ondragenter } from "./dragenter.ts";
   import { is_shown, type JournalRow } from "./entry.ts";
-  import { group_journal, set_collapsed_journal_groups } from "./group.ts";
+  import {
+    group_journal,
+    type JournalHeading,
+    set_collapsed_journal_groups,
+    set_journal_selectable,
+    sum_changes,
+  } from "./group.ts";
+  import InventorySvelte from "./Inventory.svelte";
   import JournalEntry from "./JournalEntry.svelte";
   import JournalFilters from "./JournalFilters.svelte";
   import JournalHeaders from "./JournalHeaders.svelte";
@@ -48,9 +57,31 @@
       toggle(collapsed, label);
     },
   });
+  set_journal_selectable(() => account != null);
+
+  /** The entry hashes of the selected transactions (account journals only). */
+  const selected = new SvelteSet<string>();
+
+  // Reset the selection when the journal is reused for another account.
+  let selected_account: string | null | undefined;
+  $effect(() => {
+    if (selected_account !== undefined && selected_account !== account) {
+      selected.clear();
+    }
+    selected_account = account;
+  });
 
   const { interval } = get_report_url();
   let all_rows = $derived(rows);
+
+  /** The summed change of all selected transactions. */
+  let selected_sum = $derived(
+    sum_changes(
+      all_rows.filter(
+        (row) => row.change != null && selected.has(row.entry.entry_hash),
+      ),
+    ),
+  );
 
   $effect(() => {
     if (more_rows != null) {
@@ -93,11 +124,29 @@
         })
       : shown_rows,
   );
+
+  /** The selection props for an entry (only transactions in account journals are selectable). */
+  function selection_props(entry: Entry | JournalHeading): {
+    selected?: boolean;
+    onselect?: (() => void) | undefined;
+  } {
+    if (account == null || entry.t !== "Transaction") {
+      return {};
+    }
+    const hash = entry.entry_hash;
+    return {
+      selected: selected.has(hash),
+      onselect: () => {
+        toggle(selected, hash);
+      },
+    };
+  }
 </script>
 
 <JournalFilters />
 <JournalHeaders
   disabled={$is_loading}
+  selectable={account != null}
   show_change_and_balance={account != null}
   set_sort_column={(column: JournalSortColumn) => {
     $journal_sort = [
@@ -113,6 +162,29 @@
   class={["flex-table", "journal", reversed && "reversed"]}
 >
   {#each items as item (item)}
-    <JournalEntry {...item} />
+    <JournalEntry {...item} {...selection_props(item.entry)} />
   {/each}
 </ol>
+{#if selected.size > 0}
+  <div class="journal-selection">
+    <span class="journal-selection-count">
+      {selected.size === 1
+        ? _("1 entry selected")
+        : format(_("%(num)s entries selected"), {
+            num: selected.size.toString(),
+          })}
+    </span>
+    {#if selected_sum}
+      <InventorySvelte inventory={selected_sum} class="num" />
+    {/if}
+    <button
+      type="button"
+      class="unset"
+      onclick={() => {
+        selected.clear();
+      }}
+    >
+      {_("Clear")}
+    </button>
+  </div>
+{/if}

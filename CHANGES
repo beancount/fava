@@ -17,6 +17,10 @@ filters were removed. Journal entries can now be grouped by interval.
 If the time filter is set to a single period (like a year, month, or day), it
 now has links next to it to go to the previous or next one.
 
+Transactions in account journals can now be selected with a checkbox that is
+shown when hovering the journal entry. A bar at the bottom of the journal shows
+the number of selected transactions and the sum of their changes.
+
 v1.31 (2026-11-10)
 ------------------
 

@@ -16,6 +16,9 @@ interface JournalCollapsedGroups {
 export const [get_collapsed_journal_groups, set_collapsed_journal_groups] =
   createContext<JournalCollapsedGroups>();
 
+export const [get_journal_selectable, set_journal_selectable] =
+  createContext<() => boolean>();
+
 /** A group heading with its label. */
 export class JournalHeading {
   readonly t: "group";
@@ -35,7 +38,9 @@ export interface JournalGroup {
 }
 
 /** Sum the changes of the rows (undefined if no row has a change). */
-function sum_changes(rows: readonly JournalRow[]): Inventory | undefined {
+export function sum_changes(
+  rows: readonly JournalRow[],
+): Inventory | undefined {
   let sum: Record<string, number> | undefined;
   for (const { change } of rows) {
     if (change) {

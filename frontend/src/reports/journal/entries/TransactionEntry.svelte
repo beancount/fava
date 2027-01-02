@@ -11,16 +11,26 @@
     entry: Transaction;
     change: Inventory | undefined;
     balance: Inventory | undefined;
+    /** Whether the entry is selected (only selectable if `onselect` is given). */
+    selected?: boolean | undefined;
+    /** Toggle the selection of this entry. */
+    onselect?: (() => void) | undefined;
   }
 
-  let { entry, change, balance }: Props = $props();
+  let { entry, change, balance, selected, onselect }: Props = $props();
 </script>
 
 <JournalEntryBase
   {entry}
-  cls={["transaction", flag_to_type(entry.flag)]}
+  cls={[
+    "transaction",
+    flag_to_type(entry.flag),
+    selected === true && "selected",
+  ]}
   flag={entry.flag}
   {balance}
+  selected={onselect ? (selected ?? false) : null}
+  {onselect}
 >
   {#snippet description()}
     {#if entry.payee}
